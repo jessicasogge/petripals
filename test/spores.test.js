@@ -5,11 +5,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../public/game/vendor/confetti.js', () => ({
-  default: Object.assign(vi.fn(), { shapeFromPath: vi.fn(() => 'spore-shape') }),
+  default: Object.assign(vi.fn(), { shapeFromPath: vi.fn(() => 'spore-shape'), reset: vi.fn() }),
 }));
 
 const { default: confetti } = await import('../public/game/vendor/confetti.js');
-const { AGAR_COLORS, burstOrigin, sporeBurst } = await import('../public/game/spores.js');
+const { AGAR_COLORS, burstOrigin, sporeBurst, stopSpores } = await import('../public/game/spores.js');
+const loading = await import('../public/game/loading.js');
 
 describe('burstOrigin', () => {
   it('bursts from the middle of the element, as fractions of the window', () => {
@@ -111,5 +112,38 @@ describe('the spore shape', () => {
     const { sporeBurst: burst } = await import('../public/game/spores.js');
     burst(null);
     expect(fresh.default.mock.calls[0][0].shapes).toEqual(['circle', 'circle']);
+  });
+});
+
+describe('stopping a burst on the way out', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.clearAllMocks();
+  });
+
+  it('ends the burst and takes its canvas away', () => {
+    stopSpores();
+    expect(confetti.reset).toHaveBeenCalled();
+  });
+
+  it('is never worth breaking a page change over', () => {
+    confetti.reset.mockImplementationOnce(() => { throw new Error('no canvas'); });
+    expect(() => stopSpores()).not.toThrow();
+  });
+
+  it('runs before the next level loads, so the canvas is never torn down mid frame', () => {
+    // Tapping "Play again" while the spores are still falling: loading.js
+    // stops them first (see beforeLeaving), then goes.
+    const location = { href: 'http://localhost/petri-dish.html?pal=goldie&level=1' };
+    vi.stubGlobal('location', location);
+    let hrefWhenStopped;
+    confetti.reset.mockImplementationOnce(() => { hrefWhenStopped = location.href; });
+
+    loading.goTo('./petri-dish.html?pal=goldie&level=2');
+
+    expect(confetti.reset).toHaveBeenCalled();
+    // Stopped while still on the old level, not after the address changed.
+    expect(hrefWhenStopped).toBe('http://localhost/petri-dish.html?pal=goldie&level=1');
+    expect(location.href).toBe('./petri-dish.html?pal=goldie&level=2');
   });
 });

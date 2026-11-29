@@ -106,6 +106,57 @@ describe('goTo', () => {
   });
 });
 
+describe('stopping things on the way out', () => {
+  // Anything still drawing when the page changes registers here, so it can
+  // be stopped first rather than cut off part way (game/spores.js does).
+  it('stops what is registered before going to the address', () => {
+    const location = { href: 'http://localhost/petri-dish.html?pal=goldie' };
+    vi.stubGlobal('location', location);
+    const order = [];
+    loading.beforeLeaving(() => order.push(`stopped at ${location.href}`));
+
+    loading.goTo('./petri-dish.html?pal=goldie&level=2');
+
+    expect(order).toEqual(['stopped at http://localhost/petri-dish.html?pal=goldie']);
+  });
+
+  it('stops them for a link to another page too', () => {
+    loading.watchLoading();
+    const stop = vi.fn();
+    loading.beforeLeaving(stop);
+    const link = document.createElement('a');
+    link.href = './pal-picker.html';
+    document.body.append(link);
+    document.addEventListener('click', (event) => event.preventDefault(), { once: true });
+    link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
+    expect(stop).toHaveBeenCalled();
+  });
+
+  it('leaves them running for a click that stays on this page', () => {
+    loading.watchLoading();
+    const stop = vi.fn();
+    loading.beforeLeaving(stop);
+    const link = document.createElement('a');
+    link.href = '#how-to-play';
+    document.body.append(link);
+    document.addEventListener('click', (event) => event.preventDefault(), { once: true });
+    link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
+    expect(stop).not.toHaveBeenCalled();
+  });
+
+  it('still leaves, and still stops the rest, if one of them throws', () => {
+    const location = { href: 'http://localhost/petri-dish.html' };
+    vi.stubGlobal('location', location);
+    const after = vi.fn();
+    loading.beforeLeaving(() => { throw new Error('nothing to stop'); });
+    loading.beforeLeaving(after);
+
+    expect(() => loading.goTo('./pal-picker.html')).not.toThrow();
+    expect(after).toHaveBeenCalled();
+    expect(location.href).toBe('./pal-picker.html');
+  });
+});
+
 describe('following links', () => {
   // A link on the page, clicked with `options` (a plain left click unless
   // they say otherwise). Clicks are cancelled after the card has had its
