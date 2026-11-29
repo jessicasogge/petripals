@@ -1622,7 +1622,9 @@ html.input-keys .for-keys {
 }
 
 /* The zone of inhibition around each disk: clear agar where the drug has
-   soaked in and nothing can grow. Sized by game/antibiotic.js. */
+   soaked in and nothing can grow. Sized by game/antibiotic.js, which also
+   replaces the transform below with the same centering plus a scale, to
+   spread the drug out without the ring being drawn again every frame. */
 .zone {
   position: absolute;
   aspect-ratio: 1;

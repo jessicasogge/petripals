@@ -14,10 +14,17 @@ let out;
 const page = (id) => new JSDOM(readFileSync(join(out, 'pals', `${id}.html`), 'utf8')).window.document;
 const meta = (doc, selector) => doc.querySelector(selector)?.getAttribute('content');
 
+// Building the site is real work: the whole of public/ copied, then a page
+// written and parsed for each of the pals. It takes about two seconds on a
+// quiet machine, but the suite runs a worker per test file, so on a busy CI
+// runner it has come in over Vitest's 10s default and failed the build. Its
+// own timeout, long enough to be about a hang rather than a slow morning.
+const BUILD_TIMEOUT_MS = 60_000;
+
 beforeAll(async () => {
   out = mkdtempSync(join(tmpdir(), 'petripals-site-'));
   await buildSite(out);
-});
+}, BUILD_TIMEOUT_MS);
 
 afterAll(() => {
   rmSync(out, { recursive: true, force: true });
