@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // The zone of inhibition: the clear ring around each antibiotic disk.
 import { beforeEach, describe, expect, it } from 'vitest';
-import { placeAntibiotics, spreadZones, touchedDisk, zoneAt, zoneWidth } from '../public/game/antibiotic.js';
+import { placeAntibiotics, spreadZones, touchedDisk, zoneAt, zoneScale, zoneWidth } from '../public/game/antibiotic.js';
 import { GAME } from '../public/game/config.js';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -105,15 +105,53 @@ describe('spreading zones', () => {
     expect(disk.fullZone).toBeCloseTo(zoneWidth(30));
   });
 
+  const scaleOf = (el) => parseFloat(el.style.transform.match(/scale\(([^)]+)\)/)[1]);
+
   it('widens both what counts as touching and the drawn ring', () => {
     const [disk] = placeAntibiotics([{ code: 'P', name: 'penicillin', zone: 30 }]);
     spreadZones([disk], 0);
     expect(disk.zone).toBeCloseTo(disk.fullZone * GAME.ZONE_START);
-    expect(parseFloat(disk.zoneEl.style.width)).toBeCloseTo((disk.r + disk.zone) * 100);
-    const startWidth = parseFloat(disk.zoneEl.style.width);
+    expect(scaleOf(disk.zoneEl)).toBeCloseTo((disk.r + disk.zone) / (disk.r + disk.fullZone));
+    const startScale = scaleOf(disk.zoneEl);
     spreadZones([disk], GAME.ZONE_SPREAD_SECONDS);
     expect(disk.zone).toBeCloseTo(disk.fullZone);
-    expect(parseFloat(disk.zoneEl.style.width)).toBeGreaterThan(startWidth);
+    expect(scaleOf(disk.zoneEl)).toBeGreaterThan(startScale);
+    // Fully soaked in, the ring is drawn at exactly the width it was given.
+    expect(scaleOf(disk.zoneEl)).toBeCloseTo(1);
+  });
+
+  it('spreads by scaling the ring, never by resizing it', () => {
+    // The ring is blurred, so it has a compositing layer of its own. Resizing
+    // it every frame made the browser paint that layer again every frame, and
+    // on iOS a bare magenta edge of it showed on the plate for a frame. Its
+    // width has to stay put: only the transform moves.
+    const [disk] = placeAntibiotics([{ code: 'P', name: 'penicillin', zone: 30 }]);
+    const full = disk.zoneEl.style.width;
+    expect(parseFloat(full)).toBeCloseTo((disk.r + disk.fullZone) * 100);
+    const seen = new Set();
+    for (let s = 0; s <= GAME.ZONE_SPREAD_SECONDS; s += 0.5) {
+      spreadZones([disk], s);
+      expect(disk.zoneEl.style.width).toBe(full);
+      seen.add(scaleOf(disk.zoneEl));
+    }
+    // It really did grow across those frames, it just grew by transform.
+    expect(seen.size).toBeGreaterThan(20);
+  });
+
+  it('keeps the ring centered on its disk while it scales', () => {
+    const [disk] = placeAntibiotics([{ code: 'P', name: 'penicillin', zone: 30 }]);
+    for (const s of [0, 5, GAME.ZONE_SPREAD_SECONDS]) {
+      spreadZones([disk], s);
+      expect(disk.zoneEl.style.transform).toMatch(/^translate\(-50%, ?-50%\) scale\(/);
+    }
+  });
+
+  it('leaves a drug she resists at full size, with nothing to spread', () => {
+    const [disk] = placeAntibiotics([{ code: 'P', name: 'penicillin' }]);
+    expect(disk.fullZone).toBe(0);
+    spreadZones([disk], 0);
+    expect(zoneScale(disk)).toBe(1);
+    expect(scaleOf(disk.zoneEl)).toBe(1);
   });
 
   it('lets the pal swim closer at first than once the zone has spread', () => {

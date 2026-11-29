@@ -65,6 +65,18 @@ export function zoneAt(fullZone, seconds) {
   return fullZone * (GAME.ZONE_START + (1 - GAME.ZONE_START) * Math.sqrt(t));
 }
 
+// How wide the zone is drawn right now, as a share of the width it ends up:
+// what to scale the ring by. The element keeps its full width all game and is
+// scaled down to this instead of being resized. The ring is blurred (see
+// .zone in styles.css), so it sits on a layer of its own, and rewriting its
+// width every frame had the browser throw that layer away and paint it again
+// sixty times a second. On iOS that sometimes put a bare magenta edge of the
+// layer on the plate for a frame, a straight line across a disk. A transform
+// only moves what's already been drawn, so the layer is painted once.
+export function zoneScale({ r, zone, fullZone }) {
+  return (r + zone) / (r + fullZone);
+}
+
 // Widen each disk's zone to how far its drug has spread `seconds` into the
 // level, both what counts as touching it and how it's drawn. Disks without a
 // `fullZone` keep the zone they have.
@@ -72,7 +84,7 @@ export function spreadZones(disks, seconds) {
   for (const disk of disks) {
     if (!Number.isFinite(disk.fullZone)) continue;
     disk.zone = zoneAt(disk.fullZone, seconds);
-    if (disk.zoneEl) disk.zoneEl.style.width = `${(disk.r + disk.zone) * 100}%`;
+    if (disk.zoneEl) disk.zoneEl.style.transform = `translate(-50%, -50%) scale(${zoneScale(disk)})`;
   }
 }
 
@@ -139,8 +151,8 @@ export function placeAntibiotics(antibiotics) {
     // .antibiotic::after in styles.css), e.g. "Penicillin".
     el.dataset.name = antibiotic.name[0].toUpperCase() + antibiotic.name.slice(1);
     agar.appendChild(el);
-    // Drawn at full width here; the game shrinks it back to where it starts
-    // spreading from before the first frame (see spreadZones).
+    // Left at its full width for good; the game scales it down to where the
+    // spread starts before the first frame (see spreadZones).
     return { ...spot, fullZone: spot.zone, el, zoneEl, antibiotic };
   });
 }
