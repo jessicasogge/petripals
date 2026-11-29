@@ -17,6 +17,28 @@ export const LOADING_TEXT = 'Growing the colony…';
 
 let overlay = null;
 
+// Things to stop before the page changes. The spore burst draws on a canvas
+// of its own (game/spores.js); walking out while it's still going tears that
+// canvas down part way through a frame, which has left a stray bar of color
+// sitting on the next screen. Whatever registers here is stopped first.
+const stoppers = new Set();
+
+export function beforeLeaving(stop) {
+  stoppers.add(stop);
+}
+
+// Stop them all, on the way out. One that throws doesn't stop the others,
+// and never stops someone leaving the page.
+function leaving() {
+  for (const stop of stoppers) {
+    try {
+      stop();
+    } catch {
+      // A tidy-up is never worth keeping someone on the page for.
+    }
+  }
+}
+
 // The card: a little cell dividing in two, and the words.
 function makeOverlay() {
   const el = document.createElement('div');
@@ -70,6 +92,7 @@ export const pageReady = hideLoading;
 
 // Show the card, then go.
 export function goTo(address) {
+  leaving();
   showLoading();
   window.location.href = address;
 }
@@ -80,7 +103,10 @@ export function goTo(address) {
 export function watchLoading(root = document) {
   root.addEventListener('click', (event) => {
     const link = event.target.closest?.('a[href]');
-    if (link && leavesForAnotherPage(event, link)) showLoading();
+    if (link && leavesForAnotherPage(event, link)) {
+      leaving();
+      showLoading();
+    }
   });
   window.addEventListener('pageshow', hideLoading);
 }

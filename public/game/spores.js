@@ -4,6 +4,7 @@
 // (vendor/confetti.js, v1.9.4, ISC license), copied in because the game is
 // plain files with no build step.
 import confetti from './vendor/confetti.js';
+import { beforeLeaving } from './loading.js';
 
 // Colors of real agar plates and stains.
 export const AGAR_COLORS = [
@@ -41,6 +42,22 @@ export function burstOrigin(rect, width, height) {
     y: clamp((rect.top + rect.height / 2) / height),
   };
 }
+
+// Stop a burst that's still going and take its canvas away. Tapping through
+// to the next level mid-burst used to leave the canvas to be torn down by the
+// page change instead, which stranded a bar of color on the new level's
+// plate; this ends it cleanly first.
+export function stopSpores() {
+  try {
+    confetti.reset();
+  } catch {
+    // Nothing running, or the library never loaded. Either way, nothing to do.
+  }
+}
+
+// Every way out of a page goes through loading.js, so one registration covers
+// the next level, starting over, choosing a mode and every link.
+beforeLeaving(stopSpores);
 
 // Burst spores out of `el` (the player's colony). Beating a level gets a
 // quick little puff; `big` is for beating the last level: a full burst in
