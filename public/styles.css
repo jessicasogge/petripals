@@ -1328,12 +1328,8 @@ a.pal-card:focus-visible {
   z-index: 1; /* swim over the nutrients */
 }
 
-/* Only the pal you steer is promised to the browser as a thing that moves.
-   will-change hands an element its own layer on the graphics card and keeps
-   it there, which is worth it for one pal and not for nine: a full dish is
-   the player plus eight offspring, and the offspring are filtered below,
-   which gives them a layer each anyway. Promising all of them was a dozen
-   layers for a dish that holds one moving drawing worth the promise. */
+/* Only the pal you steer is worth her own layer on the graphics card: a
+   full dish is her and eight offspring. */
 .pal-mover.player {
   will-change: transform;
 }
@@ -1640,12 +1636,9 @@ html.input-keys .for-keys {
   transform: translate(-50%, -50%);
   /* Real zones are clear, slightly glassy agar with a soft, hazy edge where
      the growth thins out, not a crisp ring. Each zone also gets a slightly
-     uneven shape (set in game/antibiotic.js). The softness is all in the
-     gradient's last stops, which fade out to nothing. There's no blur
-     filter: it bought half a pixel of haze and cost the ring a layer of its
-     own on the graphics card. Taking it away left the rim showing its full
-     strength, so the two olive stops below were lightened to match how dark
-     the blurred rim used to read. */
+     uneven shape (set in game/antibiotic.js). Its soft edge is the last
+     gradient stops, not a blur filter, which would cost the ring a layer of
+     its own on the graphics card. */
   border-radius: 50%;
   /* The disk covers the inner ~65%, so the visible ring is the outer third:
      clear agar, then a thin hazy rim right at the outside. The rim has to
