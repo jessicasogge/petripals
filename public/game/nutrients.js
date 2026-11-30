@@ -9,6 +9,9 @@ export function scatterNutrients({ avoid = [], count = 10 } = {}) {
   const COUNT = count;
   const RESPAWN_MS = 3000;
   const MIN_GAP = 0.12; // keep flecks from clumping, as a fraction of the radius
+  // Room for the cell that comes to eat, a little over the widest pal's
+  // 9.5%: a fleck at the very edge of a zone is bait.
+  const CELL_ROOM = 0.12;
 
   // Positions are stored relative to the dish center, as fractions of the dish
   // radius (-1 to 1), so they stay put when the window is resized.
@@ -24,7 +27,9 @@ export function scatterNutrients({ avoid = [], count = 10 } = {}) {
       const fy = Math.sin(angle) * distance;
       const clearOfPal = Math.hypot(fx - avoidX, fy - avoidY) > 0.3;
       const clearOfOthers = flecks.every((f) => Math.hypot(fx - f.fx, fy - f.fy) > MIN_GAP);
-      const clearOfHazards = avoid.every((a) => Math.hypot(fx - a.fx, fy - a.fy) > a.r + MIN_GAP);
+      // The zone's full width, not today's: it widens all level (spreadZones).
+      const clearOfHazards = avoid.every((a) =>
+        Math.hypot(fx - a.fx, fy - a.fy) > a.r + (a.fullZone ?? a.zone ?? 0) + CELL_ROOM);
       if (clearOfPal && clearOfOthers && clearOfHazards) return { fx, fy };
     }
     return null; // dish is crowded; skip this one
