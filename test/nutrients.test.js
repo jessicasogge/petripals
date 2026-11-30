@@ -82,10 +82,8 @@ describe('scattering nutrients', () => {
   });
 
   it('keeps flecks clear of the zone around a disk, not just the disk', () => {
-    // A fleck at the edge of a zone is bait: a cell can't reach it without
-    // part of her crossing in and popping.
     const disk = { fx: 0.5, fy: 0, r: 0.085, zone: 0.07, fullZone: 0.07 };
-    const widestPal = 0.095; // her drawing is 9.5% of the dish across
+    const widestPal = 0.095;
     for (let dish = 0; dish < 30; dish++) {
       document.body.innerHTML = '<div class="agar"></div>';
       scatterNutrients({ avoid: [disk] });
@@ -97,9 +95,8 @@ describe('scattering nutrients', () => {
   });
 
   it('reads the zone itself, rather than trusting a fixed gap to cover it', () => {
-    // The old gap was a flat 0.12, which cleared every zone the game draws
-    // only because the widest is 0.075. A wider one would have had flecks
-    // landing inside it with nothing to say so.
+    // The old flat gap cleared every zone the game draws only because the
+    // widest is 0.075; a wider one would have had flecks landing inside.
     const wide = { fx: 0.5, fy: 0, r: 0.085, zone: 0.3, fullZone: 0.3 };
     let seen = 0;
     for (let dish = 0; dish < 30; dish++) {
@@ -114,9 +111,6 @@ describe('scattering nutrients', () => {
   });
 
   it('leaves room for the zone it will grow into, not the one it starts at', () => {
-    // Zones widen all level (see spreadZones in game/antibiotic.js), so a
-    // fleck that only cleared the zone on the first frame would be sitting
-    // inside it by the end.
     const early = { fx: 0.5, fy: 0, r: 0.085, zone: 0.03, fullZone: 0.3 };
     let seen = 0;
     for (let dish = 0; dish < 30; dish++) {
