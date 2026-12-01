@@ -60,7 +60,8 @@ export function makeColony({
         if (group === leader) continue;
         group.pending ??= 0;
         group.sinceDivision = (group.sinceDivision ?? Infinity) + seconds * 1000;
-        for (const [x, y, reach] of group.body()) {
+        for (const [i, [x, y, reach]] of group.body().entries()) {
+          if (infectedCell(group, i)) continue;
           const ate = nutrients.eatNear(x / radius, y / radius, reach / radius);
           if (ate === 0) continue;
           group.pending += ate;
@@ -134,6 +135,13 @@ function nudge(group, [dx, dy]) {
     group.vx += (against * dx) / length;
     group.vy += (against * dy) / length;
   }
+}
+
+// Whether the cell at `i` of this group has a phage in it (game/phage.js).
+// A chain or cluster is taken over a cell at a time; a rod is one cell, so
+// all of its outline goes at once. Nothing is infected in the other modes.
+function infectedCell(group, i) {
+  return group.removeCells ? !!group.cells[i]?.infected : !!group.infected;
 }
 
 // A little "pop" where a cell died: a ring in the pal's color that bursts

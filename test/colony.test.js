@@ -176,3 +176,60 @@ describe('popping part of a chain or cluster', () => {
     expect(chain.mover.isConnected).toBe(false);
   });
 });
+
+describe('cells a phage has taken over', () => {
+  // A dish of food that records where it was reached for.
+  function feeder() {
+    const asked = [];
+    return { asked, eatNear: (fx) => (asked.push(fx), 1), positions: () => [], stop() {} };
+  }
+
+  // The leader sits out to the left, so anything reached for on the right
+  // was reached for by the offspring.
+  function eating(offspring, nutrients) {
+    const leader = makeGroup('mona', { isPlayer: true, x: -150, y: 0 });
+    const colony = makeColony({ leader, nutrients, disks: [], dishRadius: () => RADIUS, target: 64 });
+    colony.groups.push(...offspring);
+    return colony;
+  }
+  const byOffspring = (f) => f.asked.filter((fx) => fx > 0).length;
+
+  it('leaves the food to the others: an infected rod stops eating', () => {
+    const well = feeder();
+    eating([makeGroup('mona', { x: 60, y: 0 })], well).eat(0.016, RADIUS);
+    expect(byOffspring(well)).toBeGreaterThan(0);
+
+    const sick = feeder();
+    const rod = makeGroup('mona', { x: 60, y: 0 });
+    rod.infected = true; // as game/phage.js marks it
+    eating([rod], sick).eat(0.016, RADIUS);
+    expect(byOffspring(sick)).toBe(0);
+  });
+
+  it('takes only the infected cell of a cluster out, not its neighbours', () => {
+    const well = feeder();
+    const whole = makeGroup('goldie', { x: 60, y: 0 });
+    const first = eating([whole], well);
+    first.divide(whole, [60, 0]); // two cells now
+    expect(whole.cells).toHaveLength(2);
+    first.eat(0.016, RADIUS);
+    const bothEating = byOffspring(well);
+    expect(bothEating).toBe(2);
+
+    const sick = feeder();
+    const part = makeGroup('goldie', { x: 60, y: 0 });
+    const second = eating([part], sick);
+    second.divide(part, [60, 0]);
+    part.infectCell(0);
+    second.eat(0.016, RADIUS);
+    expect(byOffspring(sick)).toBe(bothEating - 1);
+  });
+
+  it('is nothing to do with the other modes, where no cell is infected', () => {
+    const f = feeder();
+    const rod = makeGroup('mona', { x: 60, y: 0 });
+    eating([rod], f).eat(0.016, RADIUS);
+    expect(rod.infected).toBeUndefined();
+    expect(byOffspring(f)).toBeGreaterThan(0);
+  });
+});
