@@ -11,7 +11,7 @@ import { playGame } from './game.js';
 import { speciesName } from './italics.js';
 import { pageReady, watchLoading } from './loading.js';
 import { scatterNutrients } from './nutrients.js';
-import { dishPal, PALS } from './pals.js';
+import { dishPal, palById } from './pals.js';
 import { playPhage } from './phage.js';
 import { playRace } from './race.js';
 import { listOf, rivalsFor } from './rivals.js';
@@ -23,28 +23,36 @@ watchInputMode();
 // "Growing the colony…" while the next screen loads.
 watchLoading();
 
-// Every pal's drawing, hidden: yours is shown below, and in mixed culture the
-// rival's is copied from here.
-document.querySelector('.pal-mover').append(...PALS.map(dishPal));
-
 const params = new URLSearchParams(window.location.search);
 const choice = params.get('pal');
-// Compare names rather than building a CSS selector from the address, so a
-// mangled link (e.g. ?pal=mona"]) can't crash the page.
-const pal = [...document.querySelectorAll('.dish-pal')].find((el) => el.dataset.pal === choice);
+const mode = params.get('mode');
+// Look her up in the roster rather than building a CSS selector from the
+// address, so a mangled link (e.g. ?pal=mona"]) can't crash the page.
+const chosen = palById(choice);
+// Worked out once: with no rivals named in the address, mixed culture picks
+// one at random, and the drawing has to be of whoever actually races.
+const rivalIds = chosen && mode === 'mixed' ? rivalsFor(chosen.id, params.get('rivals')) : [];
+
+// Only the drawings this mode asks for, hidden: yours, and in mixed culture
+// the rivals', which race.js copies from here. Every pal used to go in, which
+// is thirty drawings and seven hundred odd nodes for a dish showing one.
+const drawings = chosen ? [chosen, ...rivalIds.map(palById)].map(dishPal) : [];
+if (drawings.length) document.querySelector('.pal-mover').append(...drawings);
+
+const pal = drawings[0];
 // Level 1 unless the URL says otherwise.
 const levelNumber = Math.min(Math.max(parseInt(params.get('level'), 10) || 1, 1), LEVELS.length);
 const level = LEVELS[levelNumber - 1];
 
-const drawingOf = (name) => [...document.querySelectorAll('.dish-pal')].find((el) => el.dataset.pal === name);
+const drawingOf = (name) => drawings.find((el) => el.dataset.pal === name);
 
 if (!pal) {
   // No pal (or an unknown one) in the URL: send them back to choose.
   window.location.replace('./pal-picker.html');
 } else {
-  if (params.get('mode') === 'mixed') startMixed();
-  else if (params.get('mode') === 'tumble') startTumble();
-  else if (params.get('mode') === 'phage') startPhage();
+  if (mode === 'mixed') startMixed();
+  else if (mode === 'tumble') startTumble();
+  else if (mode === 'phage') startPhage();
   else startClassic();
   // The dish is set up: take the loading card away.
   pageReady();
@@ -67,8 +75,9 @@ function startClassic() {
 function startMixed() {
   pal.removeAttribute('hidden');
   const species = SPECIES[pal.dataset.pal];
-  // The rivals in the address, or one at random.
-  const rivals = rivalsFor(pal.dataset.pal, params.get('rivals')).map((id) => ({ svg: drawingOf(id), species: SPECIES[id] }));
+  // The rivals in the address, or one at random; picked above, with the
+  // drawings, so the race is against whoever was drawn.
+  const rivals = rivalIds.map((id) => ({ svg: drawingOf(id), species: SPECIES[id] }));
   const rivalNames = rivals.map((rival) => rival.svg.dataset.name);
   const target = raceTarget(rivals.length);
   document.title = `PetriPals | ${pal.dataset.name} vs. ${listOf(rivalNames)}`;
