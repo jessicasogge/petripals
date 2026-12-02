@@ -496,6 +496,9 @@ body {
 }
 
 .filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
   border: 2px solid #cfe6e1;
   border-radius: 999px;
   padding: 0.22em 0.65em;
@@ -507,10 +510,39 @@ body {
   cursor: pointer;
 }
 
+/* Picked: tinted and outlined, not filled in. Solid teal is for the buttons
+   that do something (Filter, Compare sizes, Gram stain); a chip only says
+   what's on, so it shouldn't shout as loudly as they do. */
 .filter-chip[aria-pressed='true'] {
-  background: #0f766e;
+  background: #ccfbf1;
   border-color: #0f766e;
-  color: #fff;
+}
+
+/* The colour she goes under the stain, on the chip that picks it. */
+.filter-dot {
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  flex: none;
+}
+
+/* Back to all thirty two, without tapping each one off. */
+.filter-clear {
+  display: block;
+  margin: 0.5rem auto 0;
+  border: 0;
+  padding: 0.1em 0.3em;
+  background: none;
+  color: #0f766e;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.filter-clear[hidden] {
+  display: none;
 }
 
 /* The two buttons sit in the picker's corners; on a phone they share a row. */

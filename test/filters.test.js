@@ -22,6 +22,12 @@ async function openPicker() {
 }
 
 const chipNamed = (label) => [...document.querySelectorAll('.filter-chip')].find((c) => c.textContent === label);
+// Yes and No could appear under more than one heading, so say which row.
+const inRow = (name, label) => {
+  const row = [...document.querySelectorAll('.filter-row')]
+    .find((r) => r.querySelector('.filter-label').textContent === name);
+  return [...row.querySelectorAll('.filter-chip')].find((c) => c.textContent === label);
+};
 const shown = () => [...document.querySelectorAll('.picker-grid:not([hidden]) .pal-card')]
   .map((c) => c.getAttribute('href').split('pal=')[1]);
 const ids = (pals) => pals.map((p) => p.id);
@@ -115,7 +121,7 @@ describe('filtering the picker', () => {
   it('shows only the pals that match, in the picker\'s own order', async () => {
     await openPicker();
     chipNamed('Purple').click();
-    chipNamed('Flagella').click();
+    inRow('Flagella', 'Yes').click();
     expect(shown()).toEqual(ids(matching(bySpecies(PALS), { gram: 'positive', swims: 'flagella' })));
   });
 
@@ -158,7 +164,7 @@ describe('filtering the picker', () => {
   it('pages through what is left, and hides the pager when it all fits', async () => {
     await openPicker();
     chipNamed('Purple').click();
-    chipNamed('Flagella').click();
+    inRow('Flagella', 'Yes').click();
     expect(document.querySelectorAll('.picker-pages .picker-grid')).toHaveLength(1);
     expect(document.querySelector('.picker-pager').hidden).toBe(true);
   });
@@ -188,7 +194,35 @@ describe('filtering the picker', () => {
     await openPicker();
     chipNamed('Purple').click();
     chipNamed('Pink').click();
-    chipNamed('Flagella').click();
+    inRow('Flagella', 'Yes').click();
     expect(track.mock.calls.filter(([path]) => path === 'filter/on')).toHaveLength(1);
+  });
+
+  it('shows the stain chips in the colours they stand for', async () => {
+    await openPicker();
+    const dots = [...document.querySelectorAll('.filter-chip .filter-dot')];
+    expect(dots).toHaveLength(2);
+    // The two the Gram stain caption already names on this page.
+    expect(dots.map((d) => d.style.background)).toEqual(['rgb(109, 40, 217)', 'rgb(219, 39, 119)']);
+  });
+
+  it('offers a way back to all of them, only once there is something to clear', async () => {
+    await openPicker();
+    const clear = document.querySelector('.filter-clear');
+    expect(clear.hidden).toBe(true);
+    chipNamed('Purple').click();
+    expect(clear.hidden).toBe(false);
+    clear.click();
+    expect(document.querySelectorAll('.picker-grid .pal-card')).toHaveLength(PALS.length);
+    expect(clear.hidden).toBe(true);
+    expect(chipNamed('Purple').getAttribute('aria-pressed')).toBe('false');
+  });
+
+  it('asks about flagella, not swimming, since the crawlers move without any', async () => {
+    await openPicker();
+    inRow('Flagella', 'No').click();
+    // Nessa and Myra crawl: no flagella, but they get about.
+    expect(shown().concat(...[...document.querySelectorAll('.picker-pages .pal-card')]
+      .map((c) => c.getAttribute('href').split('pal=')[1]))).toContain('myra');
   });
 });

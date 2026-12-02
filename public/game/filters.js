@@ -9,18 +9,22 @@ export const FILTERS = [
     key: 'gram',
     name: 'Stain',
     options: [
-      { value: 'positive', label: 'Purple', is: (s) => s.gram === 'positive' },
-      { value: 'negative', label: 'Pink', is: (s) => s.gram === 'negative' },
+      // The dot is the colour she goes, the same two the Gram stain caption
+      // names, so the chip shows what it filters rather than spelling it.
+      { value: 'positive', label: 'Purple', dot: '#6d28d9', is: (s) => s.gram === 'positive' },
+      { value: 'negative', label: 'Pink', dot: '#db2777', is: (s) => s.gram === 'negative' },
     ],
   },
   {
+    // Flagella, not swimming: Nessa and Myra crawl without any, so filing
+    // them under "doesn't swim" would say they don't move at all.
     key: 'swims',
-    name: 'Swims',
+    name: 'Flagella',
     options: [
-      // Elia's flagella are inside her body, which is why she twists rather
-      // than swims, so she belongs with the ones that have them.
-      { value: 'flagella', label: 'Flagella', is: (s) => s.swims === 'flagella' || s.swims === 'twisting' },
-      { value: 'none', label: 'None', is: (s) => s.swims === 'still' || s.swims === 'crawls' },
+      // Elia's are inside her body, which is why she twists rather than
+      // swims, so she belongs with the ones that have them.
+      { value: 'flagella', label: 'Yes', is: (s) => s.swims === 'flagella' || s.swims === 'twisting' },
+      { value: 'none', label: 'No', is: (s) => s.swims === 'still' || s.swims === 'crawls' },
     ],
   },
 ];

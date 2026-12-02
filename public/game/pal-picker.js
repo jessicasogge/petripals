@@ -145,7 +145,14 @@ const chips = FILTERS.map((filter) => {
     const chip = document.createElement('button');
     chip.type = 'button';
     chip.className = 'filter-chip';
-    chip.textContent = option.label;
+    if (option.dot) {
+      const dot = document.createElement('span');
+      dot.className = 'filter-dot';
+      dot.style.background = option.dot;
+      dot.setAttribute('aria-hidden', 'true');
+      chip.append(dot);
+    }
+    chip.append(option.label);
     chip.setAttribute('aria-pressed', 'false');
     chip.addEventListener('click', () => {
       // Tapping the one that's on turns it off again.
@@ -161,12 +168,25 @@ const chips = FILTERS.map((filter) => {
   return { filter, buttons };
 });
 
+// Clearing the lot, for when tapping each one back off is a chore. Only
+// there when there's something to clear.
+const clear = document.createElement('button');
+clear.type = 'button';
+clear.className = 'filter-clear';
+clear.textContent = 'Show all pals';
+clear.addEventListener('click', () => {
+  for (const key of Object.keys(chosen)) delete chosen[key];
+  refilter();
+});
+panel.append(clear);
+
 function showChips() {
   for (const { filter, buttons } of chips) {
     for (const { chip, option } of buttons) {
       chip.setAttribute('aria-pressed', String(chosen[filter.key] === option.value));
     }
   }
+  clear.hidden = Object.keys(chosen).length === 0;
 }
 
 // A changed filter starts again at the first page of what's left.
