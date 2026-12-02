@@ -121,6 +121,18 @@ const chosen = savedFilters();
 const panel = document.querySelector('.filter-panel');
 const filterBtn = document.querySelector('.filter-btn');
 
+// A funnel in front of the word. Unicode has no emoji for one, and drawn it
+// follows the button's color when the panel is open, which an emoji can't.
+const funnel = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+funnel.setAttribute('class', 'filter-icon');
+funnel.setAttribute('viewBox', '0 0 20 20');
+funnel.setAttribute('aria-hidden', 'true');
+const spout = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+spout.setAttribute('d', 'M2.8 3.6h14.4L11.4 11v5.1l-2.8 1.7V11z');
+spout.setAttribute('fill', 'currentColor');
+funnel.append(spout);
+filterBtn.prepend(funnel);
+
 // A row of chips per filter, each one on or off.
 const chips = FILTERS.map((filter) => {
   const row = document.createElement('div');
