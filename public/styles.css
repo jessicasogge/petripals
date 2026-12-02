@@ -460,8 +460,9 @@ body {
 }
 
 .filter-icon {
-  font-size: 1.15rem;
-  line-height: 1;
+  width: 1.05em;
+  height: 1.05em;
+  flex: none;
 }
 
 .filter-panel {

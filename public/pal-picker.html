@@ -48,7 +48,11 @@
         </button>
         <!-- Filter: narrow the pals down to the ones you're after. -->
         <button class="filter-btn" type="button" aria-expanded="false" aria-controls="filter-panel">
-          <span class="filter-icon" aria-hidden="true">🏷️</span>
+          <!-- A funnel: Unicode has no emoji for one, and this follows the
+               button's color when it's on. -->
+          <svg class="filter-icon" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M2.8 3.6h14.4L11.4 11v5.1l-2.8 1.7V11z" fill="currentColor" />
+          </svg>
           <span>Filter</span>
         </button>
       </div>
