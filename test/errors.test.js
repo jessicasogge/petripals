@@ -4,7 +4,10 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('../public/game/track.js', () => ({ track: vi.fn() }));
+vi.mock('../public/game/track.js', async (original) => ({
+  ...(await original()),
+  track: vi.fn(),
+}));
 const { track } = await import('../public/game/track.js');
 
 let errors;

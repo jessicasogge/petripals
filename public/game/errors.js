@@ -4,7 +4,7 @@
 // game/track.js), named for the file and the message, e.g.
 // "js-error/colony.js/cannot-read-properties-of-undefined". No addresses,
 // no query strings, nothing about who hit it.
-import { track } from './track.js';
+import { track, whenCounting } from './track.js';
 
 // A loop that throws on every frame should cost one row, not thousands.
 export const ERRORS_PER_VISIT = 5;
@@ -43,17 +43,15 @@ export function describe({ message, source, line }) {
 const waiting = [];
 const counted = new Set();
 
-// GoatCounter's script loads async, so the first errors can beat it there,
-// and those are the ones worth having. Hold them and try again.
-function flush(tries = 10) {
-  if (typeof window.goatcounter?.count !== 'function') {
-    if (tries > 0) setTimeout(() => flush(tries - 1), 500);
-    return;
-  }
-  while (waiting.length) {
-    const { path, title } = waiting.shift();
-    track(path, title);
-  }
+// The first errors of a visit can beat GoatCounter's script, and those are
+// the ones worth having, so they wait for it (see whenCounting).
+function flush() {
+  whenCounting(() => {
+    while (waiting.length) {
+      const { path, title } = waiting.shift();
+      track(path, title);
+    }
+  });
 }
 
 // Count one, unless it's already been counted this visit or the visit is full.
