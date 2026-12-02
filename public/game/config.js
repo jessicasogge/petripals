@@ -42,17 +42,6 @@
 // surface; and 'still' for one who doesn't move on her own at all. In the
 // dish every pal swims, so a still pal is the slowest rather than motionless.
 //
-// `doubling` is roughly how long one cell takes to become two when she's
-// growing well, in minutes: the right food, the right warmth, room to grow.
-// Representative figures, not records or species constants. A doubling time
-// depends on the temperature, the food and the strain, so published values
-// for one species vary widely, and a plate is slower still. They're rounded
-// to the nearest 5 minutes, or half hour above an hour, so they don't look
-// more exact than they are. Cleo, Colette, Goldie, Coco and Hallie line up
-// with published laboratory values; Astrid, Nova, Ari, Marina, Frannie, Ivy,
-// Vera and Cora are closer to estimates, in a few cases from a relative
-// rather than that exact species.
-//
 // `gram` is how she looks after a Gram stain: 'positive' cells stay purple,
 // 'negative' ones turn pink (the picker's microscope mode shows this).
 // `faintStain` marks a pal who barely takes the stain at all (Elia, Marina, Myra).
@@ -827,8 +816,7 @@ export const SPECIES = {
       { code: 'CIP', name: 'ciprofloxacin', zone: 32 },
       { code: 'SXT', name: 'trimethoprim-sulfamethoxazole', zone: 26 },
     ],
-  },
-  electra: {
+  },  electra: {
     facts: [
       "Electra is a Gram-negative rod, so she stains pink on a Gram stain.",
       "Electra lives in oxygen-poor mud, sediment, and soil.",
@@ -848,7 +836,6 @@ export const SPECIES = {
     doubling: 480,
     swims: 'still',
     color: '#4c1d95', // for her name above the dish: grape, darker than Elia's purple
-    // for fun; real cells are reddish, from their cytochromes
     tile: 'rgba(178, 126, 224, 0.35)',
     kind: 'rod',
     gram: 'negative',
@@ -1030,7 +1017,6 @@ export const SPECIES = {
     doubling: 25,
     swims: 'still',
     color: '#6a5070', // for her name above the dish
-    // softer than Scarlett's and Sara's, for the pink her colonies turn on MacConkey
     tile: 'rgba(232, 190, 206, 0.38)',
     kind: 'rod',
     gram: 'negative',
@@ -1126,7 +1112,6 @@ export const SPECIES = {
     doubling: 20,
     swims: 'flagella',
     color: '#2e6b0e', // for her name above the dish
-    // for the metallic green sheen her colonies get on EMB; real cells aren't green
     tile: 'rgba(168, 236, 94, 0.35)',
     kind: 'rod',
     gram: 'negative',
@@ -1221,7 +1206,6 @@ export const SPECIES = {
     doubling: 90,
     swims: 'still',
     color: '#a21caf', // for her name above the dish
-    // orchid, so she isn't Sara, Scarlett or Frannie; real colonies are pinkish red
     tile: 'rgba(240, 171, 252, 0.4)',
     kind: 'coccus',
     gram: 'positive',
@@ -1259,7 +1243,6 @@ export const SPECIES = {
     doubling: 300,
     swims: 'still',
     color: '#8a2c0b', // for her name above the dish
-    // persimmon, to stand apart from Vi's orange; her colonies turn yellow in light
     tile: 'rgba(244, 128, 63, 0.24)',
     kind: 'rod',
     gram: 'positive',
@@ -1307,7 +1290,6 @@ export const SPECIES = {
     doubling: 150,
     swims: 'still',
     color: '#9a5b00', // for her name above the dish
-    // marigold, for her honey-colored colonies, and apart from Coco, Goldie and Kiki
     tile: 'rgba(255, 191, 60, 0.3)',
     kind: 'rod',
     gram: 'negative',
@@ -1350,7 +1332,6 @@ export const SPECIES = {
     doubling: 45,
     swims: 'crawls',
     color: '#0b4f5e', // for her name above the dish
-    // peacock, for fun; real colonies are gray
     tile: 'rgba(47, 166, 191, 0.25)',
     kind: 'coccus',
     gram: 'negative',
@@ -1391,7 +1372,6 @@ export const SPECIES = {
     doubling: 180,
     swims: 'flagella',
     color: '#1d4a26', // for her name above the dish
-    // forest green, the first deep green among the pals
     tile: 'rgba(79, 154, 92, 0.25)',
     kind: 'rod',
     gram: 'negative',
@@ -1442,7 +1422,6 @@ export const SPECIES = {
     doubling: 60,
     swims: 'still',
     color: '#5c1a33', // for her name above the dish
-    // wine, for fun; real colonies are gray
     tile: 'rgba(176, 102, 128, 0.25)',
     kind: 'coccus',
     gram: 'positive',
@@ -1485,7 +1464,6 @@ export const SPECIES = {
     doubling: 720,
     swims: 'crawls',
     color: '#2b3b4e', // for her name above the dish
-    // slate, for fun
     tile: 'rgba(120, 144, 168, 0.3)',
     kind: 'rod',
     // With no cell wall, she barely takes a Gram stain: a faint pink.
@@ -1535,7 +1513,6 @@ export const SPECIES = {
     doubling: 10,
     swims: 'still',
     color: '#5a3f0f', // for her name above the dish
-    // ochre, for fun
     tile: 'rgba(201, 154, 46, 0.24)',
     kind: 'rod',
     gram: 'positive',
@@ -1582,7 +1559,6 @@ export const SPECIES = {
     doubling: 60,
     swims: 'still',
     color: '#7a1f55', // for her name above the dish
-    // berry, for fun
     tile: 'rgba(200, 80, 140, 0.2)',
     kind: 'coccus',
     gram: 'positive',
