@@ -12,3 +12,13 @@ export function track(name, title = name) {
     // Counting is never worth breaking the game over.
   }
 }
+
+// GoatCounter's script is loaded async, so the first counts of a visit can
+// beat it there. Hold on for it, then give up rather than wait all day.
+export function whenCounting(run, tries = 10) {
+  if (typeof window.goatcounter?.count === 'function') {
+    run();
+    return;
+  }
+  if (tries > 0) setTimeout(() => whenCounting(run, tries - 1), 500);
+}

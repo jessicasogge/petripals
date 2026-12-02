@@ -4,6 +4,12 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+vi.mock('../public/game/track.js', async (original) => ({
+  ...(await original()),
+  track: vi.fn(),
+}));
+const { track } = await import('../public/game/track.js');
+
 let stale;
 let BUILD;
 
@@ -11,17 +17,20 @@ let BUILD;
 async function openPage(built) {
   document.head.innerHTML = built === null ? '' : `<meta name="build" content="${built}" />`;
   document.body.innerHTML = '<main>the game</main>';
+  track.mockClear();
   vi.resetModules();
   stale = await import('../public/game/stale.js');
   ({ BUILD } = await import('../public/game/build.js'));
   return stale;
 }
 
+// GoatCounter's script turning up.
+const arrive = () => { window.goatcounter = { count() {} }; };
+
 beforeEach(async () => {
+  arrive();
   await openPage('dev');
 });
-
-const notices = () => document.querySelectorAll('.stale-notice');
 
 describe('reading what the page was built for', () => {
   it('takes it from the page', async () => {
@@ -57,33 +66,39 @@ describe('deciding whether it is stale', () => {
   });
 });
 
-describe('telling them', () => {
-  it('says nothing at all when the builds agree', async () => {
+describe('counting it', () => {
+  it('counts nothing at all when the builds agree', async () => {
     await openPage('dev');
-    expect(notices()).toHaveLength(0);
+    expect(track).not.toHaveBeenCalled();
   });
 
-  it('puts a notice at the top of the page when they do not', async () => {
+  it('counts a stale page, once, as one row', async () => {
     await openPage('yesterday');
-    expect(notices()).toHaveLength(1);
-    expect(document.body.firstElementChild).toBe(notices()[0]);
-    expect(notices()[0].textContent).toMatch(/older version/);
-    // A status, so a screen reader says it too.
-    expect(notices()[0].getAttribute('role')).toBe('status');
+    expect(track.mock.calls).toEqual([['stale-page', 'Modules older than the page']]);
   });
 
-  it('leaves the rest of the page alone, so a stale game is still playable', async () => {
+  it('waits for GoatCounter rather than losing the count to its async script', async () => {
+    vi.useFakeTimers();
+    delete window.goatcounter;
     await openPage('yesterday');
-    expect(document.querySelector('main').textContent).toBe('the game');
+    expect(track).not.toHaveBeenCalled();
+    arrive();
+    await vi.advanceTimersByTimeAsync(600);
+    expect(track).toHaveBeenCalledWith('stale-page', 'Modules older than the page');
+    vi.useRealTimers();
   });
 
-  it('offers to fetch the new one', async () => {
+  it('puts nothing in front of the player', async () => {
     await openPage('yesterday');
-    const reload = vi.fn();
-    vi.stubGlobal('location', { reload });
-    notices()[0].querySelector('button').click();
-    expect(reload).toHaveBeenCalled();
-    vi.unstubAllGlobals();
+    expect(document.body.textContent).toBe('the game');
+    expect(document.querySelectorAll('.stale-notice')).toHaveLength(0);
+  });
+
+  it('says whether it found one, for anything that wants to know', async () => {
+    await openPage('yesterday');
+    expect(stale.watchBuild()).toBe(true);
+    await openPage('dev');
+    expect(stale.watchBuild()).toBe(false);
   });
 });
 
