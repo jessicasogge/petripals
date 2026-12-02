@@ -135,6 +135,36 @@ describe('a broken address', () => {
   });
 });
 
+describe('only the drawings the mode needs', () => {
+  const drawn = () => [...document.querySelectorAll('.dish-pal')].map((el) => el.dataset.pal);
+
+  it.each(['?pal=vi', '?pal=vi&level=7', '?pal=vi&mode=tumble', '?pal=vi&mode=phage'])(
+    'builds hers and nobody else\'s for %s', async (search) => {
+      await open(search);
+      expect(drawn()).toEqual(['vi']);
+    });
+
+  it('builds the rivals too in mixed culture, and still nobody else', async () => {
+    await open('?pal=mona&mode=mixed&rivals=vi,elia');
+    expect(drawn().sort()).toEqual(['elia', 'mona', 'vi']);
+  });
+
+  it('draws the rivals that actually race, when the address names none', async () => {
+    // rivalsFor picks at random without an address to go on, so the drawing
+    // and the race have to be worked out from the same pick, not two.
+    await open('?pal=mona&mode=mixed');
+    const { playRace } = await import('../public/game/race.js');
+    const { rivals } = playRace.mock.calls.at(-1)[0];
+    expect(drawn().sort()).toEqual(['mona', ...rivals.map((r) => r.svg.dataset.pal)].sort());
+  });
+
+  it('builds nothing at all for a pal who does not exist', async () => {
+    await open('?pal=nobody');
+    expect(drawn()).toEqual([]);
+    expect(location.replace).toHaveBeenCalledWith('./pal-picker.html');
+  });
+});
+
 describe('mixed culture mode', () => {
   async function openMixed(search) {
     await open(search);
