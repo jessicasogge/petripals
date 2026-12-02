@@ -4,7 +4,8 @@
 // rather than one page that JavaScript fills in. The sitemap gets every pal
 // page too. The pages aren't committed: the deploy builds them fresh each
 // time from config.js and pals.js, like the profile page in the browser.
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
@@ -93,6 +94,42 @@ function sitemap(source, ids) {
   return source.replace('</urlset>', `${pals}\n</urlset>`);
 }
 
+// Every file the game is made of, so a change to any of them is a new build.
+// build.js itself is left out: it's where the answer goes, so counting it
+// would change the answer.
+function gameFiles(dir) {
+  return readdirSync(dir, { withFileTypes: true, recursive: true })
+    .filter((f) => f.isFile() && /\.(js|css)$/.test(f.name) && f.name !== 'build.js')
+    .map((f) => join(f.parentPath ?? f.path, f.name))
+    .sort();
+}
+
+// A short name for this build: the contents of every game file, hashed. Two
+// builds of the same code get the same name, so a redeploy that changes
+// nothing doesn't tell everyone their page is old.
+export function buildId(dir = PUBLIC) {
+  const hash = createHash('sha256');
+  for (const file of gameFiles(dir)) {
+    hash.update(file.slice(dir.length));
+    hash.update(readFileSync(file));
+  }
+  return hash.digest('hex').slice(0, 12);
+}
+
+// Write the build's name into the modules and into every page, so a page can
+// tell when the two have come apart (see game/stale.js).
+function stamp(outDir, id) {
+  writeFileSync(join(outDir, 'game', 'build.js'),
+    `// Written by scripts/build-site.js at deploy time.\nexport const BUILD = '${id}';\n`);
+  for (const file of readdirSync(outDir, { withFileTypes: true, recursive: true })) {
+    if (!file.isFile() || !file.name.endsWith('.html')) continue;
+    const path = join(file.parentPath ?? file.path, file.name);
+    const page = readFileSync(path, 'utf8');
+    const stamped = page.replace(/(<meta name="build" content=")[^"]*(")/, `$1${id}$2`);
+    if (stamped !== page) writeFileSync(path, stamped);
+  }
+}
+
 export async function buildSite(outDir = join(ROOT, 'site')) {
   rmSync(outDir, { recursive: true, force: true });
   cpSync(PUBLIC, outDir, { recursive: true });
@@ -110,6 +147,8 @@ export async function buildSite(outDir = join(ROOT, 'site')) {
     writeFileSync(join(outDir, 'pals', `${id}.html`), await palPage(template, id, game));
   }
   writeFileSync(join(outDir, 'sitemap.xml'), sitemap(readFileSync(join(PUBLIC, 'sitemap.xml'), 'utf8'), ids));
+  // Last, so the pal pages written above are stamped too.
+  stamp(outDir, buildId());
   return ids;
 }
 

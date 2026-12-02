@@ -1852,6 +1852,29 @@ body:not(.picker-page) .signature {
   }
 }
 
+/* A page left running on yesterday's modules (game/stale.js). Only ever on
+   the page when the two really have come apart. */
+.stale-notice {
+  /* In the flow rather than over it: it pushes the page down instead of
+     covering the top of it, and it's only ever here when something is wrong. */
+  padding: 0.5rem 1rem;
+  background: #134e4a;
+  color: white;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.stale-notice button {
+  margin-left: 0.4rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  background: white;
+  color: #134e4a;
+  font: inherit;
+  font-weight: 700;
+}
+
 /* "Growing the colony…": the small card that shows while the next screen
    loads (game/loading.js). It waits a moment before fading in, so a quick
    page change never flashes it. The see-through cover behind it keeps a
