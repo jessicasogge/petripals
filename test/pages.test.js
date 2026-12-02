@@ -110,6 +110,20 @@ describe('search engines and shared links', () => {
     expect(meta(html, 'property', 'og:url')).toBe(address);
   });
 
+  it.each(PAGES)("%s describes the picture without counting the pals in it", (page) => {
+    const alt = meta(readFileSync(file(page), 'utf8'), 'property', 'og:image:alt');
+    expect(alt, page).toBeTruthy();
+    // It used to open "The eight PetriPals", which read as all of them.
+    // There were twelve by the time it was written and there are more now,
+    // so the alt text says what's in the picture and leaves the roster alone.
+    expect(alt, page).not.toMatch(/^the \w+ PetriPals/i);
+  });
+
+  it('describes it the same way on every page', () => {
+    const alts = PAGES.map((page) => meta(readFileSync(file(page), 'utf8'), 'property', 'og:image:alt'));
+    expect(new Set(alts).size).toBe(1);
+  });
+
   it.each(PAGES)('%s shows a picture when its link is shared', (page) => {
     const html = readFileSync(file(page), 'utf8');
     const image = meta(html, 'property', 'og:image');
