@@ -46,6 +46,11 @@
           <span class="scope-icon" aria-hidden="true">🔬</span>
           <span class="scope-label">Gram stain</span>
         </button>
+        <!-- Filter: narrow the pals down to the ones you're after. -->
+        <button class="filter-btn" type="button" aria-expanded="false" aria-controls="filter-panel">
+          <span class="filter-icon" aria-hidden="true">🏷️</span>
+          <span>Filter</span>
+        </button>
       </div>
       <p class="scale-caption" hidden>
         Sizes compared: each pal is one cell, sized relative to the others.
@@ -63,6 +68,9 @@
       <!-- A button per dye, in order, made by game/pal-picker.js. -->
       <ol class="stain-steps" hidden></ol>
       <p class="stain-caption" aria-live="polite" hidden></p>
+
+      <!-- The rows of chips, made by game/pal-picker.js from game/filters.js. -->
+      <div class="filter-panel" id="filter-panel" hidden></div>
 
       <!-- A page of cards for each page of pals, made by game/pal-picker.js
            from game/pals.js. One page shows at a time. -->

@@ -11,26 +11,60 @@ import { SPECIES } from './config.js';
 import { speciesName } from './italics.js';
 import { pageReady, watchLoading } from './loading.js';
 import { bySpecies, cellLength, PALS, palTile, pickerPages, toScale } from './pals.js';
+import { FILTERS, matching, optionFor } from './filters.js';
 import { GRAM_STEPS } from './gram-steps.js';
 import { paintPal, stainPal, unstainPal } from './stain.js';
 import { track } from './track.js';
 
 watchLoading();
 
-const pages = pickerPages(bySpecies(PALS)).map((pals, i) => {
-  const grid = document.createElement('div');
-  grid.className = 'picker-grid';
-  grid.dataset.page = String(i + 1);
-  grid.append(...pals.map(card));
-  return grid;
-});
-document.querySelector('.picker-pages').append(...pages);
+// Counting what the picker's buttons get used for (see game/track.js), each
+// once a visit, so one kid flipping back and forth doesn't look like a
+// crowd. For the Gram stain that gives the whole run on the dashboard: how
+// many turned it on, how many went on to do the stain themselves, which dye
+// they stopped at, and how many saw it through.
+const counted = new Set();
+function countOnce(name, title) {
+  if (counted.has(name)) return;
+  counted.add(name);
+  track(name, title);
+}
+
+const ordered = bySpecies(PALS);
+const cards = new Map(ordered.map((pal) => [pal.id, card(pal)]));
+const pagesBox = document.querySelector('.picker-pages');
+
+// The pals a filter leaves out stay on the page, out of sight. The Gram
+// stain and Compare sizes both reach for every pal's drawing by name, so
+// taking her off the page altogether would leave them holding nothing.
+const packedAway = document.createElement('div');
+packedAway.hidden = true;
+packedAway.className = 'filtered-out';
+pagesBox.after(packedAway);
+
+let pages = [];
+
+// Deal the pals the filters leave into pages, and park the rest.
+function layOut() {
+  const kept = matching(ordered, chosen);
+  const keptIds = new Set(kept.map((pal) => pal.id));
+  packedAway.append(...ordered.filter((pal) => !keptIds.has(pal.id)).map((pal) => cards.get(pal.id)));
+  pages = pickerPages(kept).map((pals, i) => {
+    const grid = document.createElement('div');
+    grid.className = 'picker-grid';
+    grid.dataset.page = String(i + 1);
+    grid.append(...pals.map((pal) => cards.get(pal.id)));
+    return grid;
+  });
+  pagesBox.replaceChildren(...pages);
+}
 
 const back = document.querySelector('.pager-back');
 const more = document.querySelector('.pager-more');
 let current = 0;
 
 const PAGE_KEY = 'petripals-picker-page';
+const FILTER_KEY = 'petripals-picker-filters';
 
 function savedPage() {
   try {
@@ -43,17 +77,19 @@ function savedPage() {
 }
 
 function showPage(index) {
-  current = index;
+  // A filter can leave fewer pages than the one you were on, or none at all.
+  current = Math.min(Math.max(index, 0), Math.max(pages.length - 1, 0));
+  const index2 = current;
   try {
-    sessionStorage.setItem(PAGE_KEY, String(index));
+    sessionStorage.setItem(PAGE_KEY, String(index2));
   } catch {
     // See savedPage.
   }
   pages.forEach((grid, i) => {
-    grid.hidden = i !== index;
+    grid.hidden = i !== index2;
   });
-  back.hidden = index === 0;
-  more.hidden = index === pages.length - 1;
+  back.hidden = index2 === 0;
+  more.hidden = index2 >= pages.length - 1;
   // With only one page there's nothing to page through.
   document.querySelector('.picker-pager').hidden = pages.length < 2;
 }
@@ -67,6 +103,86 @@ more.addEventListener('click', () => {
   showPage(current + 1);
   if (more.hidden) back.focus();
 });
+// What's been picked, kept for the trip to a pal and back, like the page.
+function savedFilters() {
+  try {
+    const stored = JSON.parse(sessionStorage.getItem(FILTER_KEY)) ?? {};
+    // Only choices that still exist: the roster can change under a stored one.
+    return Object.fromEntries(
+      Object.entries(stored).filter(([key, value]) => optionFor(key, value)),
+    );
+  } catch {
+    return {}; // No storage, or nonsense in it: nothing picked, as before.
+  }
+}
+
+const chosen = savedFilters();
+
+const panel = document.querySelector('.filter-panel');
+const filterBtn = document.querySelector('.filter-btn');
+
+// A row of chips per filter, each one on or off.
+const chips = FILTERS.map((filter) => {
+  const row = document.createElement('div');
+  row.className = 'filter-row';
+  const label = document.createElement('span');
+  label.className = 'filter-label';
+  label.textContent = filter.name;
+  row.append(label);
+  const buttons = filter.options.map((option) => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'filter-chip';
+    chip.textContent = option.label;
+    chip.setAttribute('aria-pressed', 'false');
+    chip.addEventListener('click', () => {
+      // Tapping the one that's on turns it off again.
+      if (chosen[filter.key] === option.value) delete chosen[filter.key];
+      else chosen[filter.key] = option.value;
+      refilter();
+      countOnce('filter/on', 'Filtered the pals');
+    });
+    row.append(chip);
+    return { chip, option };
+  });
+  panel.append(row);
+  return { filter, buttons };
+});
+
+function showChips() {
+  for (const { filter, buttons } of chips) {
+    for (const { chip, option } of buttons) {
+      chip.setAttribute('aria-pressed', String(chosen[filter.key] === option.value));
+    }
+  }
+}
+
+// A changed filter starts again at the first page of what's left.
+function refilter() {
+  try {
+    sessionStorage.setItem(FILTER_KEY, JSON.stringify(chosen));
+  } catch {
+    // See savedPage.
+  }
+  showChips();
+  layOut();
+  showPage(0);
+}
+
+filterBtn.addEventListener('click', () => {
+  const open = filterBtn.getAttribute('aria-expanded') !== 'true';
+  filterBtn.setAttribute('aria-expanded', String(open));
+  panel.hidden = !open;
+});
+
+// Open on arrival if something's already picked, so it's clear why there are
+// fewer pals than there were.
+if (Object.keys(chosen).length) {
+  filterBtn.setAttribute('aria-expanded', 'true');
+  panel.hidden = false;
+}
+showChips();
+layOut();
 showPage(savedPage());
 
 // Her card: the whole card is the link that picks her.
@@ -150,18 +266,6 @@ const dyes = GRAM_STEPS.map((dye, i) => {
   stepList.append(item);
   return button;
 });
-
-// Counting what the picker's buttons get used for (see game/track.js), each
-// once a visit, so one kid flipping back and forth doesn't look like a
-// crowd. For the Gram stain that gives the whole run on the dashboard: how
-// many turned it on, how many went on to do the stain themselves, which dye
-// they stopped at, and how many saw it through.
-const counted = new Set();
-function countOnce(name, title) {
-  if (counted.has(name)) return;
-  counted.add(name);
-  track(name, title);
-}
 
 function takeStep(next) {
   step = next;

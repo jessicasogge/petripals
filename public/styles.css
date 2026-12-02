@@ -431,6 +431,87 @@ body {
   line-height: 1;
 }
 
+/* Filter (game/pal-picker.js): the third tool. Both corners are taken, so
+   it sits under the heading instead, where the panel it opens drops out. */
+.filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: -0.5rem auto 1rem;
+  padding: 0.45em 0.85em;
+  border: 2px solid #99f6e4;
+  border-radius: 999px;
+  background: #f0fdfa;
+  color: #0f766e;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  background: #ccfbf1;
+}
+
+.filter-btn[aria-expanded='true'] {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #fff;
+}
+
+.filter-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.filter-panel {
+  margin: 0 auto 1rem;
+  width: min(22rem, 100%);
+  padding: 0.7rem 0.8rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.filter-panel[hidden] {
+  display: none;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+
+.filter-row:last-child {
+  margin-bottom: 0;
+}
+
+.filter-label {
+  flex: 0 0 3.4rem;
+  text-align: right;
+  font-size: 0.78rem;
+  color: #5d7480;
+}
+
+.filter-chip {
+  border: 2px solid #cfe6e1;
+  border-radius: 999px;
+  padding: 0.22em 0.65em;
+  background: #fff;
+  color: #134e4a;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-chip[aria-pressed='true'] {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #fff;
+}
+
 /* The two buttons sit in the picker's corners; on a phone they share a row. */
 .picker-tools {
   display: contents;
@@ -480,6 +561,11 @@ body {
   .scope-btn,
   .scale-btn {
     position: static;
+  }
+
+  /* In the row with the others, not on a line of its own. */
+  .filter-btn {
+    margin: 0;
   }
 }
 
