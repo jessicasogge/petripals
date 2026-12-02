@@ -12,9 +12,8 @@ import { PALS } from '../public/game/pals.js';
 
 let out;
 // Every pal's page, parsed once in the hook below and only read from here.
-// Parsing thirty-odd pages is over a second of work, and it used to happen
-// inside the tests: the first one to walk the roster paid for all of it and
-// came close enough to Vitest's 5s limit to fail the build on a busy runner.
+// Parsing them inside the tests put the whole cost on the first one to walk
+// the roster, close enough to Vitest's 5s limit to fail the build.
 const parsed = new Map();
 const page = (id) => parsed.get(id);
 const meta = (doc, selector) => doc.querySelector(selector)?.getAttribute('content');

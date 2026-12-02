@@ -1852,11 +1852,9 @@ body:not(.picker-page) .signature {
   }
 }
 
-/* A page left running on yesterday's modules (game/stale.js). Only ever on
-   the page when the two really have come apart. */
+/* A page left running on yesterday's modules (game/stale.js). */
 .stale-notice {
-  /* In the flow rather than over it: it pushes the page down instead of
-     covering the top of it, and it's only ever here when something is wrong. */
+  /* In the flow, so it pushes the page down rather than covering it. */
   padding: 0.5rem 1rem;
   background: #134e4a;
   color: white;
