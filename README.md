@@ -37,6 +37,8 @@ No steering this time. Your pal swims in a straight line on her own, and all you
 
 On the mode screen, **About** under your pal's picture opens her profile, like the box about an organism in a textbook: her picture, her species, about how long she is, how fast she doubles at her best, how she looks after a Gram stain, her colonies on a plate, and all her fun facts. It comes from her entry in `config.js`, her picture in `pals.js` and her colonies in `colonies.js`, so every pal has one.
 
+**Doubling times are representative figures, not records or species constants.** One depends on the temperature, the food and the strain, so published values for a species vary widely, and a plate is slower still. They're rounded to the nearest 5 minutes, or half hour above an hour, so they don't look more exact than they are. Cleo, Colette, Goldie, Coco and Hallie line up with published laboratory values; Astrid, Nova, Ari, Marina, Frannie, Ivy, Vera and Cora are closer to estimates, in a few cases taken from a relative rather than that exact species.
+
 **On the Plate** draws her colonies on a streaked plate, on the agar she's best known on, with a line on what to notice. Buttons above it try her on the three plates every pal can be grown on, to compare: **blood agar**, which shows who breaks red blood cells; **MacConkey**, which stops most Gram-positive bacteria and turns the lactose eaters pink; and **chocolate agar**, blood heated until it releases nutrients, for fussy eaters like Coco. Some pals don't grow on any of them, and their captions say why.
 
 ### Who’s That Pal?
@@ -87,6 +89,21 @@ In the picker's corners, **Gram stain** shows every pal as she'd look under a mi
 ### Doing the stain yourself
 
 Under that caption, **Do the stain yourself** walks the four steps that get there, on the same pals. They go back to their own colors, and four dyes appear to tap in order. **Crystal violet** stains every cell purple, or only palely for the three who barely stain. **Iodine** locks that dye inside, and is the one step you can't see happen, which the caption says out loud. **Alcohol** is where they part: a thick wall holds the purple in (Marina's waxy one keeps her pale), and a thin wall lets it wash out, leaving the cell colorless. **Safranin** is a pink dye that only shows on the cells that lost their purple, and lands every pal on exactly the shades microscope mode gives her (`stainOf`), so the last step leaves the picker as the Gram stain button would. The steps reach every page of the picker, not just the one showing (`public/game/gram-steps.js`).
+
+### Why she's that color
+
+A pal's color is the one above the dish and on her card. Some are drawn from the real thing, some are only so she doesn't look like the pal next to her.
+
+- **Pearl** softer than Scarlett's and Sara's, for the pink her colonies turn on MacConkey
+- **Colette** the metallic green sheen her colonies get on EMB, though real cells aren't green
+- **Bree** marigold, for her shiny honey-colored colonies, and apart from Coco, Goldie and Kiki
+- **Marina** persimmon, to stand apart from Vi's orange
+- **Dina** orchid, so she isn't Sara, Scarlett or Frannie; real colonies are pinkish red
+- **Hallie** forest green, the first deep green among the pals
+- **Electra** grape, darker than Elia's; real cells are reddish, from their cytochromes
+- **Cora** wine; real colonies are gray
+- **Nessa** peacock; real colonies are gray
+- **Cleo** ochre, **Myra** slate, **Vera** berry: for fun
 
 ## The real science
 
