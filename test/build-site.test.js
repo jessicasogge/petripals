@@ -11,7 +11,12 @@ import { plainText } from '../public/game/italics.js';
 import { PALS } from '../public/game/pals.js';
 
 let out;
-const page = (id) => new JSDOM(readFileSync(join(out, 'pals', `${id}.html`), 'utf8')).window.document;
+// Every pal's page, parsed once in the hook below and only read from here.
+// Parsing thirty-odd pages is over a second of work, and it used to happen
+// inside the tests: the first one to walk the roster paid for all of it and
+// came close enough to Vitest's 5s limit to fail the build on a busy runner.
+const parsed = new Map();
+const page = (id) => parsed.get(id);
 const meta = (doc, selector) => doc.querySelector(selector)?.getAttribute('content');
 
 // Building the site is real work: the whole of public/ copied, then a page
@@ -22,8 +27,12 @@ const meta = (doc, selector) => doc.querySelector(selector)?.getAttribute('conte
 const BUILD_TIMEOUT_MS = 60_000;
 
 beforeAll(async () => {
+  parsed.clear();
   out = mkdtempSync(join(tmpdir(), 'petripals-site-'));
-  await buildSite(out);
+  const ids = await buildSite(out);
+  for (const id of ids) {
+    parsed.set(id, new JSDOM(readFileSync(join(out, 'pals', `${id}.html`), 'utf8')).window.document);
+  }
 }, BUILD_TIMEOUT_MS);
 
 afterAll(() => {
