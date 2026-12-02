@@ -73,6 +73,7 @@ export const SPECIES = {
       "Mona is a common cause of swimmer's ear, an infection of the outer ear canal.",
       "Mona can survive in distilled water, where there are almost no nutrients.",
       "Mona's colonies may have a metallic sheen and can make blue-green pigments.",
+      "In 1882, Carle Gessard found Mona in the blue green pus on soldiers' bandages.",
     ],
     scientific: 'Pseudomonas aeruginosa',
     micrometers: 2, // her picture's real length: one cell
@@ -370,6 +371,7 @@ export const SPECIES = {
       "In the 1930s, Rebecca Lancefield sorted strep like Scarlett into lettered groups.",
       "Scarlett's M protein helps her dodge the immune system.",
       "There are 200+ M protein types of Scarlett, one reason people can get strep throat again.",
+      "Friedrich Rosenbach named Scarlett in 1884, the same year he named Goldie.",
     ],
     scientific: 'Streptococcus pyogenes',
     micrometers: 4, // her picture's real length: a chain of 5
@@ -456,6 +458,7 @@ export const SPECIES = {
       "Ceres is a close cousin of *Bacillus anthracis*, the bacterium that causes anthrax.",
       "Ceres's cousin *Bacillus thuringiensis* is used by farmers as a natural insecticide.",
       "Ceres often makes beta-lactamases, enzymes that break down penicillin and its relatives.",
+      "Percy and Grace Frankland described Ceres in 1887, from the air in a cowshed.",
     ],
     scientific: 'Bacillus cereus',
     micrometers: 12, // her picture's real length: a chain of 3
@@ -830,6 +833,7 @@ export const SPECIES = {
       "Electra was first found in a ditch in Norman, Oklahoma, in the early 1990s.",
       "Lots of Electras can join up into a living, electricity-carrying film on an electrode.",
       "Electra can receive electrons directly from another microbe.",
+      "Electra was found in 1994, in mud from a ditch in Norman, Oklahoma.",
     ],
     scientific: 'Geobacter sulfurreducens',
     micrometers: 2, // her picture's real length: one cell
@@ -929,6 +933,7 @@ export const SPECIES = {
       "Nova's genus honors Edmond Nocard, a French vet who isolated it from sick cattle.",
       "Nova's species name is Latin for \"new.\"",
       "Nova has no flagella.",
+      "Nova's genus honors Edmond Nocard, who found the first one in cattle in 1888.",
     ],
     scientific: 'Nocardia nova',
     micrometers: 15, // her picture's real length: a branching filament
@@ -1159,6 +1164,7 @@ export const SPECIES = {
       "Ari lives in fresh water and damp soil.",
       "Ari has a Gram-negative-type cell envelope, including an outer membrane.",
       "Ari has no flagella.",
+      "Ari's genus, Anabaena, was named by Bory de Saint Vincent in 1822.",
     ],
     scientific: 'Anabaena variabilis',
     micrometers: 28, // her picture's real length: a string of 8
@@ -1457,7 +1463,8 @@ export const SPECIES = {
       "Myra needs cholesterol from her surroundings to build her membrane.",
       "Myra has a tiny genome and relies on her surroundings for many nutrients.",
       "Myra doesn't show up well in a Gram stain because she lacks a cell wall.",
-      "Myra has no flagella; she moves across surfaces by gliding."
+      "Myra has no flagella; she moves across surfaces by gliding.",
+      "Monroe Eaton found Myra in 1944, and she was long called the Eaton agent.",
     ],
     scientific: 'Mycoplasma pneumoniae',
     micrometers: 1.5, // her picture's real length: one cell
@@ -1507,6 +1514,7 @@ export const SPECIES = {
       "Cleo's species can make over 20 toxins, but different strains make different sets.",
       "Cleo lives in soil and in the guts of people and animals.",
       "Cleo's gas can tear milk curds apart in a lab test called stormy fermentation.",
+      "In 1892, William Welch found Cleo and called her the gas bacillus.",
     ],
     scientific: 'Clostridium perfringens',
     micrometers: 5, // her picture's real length: one cell

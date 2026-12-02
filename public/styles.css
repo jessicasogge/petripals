@@ -2051,3 +2051,93 @@ svg:has(.infected-cell) {
     animation: none;
   }
 }
+
+/* Through the Years (game/timeline.js): one moment per pal, oldest first,
+   down a line with her picture beside the year. */
+.tl-lede {
+  margin: -0.5rem 0 1.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+.timeline {
+  position: relative;
+  margin: 0 auto;
+  padding: 0 0.5rem;
+  max-width: 34rem;
+  list-style: none;
+}
+
+/* The line the years hang off, behind the pictures. */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0.8rem;
+  bottom: 0.8rem;
+  left: 3.6rem;
+  width: 2px;
+  background: #bfe6de;
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 3rem 3.2rem 1fr;
+  gap: 0.55rem;
+  align-items: start;
+  margin-bottom: 1rem;
+}
+
+.tl-year {
+  padding-top: 0.55rem;
+  text-align: right;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #0f766e;
+}
+
+.tl-pal {
+  position: relative; /* over the line */
+  display: block;
+  text-decoration: none;
+}
+
+.tl-tile {
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 14px;
+}
+
+.tl-tile svg {
+  width: 100%;
+  height: 100%;
+}
+
+.tl-name {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #134e4a;
+  text-align: center;
+}
+
+.tl-body {
+  padding: 0.5rem 0.7rem;
+  border-radius: 14px;
+  background: #f6fffd;
+  text-align: left;
+}
+
+.tl-species {
+  margin: 0 0 0.15rem;
+  font-size: 0.78rem;
+  color: #5d7480;
+}
+
+.tl-what {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: #1f3b43;
+}
