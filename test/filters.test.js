@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SPECIES } from '../public/game/config.js';
-import { FILTERS, matching, optionFor, SMALL_UM } from '../public/game/filters.js';
+import { FILTERS, matching, optionFor } from '../public/game/filters.js';
 import { bySpecies, PALS } from '../public/game/pals.js';
 
 vi.mock('../public/game/track.js', () => ({ track: vi.fn() }));
@@ -70,17 +70,6 @@ describe('what you can filter on', () => {
     expect(has + not).toBe(PALS.length);
   });
 
-  it('splits small from big at the same place it says it does', () => {
-    for (const pal of matching(PALS, { size: 'small' })) {
-      expect(SPECIES[pal.id].micrometers, pal.id).toBeLessThan(SMALL_UM);
-    }
-    for (const pal of matching(PALS, { size: 'big' })) {
-      expect(SPECIES[pal.id].micrometers, pal.id).toBeGreaterThanOrEqual(SMALL_UM);
-    }
-    expect(matching(PALS, { size: 'small' }).length + matching(PALS, { size: 'big' }).length)
-      .toBe(PALS.length);
-  });
-
   it('keeps everyone when nothing is picked', () => {
     expect(matching(PALS, {})).toHaveLength(PALS.length);
     expect(matching(PALS)).toHaveLength(PALS.length);
@@ -93,14 +82,14 @@ describe('what you can filter on', () => {
   });
 
   it('never leaves the picker empty, whatever is picked', () => {
-    const [a, b, c] = FILTERS;
-    for (const x of a.options) {
-      for (const y of b.options) {
-        for (const z of c.options) {
-          const left = matching(PALS, { [a.key]: x.value, [b.key]: y.value, [c.key]: z.value });
-          expect(left.length, `${x.label} + ${y.label} + ${z.label}`).toBeGreaterThan(0);
-        }
-      }
+    // Every combination there is, however many filters that turns out to be.
+    const combos = FILTERS.reduce(
+      (so_far, f) => so_far.flatMap((picked) => f.options.map((o) => ({ ...picked, [f.key]: o.value }))),
+      [{}],
+    );
+    expect(combos.length).toBeGreaterThan(1);
+    for (const picked of combos) {
+      expect(matching(PALS, picked).length, JSON.stringify(picked)).toBeGreaterThan(0);
     }
   });
 });
@@ -199,7 +188,7 @@ describe('filtering the picker', () => {
     await openPicker();
     chipNamed('Purple').click();
     chipNamed('Pink').click();
-    chipNamed('Small').click();
+    chipNamed('Flagella').click();
     expect(track.mock.calls.filter(([path]) => path === 'filter/on')).toHaveLength(1);
   });
 });
