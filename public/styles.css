@@ -2076,7 +2076,7 @@ svg:has(.infected-cell) {
   position: absolute;
   top: 1.2rem;
   bottom: 1.2rem;
-  left: calc(2.7rem - 1px);
+  left: calc(3.19rem - 1px);
   width: 2px;
   background: #bfe6de;
 }
@@ -2084,8 +2084,10 @@ svg:has(.infected-cell) {
 .tl-item {
   position: relative; /* for the dot */
   display: grid;
-  grid-template-columns: 2.4rem 3.2rem 1fr;
-  gap: 0.6rem;
+  /* A column of its own for the spine, so the dot has room on both sides
+     rather than being squeezed between the year and her picture. */
+  grid-template-columns: 2.3rem 0.9rem 3.2rem 1fr;
+  gap: 0.3rem;
   margin-bottom: 1rem;
 }
 
@@ -2094,7 +2096,7 @@ svg:has(.infected-cell) {
   content: '';
   position: absolute;
   top: 0.98rem;
-  left: calc(2.7rem - 4px);
+  left: calc(3.19rem - 4px);
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -2104,6 +2106,7 @@ svg:has(.infected-cell) {
 /* The year and her picture line up with the top of the card, so a long fact
    grows downwards rather than pushing them out of line. */
 .tl-year {
+  grid-column: 1;
   align-self: start;
   padding-top: 0.55rem;
   text-align: right;
@@ -2113,6 +2116,7 @@ svg:has(.infected-cell) {
 }
 
 .tl-pal {
+  grid-column: 3;
   align-self: start;
   text-decoration: none;
 }
@@ -2130,6 +2134,7 @@ svg:has(.infected-cell) {
 }
 
 .tl-body {
+  grid-column: 4;
   padding: 0.5rem 0.7rem 0.6rem;
   border-radius: 14px;
   background: #f6fffd;
