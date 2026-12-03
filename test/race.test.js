@@ -7,7 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { GAME, MIXED, SPECIES } from '../public/game/config.js';
+import { GAME, MIXED, SPECIES, factsOf } from '../public/game/config.js';
 
 // Stand-in colonies, yours first and then each rival's, in the order race.js
 // makes them.
@@ -312,7 +312,7 @@ describe('the fun fact', () => {
     yours.setCells(TARGET);
     frame();
     vi.runAllTimers();
-    expect(SPECIES.penny.facts).toContain(factShown());
+    expect(factsOf(SPECIES.penny)).toContain(factShown());
   });
 
   it('is still about your pal, not the rival, when you lose', () => {
@@ -320,7 +320,7 @@ describe('the fun fact', () => {
     theirs.setCells(TARGET);
     frame();
     vi.runAllTimers();
-    expect(SPECIES.penny.facts).toContain(factShown());
+    expect(factsOf(SPECIES.penny)).toContain(factShown());
   });
 });
 

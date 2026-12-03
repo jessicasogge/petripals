@@ -6,7 +6,7 @@
 // one. Used by the profile page in the browser (pal-profile.js), and by the
 // deploy, which writes a page for each pal ahead of time for search engines
 // (scripts/build-site.js). Returns false for a pal who doesn't exist.
-import { SPECIES } from './config.js';
+import { factsOf, SPECIES } from './config.js';
 import { plate, platesFor } from './colonies.js';
 import { speciesName, withItalics } from './italics.js';
 import { cellLength, palById, palTile } from './pals.js';
@@ -90,7 +90,7 @@ export function renderProfile(doc, id) {
   if (plates.length > 1) box.append(chips);
   box.append(panels);
 
-  doc.querySelector('.profile-facts').append(...species.facts.map((fact) => {
+  doc.querySelector('.profile-facts').append(...factsOf(species).map((fact) => {
     const item = element('li');
     item.append(...withItalics(fact));
     return item;

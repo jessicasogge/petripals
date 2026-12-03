@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { SPECIES } from '../public/game/config.js';
+import { SPECIES, factsOf } from '../public/game/config.js';
 import { hideFact, pickFact, showFact, writeFact } from '../public/game/facts.js';
 import { plainText } from '../public/game/italics.js';
 
 describe('every pal\'s facts', () => {
   it.each(Object.keys(SPECIES))('%s has at least 10 short, different facts', (pal) => {
-    const { facts } = SPECIES[pal];
+    const facts = factsOf(SPECIES[pal]);
     expect(facts.length).toBeGreaterThanOrEqual(10);
     expect(new Set(facts).size).toBe(facts.length);
     const name = pal[0].toUpperCase() + pal.slice(1);
@@ -31,15 +31,15 @@ describe('scientific names of other bacteria', () => {
   const GENERA = /\b(Bacillus|Clostridium|Escherichia|Salmonella|Listeria|Mycobacterium) [a-z]+/g;
 
   it('are in italics wherever a fact names one', () => {
-    for (const [pal, { facts }] of Object.entries(SPECIES)) {
-      for (const fact of facts) {
+    for (const [pal, species] of Object.entries(SPECIES)) {
+      for (const fact of factsOf(species)) {
         for (const [name] of fact.matchAll(GENERA)) expect(fact, `${pal}: ${fact}`).toContain(`*${name}*`);
       }
     }
   });
 
   it("puts Ceres's cousins in italics", () => {
-    const italic = SPECIES.ceres.facts.flatMap((fact) => [...fact.matchAll(/\*([^*]+)\*/g)].map((m) => m[1]));
+    const italic = factsOf(SPECIES.ceres).flatMap((fact) => [...fact.matchAll(/\*([^*]+)\*/g)].map((m) => m[1]));
     expect(italic.sort()).toEqual(['Bacillus anthracis', 'Bacillus thuringiensis']);
   });
 });
@@ -102,7 +102,7 @@ describe('the pop-up line', () => {
   it('shows one of the pal\'s facts', () => {
     showFact('mona', SPECIES.mona);
     expect(line().hidden).toBe(false);
-    expect(SPECIES.mona.facts).toContain(line().querySelector('.fun-fact-text').textContent);
+    expect(factsOf(SPECIES.mona)).toContain(line().querySelector('.fun-fact-text').textContent);
   });
 
   it('shows the names of other bacteria in italics, without the asterisks', () => {
@@ -131,7 +131,7 @@ describe('the pop-up line', () => {
     try {
       expect(() => showFact('mona', SPECIES.mona)).not.toThrow();
       expect(line().hidden).toBe(false);
-      expect(SPECIES.mona.facts).toContain(line().querySelector('.fun-fact-text').textContent);
+      expect(factsOf(SPECIES.mona)).toContain(line().querySelector('.fun-fact-text').textContent);
     } finally {
       vi.restoreAllMocks();
     }

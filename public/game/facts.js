@@ -5,6 +5,7 @@
 // A fact can put words in italics between asterisks, for scientific names
 // of other bacteria: "Ceres's cousin *Bacillus thuringiensis* is ...".
 
+import { factsOf } from './config.js';
 import { DRUG_FACTS } from './drug-facts.js';
 import { withItalics } from './italics.js';
 
@@ -33,7 +34,7 @@ export function showFact(pal, species) {
   } catch {
     // No storage (private browsing, etc.): repeats are possible, that's all.
   }
-  const fact = pickFact(species.facts, last);
+  const fact = pickFact(factsOf(species), last);
   if (!fact) {
     line.hidden = true;
     return;

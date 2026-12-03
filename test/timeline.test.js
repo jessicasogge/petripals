@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { SPECIES } from '../public/game/config.js';
+import { SPECIES, factsOf } from '../public/game/config.js';
 import { plainText } from '../public/game/italics.js';
 import { PALS } from '../public/game/pals.js';
 
@@ -66,7 +66,7 @@ describe('one moment per pal', () => {
   it('only ever uses a fact she really has', async () => {
     const { moments } = await openPage();
     for (const { id, fact } of moments()) {
-      expect(SPECIES[id].facts, id).toContain(fact);
+      expect(factsOf(SPECIES[id]), id).toContain(fact);
     }
   });
 
@@ -133,7 +133,7 @@ describe('the page', () => {
 
 describe('every pal has a dated fact to show', () => {
   it('leaves nobody off the page', () => {
-    const undated = PALS.filter((pal) => !SPECIES[pal.id].facts.some((f) => /\b(1[5-9]\d\d|20[0-2]\d)\b/.test(plainText(f))));
+    const undated = PALS.filter((pal) => !factsOf(SPECIES[pal.id]).some((f) => /\b(1[5-9]\d\d|20[0-2]\d)\b/.test(plainText(f))));
     expect(undated.map((pal) => pal.id)).toEqual([]);
   });
 });
