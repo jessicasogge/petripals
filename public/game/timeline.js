@@ -48,25 +48,32 @@ for (const { id, year, fact } of moments()) {
   when.textContent = year;
 
   // Her picture links to her page, the way her card on the picker does.
+  // palTile hides the drawing from screen readers, so the link says her name.
   const link = document.createElement('a');
   link.className = 'tl-pal';
   link.href = `./pal-profile.html?pal=${id}`;
+  link.setAttribute('aria-label', pal.name);
   const tile = palTile(pal);
   tile.classList.add('tl-tile');
-  const who = document.createElement('span');
-  who.className = 'tl-name';
-  who.textContent = pal.name;
-  link.append(tile, who);
+  link.append(tile);
 
   const body = document.createElement('div');
   body.className = 'tl-body';
-  const species = document.createElement('p');
+  // Her name and her species on one line, so the fact underneath gets the
+  // full width of the card.
+  const head = document.createElement('p');
+  head.className = 'tl-head';
+  const who = document.createElement('span');
+  who.className = 'tl-name';
+  who.textContent = pal.name;
+  const species = document.createElement('span');
   species.className = 'tl-species';
   species.append(...speciesName(SPECIES[id].scientific));
+  head.append(who, species);
   const what = document.createElement('p');
   what.className = 'tl-what';
   what.textContent = plainText(fact);
-  body.append(species, what);
+  body.append(head, what);
 
   item.append(when, link, body);
   list.append(item);

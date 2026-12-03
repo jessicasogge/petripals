@@ -2061,52 +2061,64 @@ svg:has(.infected-cell) {
 }
 
 /* The Timeline page (game/timeline.js): one moment per pal, oldest first,
-   down a line with her picture beside the year. */
+   down a line with a dot at each year. */
 .timeline {
   position: relative;
   margin: 0 auto;
-  padding: 0 0.5rem;
+  padding: 0; /* an ol indents by default, which would push the spine off-centre */
   max-width: 34rem;
   list-style: none;
 }
 
-/* The line the years hang off, behind the pictures. */
+/* The spine the dots sit on, in the gap between the year and her picture. */
 .timeline::before {
   content: '';
   position: absolute;
-  top: 0.8rem;
-  bottom: 0.8rem;
-  left: 3.6rem;
+  top: 1.2rem;
+  bottom: 1.2rem;
+  left: calc(2.7rem - 1px);
   width: 2px;
   background: #bfe6de;
 }
 
 .tl-item {
+  position: relative; /* for the dot */
   display: grid;
-  grid-template-columns: 3rem 3.2rem 1fr;
-  gap: 0.55rem;
+  grid-template-columns: 2.4rem 3.2rem 1fr;
+  gap: 0.6rem;
   margin-bottom: 1rem;
 }
 
-/* The year and her picture sit level with the middle of what she did,
-   however many lines that runs to, so each row reads as one band. */
+/* The dot on the spine, level with her name.  */
+.tl-item::before {
+  content: '';
+  position: absolute;
+  top: 0.98rem;
+  left: calc(2.7rem - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0f766e;
+}
+
+/* The year and her picture line up with the top of the card, so a long fact
+   grows downwards rather than pushing them out of line. */
 .tl-year {
-  align-self: center;
+  align-self: start;
+  padding-top: 0.55rem;
   text-align: right;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 800;
   color: #0f766e;
 }
 
 .tl-pal {
-  position: relative; /* over the line */
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  align-self: start;
   text-decoration: none;
 }
 
 .tl-tile {
+  display: block;
   width: 3.2rem;
   height: 3.2rem;
   border-radius: 14px;
@@ -2117,25 +2129,30 @@ svg:has(.infected-cell) {
   height: 100%;
 }
 
-.tl-name {
-  display: block;
-  margin-top: 0.15rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #134e4a;
-  text-align: center;
-}
-
 .tl-body {
-  padding: 0.5rem 0.7rem;
+  padding: 0.5rem 0.7rem 0.6rem;
   border-radius: 14px;
   background: #f6fffd;
   text-align: left;
 }
 
+/* Her name, then her species: one line, so the fact gets the full width. */
+.tl-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.4rem;
+  margin: 0 0 0.2rem;
+}
+
+.tl-name {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #134e4a;
+}
+
 .tl-species {
-  margin: 0 0 0.15rem;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: #5d7480;
 }
 

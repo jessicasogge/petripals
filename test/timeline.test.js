@@ -105,6 +105,26 @@ describe('the page', () => {
     for (const href of links) expect(href).toMatch(/^\.\/pal-profile\.html\?pal=[a-z]+$/);
   });
 
+  it('names the link she is behind, since the drawing is hidden from readers', async () => {
+    const { moments } = await openPage();
+    const first = rows()[0].querySelector('.tl-pal');
+    expect(first.querySelector('svg').getAttribute('aria-hidden')).toBe('true');
+    expect(first.getAttribute('aria-label')).toBe(
+      PALS.find((pal) => pal.id === moments()[0].id).name,
+    );
+    for (const row of rows()) {
+      expect(row.querySelector('.tl-pal').getAttribute('aria-label')).toBeTruthy();
+    }
+  });
+
+  it('puts her name and her species on one line, above the fact', async () => {
+    await openPage();
+    const head = rows()[0].querySelector('.tl-head');
+    expect(head.querySelector('.tl-name')).not.toBeNull();
+    expect(head.querySelector('.tl-species')).not.toBeNull();
+    expect(head.nextElementSibling).toBe(rows()[0].querySelector('.tl-what'));
+  });
+
   it('takes the loading card away once it has filled in', async () => {
     await openPage();
     expect(document.querySelector('.loading-overlay').hidden).toBe(true);
