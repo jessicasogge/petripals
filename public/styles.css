@@ -211,9 +211,17 @@ body {
 
 /* The home page's second button, under Start: Who’s That Pal?
    (whos-that-pal.html). Outlined, so Start stays the main thing to press. */
+/* The two side by side under Start, wrapping onto two lines if they must. */
+.extras {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
 .guess-link {
   display: inline-block;
-  margin-top: 1rem;
   padding: 0.6rem 1.6rem;
   font-family: Fredoka, system-ui, sans-serif;
   font-size: 1.1rem;
@@ -2050,4 +2058,113 @@ svg:has(.infected-cell) {
   .infected-cell {
     animation: none;
   }
+}
+
+/* The Timeline page (game/timeline.js): one moment per pal, oldest first,
+   down a line with a dot at each year. */
+.timeline {
+  position: relative;
+  margin: 0 auto;
+  padding: 0; /* an ol indents by default, which would push the spine off-centre */
+  max-width: 34rem;
+  list-style: none;
+}
+
+/* The spine the dots sit on, in the gap between the year and her picture. */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 1.2rem;
+  bottom: 1.2rem;
+  left: calc(3.19rem - 1px);
+  width: 2px;
+  background: #bfe6de;
+}
+
+.tl-item {
+  position: relative; /* for the dot */
+  display: grid;
+  /* A column of its own for the spine, so the dot has room on both sides
+     rather than being squeezed between the year and her picture. */
+  grid-template-columns: 2.3rem 0.9rem 3.2rem 1fr;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+}
+
+/* The dot on the spine, level with the digits of the year and with her
+   name in the card beside it: all three centre on 16.8px from the top. */
+.tl-item::before {
+  content: '';
+  position: absolute;
+  top: 0.8rem;
+  left: calc(3.19rem - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0f766e;
+}
+
+/* The year and her picture line up with the top of the card, so a long fact
+   grows downwards rather than pushing them out of line. */
+.tl-year {
+  grid-column: 1;
+  align-self: start;
+  padding-top: 0.55rem;
+  text-align: right;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #0f766e;
+}
+
+.tl-pal {
+  grid-column: 3;
+  align-self: start;
+  text-decoration: none;
+}
+
+.tl-tile {
+  display: block;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 14px;
+}
+
+.tl-tile svg {
+  width: 100%;
+  height: 100%;
+}
+
+.tl-body {
+  grid-column: 4;
+  padding: 0.5rem 0.7rem 0.6rem;
+  border-radius: 14px;
+  background: #f6fffd;
+  text-align: left;
+}
+
+/* Her name, then her species: one line, so the fact gets the full width. */
+.tl-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.4rem;
+  margin: 0 0 0.2rem;
+}
+
+.tl-name {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #134e4a;
+}
+
+.tl-species {
+  font-size: 0.76rem;
+  color: #5d7480;
+}
+
+.tl-what {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: #1f3b43;
 }
