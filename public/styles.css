@@ -2085,12 +2085,13 @@ svg:has(.infected-cell) {
   display: grid;
   grid-template-columns: 3rem 3.2rem 1fr;
   gap: 0.55rem;
-  align-items: start;
   margin-bottom: 1rem;
 }
 
+/* The year and her picture sit level with the middle of what she did,
+   however many lines that runs to, so each row reads as one band. */
 .tl-year {
-  padding-top: 0.55rem;
+  align-self: center;
   text-align: right;
   font-size: 0.9rem;
   font-weight: 800;
@@ -2099,7 +2100,9 @@ svg:has(.infected-cell) {
 
 .tl-pal {
   position: relative; /* over the line */
-  display: block;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   text-decoration: none;
 }
 
