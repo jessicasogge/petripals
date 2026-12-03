@@ -68,7 +68,7 @@ export const QUIZ_FACTS = {
     "Goldie's golden pigment helps her fight off the immune system.",
     "MRSA is a type of Goldie that resists methicillin and related drugs, and often others too.",
     "Penicillin was discovered after Fleming saw mold stop Goldie growing on a culture plate.",
-    "Goldie usually makes coagulase, which clots plasma, a classic test that helps identify her.",
+    "Goldie usually makes coagulase, which clots plasma, a classic test used to identify her.",
   ],
   ceres: [
     "Ceres shares her PetriPal name with the Roman goddess of grain, fitting for a rice lover.",
@@ -143,17 +143,17 @@ export const QUIZ_FACTS = {
     "Diffany's name comes from *difficile*, Latin for \"difficult\": she was so hard to grow.",
     "Diffany's colonies glow yellow-green under UV light and smell a bit like a horse stable.",
     "A transplant of healthy gut bacteria (a \"poop transplant\") can help clear Diffany out.",
-    "Diffany was renamed in 2016, from *Clostridium* to *Clostridioides*.",
+    "Diffany's move from *Clostridium* to *Clostridioides* was proposed in 2016.",
   ],
   nova: [
-    "Nova grows as long, thin filaments that branch again and again, a bit like a fungus.",
-    "As her colony ages, Nova's filaments break apart into short rods.",
-    "Nova's colonies look dry and chalky, and they can smell musty, like a damp basement.",
+    "Nova grows long, thin, branching filaments that look a bit like fungal threads.",
+    "As Nova's colony ages, her filaments can break into short rods and round cells.",
+    "Nova's colonies can look dry and chalky and smell musty, like a damp basement.",
     "Nova's genus is named for Edmond Nocard, a French vet who found its first member in cows.",
   ],
   pearl: [
     "Some strains of Pearl are so slimy that a loop pulls their colonies into a long string.",
-    "Pearl's genus is named for Edwin Klebs, a German microbiologist.",
+    "Pearl's genus honors Edwin Klebs, a German-Swiss microbiologist.",
     "Pearl was first described by Carl Friedländer in 1882, so she's \"Friedländer's bacillus.\"",
     "Pearl's pneumonia can make thick, dark red \"currant jelly\" sputum.",
   ],
@@ -176,31 +176,31 @@ export const QUIZ_FACTS = {
     "Clumps of Dina survived three years outside the International Space Station.",
   ],
   ari: [
-    "Ari grows in long chains of cells, called filaments, that look like strings of beads.",
-    "When nitrogen runs low, some of Ari's cells turn into heterocysts that fix nitrogen.",
+    "Ari grows in long chains of cells called filaments, like strings of beads.",
+    "When usable nitrogen runs low, some of Ari's cells become nitrogen-fixing heterocysts.",
     "Ari's heterocysts trade nitrogen to their neighbors for sugar the neighbors make.",
-    "Ari's blue-green color comes from chlorophyll plus a blue pigment called phycocyanin.",
+    "Ari's blue-green color comes from chlorophyll and a blue pigment called phycocyanin.",
   ],
   marina: [
     "Marina was first described in 1926, from sick fish at the Philadelphia Aquarium.",
     "Marina causes \"fish tank granuloma,\" a skin infection often on people's hands.",
-    "Scientists study Marina in zebrafish to learn how immune cells form granulomas in TB.",
-    "Waterproof gloves help keep Marina out of cuts when you clean a fish tank."
+    "Marina helps scientists study TB granulomas, clusters of immune cells, in zebrafish.",
+    "Wearing waterproof gloves when cleaning fish tanks helps keep Marina out of cuts."
   ],
   bree: [
-    "Bree was first isolated in 1887 from a soldier on Malta who died of Malta fever.",
+    "Bree was first isolated from a soldier on Malta who died of Malta fever.",
     "Bree's species name, melitensis, comes from Melita, the Latin name for Malta.",
     "Bree mainly infects goats and sheep and can reach people through their raw milk.",
     "Bree causes brucellosis, also called undulant fever for its waves of fever."
   ],  nessa: [
     "Nessa's species name, meningitidis, refers to meningitis, an illness she can cause.",
-    "Nessa was isolated in 1887 by Anton Weichselbaum from patients with meningitis.",
+    "Nessa was first identified in 1887 by Anton Weichselbaum, a doctor in Vienna.",
     "About one in ten people carry Nessa in their throat without getting sick.",
     "Nessa is also called the meningococcus, a bacterium that can cause meningitis."
   ],  hallie: [
     "In 1984, Barry Marshall drank a culture of Hallie and developed stomach inflammation.",
     "Hallie's discovery helped show that bacteria, not just acid, can cause stomach ulcers.",
-    "Marshall and Warren won the 2005 Nobel Prize for discovering Hallie and her role.",
+    "Marshall and Warren won a Nobel Prize in 2005 for discovering Hallie and her role.",
     "Hallie's species name, pylori, refers to the stomach's outlet into the small intestine."
   ],  cora: [
     "In 1925, sled dog teams carried antitoxin 674 miles to Nome to fight Cora's disease.",
