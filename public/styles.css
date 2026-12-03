@@ -211,9 +211,17 @@ body {
 
 /* The home page's second button, under Start: Who’s That Pal?
    (whos-that-pal.html). Outlined, so Start stays the main thing to press. */
+/* The two side by side under Start, wrapping onto two lines if they must. */
+.extras {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
 .guess-link {
   display: inline-block;
-  margin-top: 1rem;
   padding: 0.6rem 1.6rem;
   font-family: Fredoka, system-ui, sans-serif;
   font-size: 1.1rem;
@@ -2052,7 +2060,7 @@ svg:has(.infected-cell) {
   }
 }
 
-/* Through the Years (game/timeline.js): one moment per pal, oldest first,
+/* The Timeline page (game/timeline.js): one moment per pal, oldest first,
    down a line with her picture beside the year. */
 .timeline {
   position: relative;
