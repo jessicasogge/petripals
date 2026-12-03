@@ -2054,13 +2054,6 @@ svg:has(.infected-cell) {
 
 /* Through the Years (game/timeline.js): one moment per pal, oldest first,
    down a line with her picture beside the year. */
-.tl-lede {
-  margin: -0.5rem 0 1.5rem;
-  text-align: center;
-  font-size: 0.9rem;
-  color: #475569;
-}
-
 .timeline {
   position: relative;
   margin: 0 auto;
