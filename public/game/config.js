@@ -73,7 +73,7 @@ export const SPECIES = {
       "Mona is a common cause of swimmer's ear, an infection of the outer ear canal.",
       "Mona can survive in distilled water, where there are almost no nutrients.",
       "Mona's colonies may have a metallic sheen and can make blue-green pigments.",
-      "In 1882, Carle Gessard found Mona in the blue green pus on soldiers' bandages.",
+      "In 1882, Carle Gessard found Mona in the blue green pus on wound bandages.",
     ],
     scientific: 'Pseudomonas aeruginosa',
     micrometers: 2, // her picture's real length: one cell
@@ -208,7 +208,7 @@ export const SPECIES = {
   coco: {
     facts: [
       "Despite her name, Coco doesn't cause the flu.",
-      "During the 1889 to 1890 flu pandemic, Coco was mistakenly thought to cause influenza.",
+      "In 1892, Pfeiffer blamed Coco for the 1889 flu pandemic. A virus caused it.",
       "\"Haemophilus\" means blood-loving: Coco needs X and V growth factors that blood provides.",
       "Coco grows best on \"chocolate agar,\" made from heated blood.",
       "On blood agar, Coco can grow near Goldie, borrowing growth factors Goldie releases.",
@@ -595,7 +595,7 @@ export const SPECIES = {
       "In 2011, cantaloupes carrying Lissie caused one of the deadliest U.S. food outbreaks.",
       "Lissie can cross the placenta, so pregnant people are told to skip some risky foods.",
       "Lissie's genus honors surgeon Joseph Lister, and so does Listerine mouthwash.",
-      "Lissie was first described in 1926, after she sickened lab rabbits in Cambridge, England.",
+      "Lissie was named in 1926, after she sickened lab rabbits in Cambridge, England.",
       "Lissie's \"monocytogenes\" comes from the monocytes that piled up in those rabbits' blood.",
       "On blood agar, Lissie makes a narrow, faint ring of beta-hemolysis.",
       "Lissie is catalase-positive, which helps tell her apart from *Streptococcus*.",
@@ -874,7 +874,7 @@ export const SPECIES = {
       "Diffany makes two toxins, called toxin A and toxin B, that inflame the colon.",
       "Diffany's colonies glow yellow-green under UV light and smell a bit like a horse stable.",
       "A transplant of healthy gut bacteria (a \"poop transplant\") can help clear Diffany out.",
-      "Diffany was renamed in 2016, from *Clostridium* to *Clostridioides*.",
+      "Diffany's move from *Clostridium* to *Clostridioides* was proposed in 2016.",
       "Many healthy babies carry Diffany without ever getting sick.",
       "Diffany swims with flagella spread all over her body.",
     ],
@@ -1514,7 +1514,7 @@ export const SPECIES = {
       "Cleo's species can make over 20 toxins, but different strains make different sets.",
       "Cleo lives in soil and in the guts of people and animals.",
       "Cleo's gas can tear milk curds apart in a lab test called stormy fermentation.",
-      "In 1892, William Welch found Cleo and called her the gas bacillus.",
+      "In 1892, William Welch and George Nuttall found Cleo, the gas bacillus.",
     ],
     scientific: 'Clostridium perfringens',
     micrometers: 5, // her picture's real length: one cell
