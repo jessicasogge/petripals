@@ -54,11 +54,9 @@
 // pop-up at the end of every level or race, win or lose (see game/facts.js).
 // Put other bacteria's scientific names between asterisks (*Bacillus
 // anthracis*) and the pop-up shows them in italics.
-// A fact wrapped in quiz() is one that points to a single pal, so Who's That
-// Pal? can ask it (game/quiz-facts.js). The rest are true but fit several
-// pals ("Colette is a Gram-negative rod, so she stains pink"), and the quiz
-// leaves those alone. Marking the fact itself keeps the choice next to what
-// it is judging, so a fact is written, and judged, in one place.
+
+// A fact wrapped in quiz() points to a single pal, so Who's That Pal? can
+// ask it (game/quiz-facts.js). The rest fit several pals, and it skips them.
 const quiz = (text) => ({ text, quiz: true });
 
 // A fact is a plain string, or a quiz() one. These read either.
