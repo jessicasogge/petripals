@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { SPECIES } from '../public/game/config.js';
+import { SPECIES, factsOf } from '../public/game/config.js';
 import { plainText } from '../public/game/italics.js';
 
 const file = (name) => readFileSync(resolve(process.cwd(), 'public', name), 'utf8');
@@ -125,7 +125,7 @@ describe("a pal's profile", () => {
     await open('pal-profile.html', 'game/pal-profile.js', '?pal=marina');
     expect([...document.querySelectorAll('.profile h2')].map((h) => h.textContent)).toContain('Fun Facts');
     const facts = [...document.querySelectorAll('.profile-facts li')].map((li) => li.textContent);
-    expect(facts).toEqual(SPECIES.marina.facts.map(plainText));
+    expect(facts).toEqual(factsOf(SPECIES.marina).map(plainText));
     expect(document.querySelector('.profile-facts i')).not.toBeNull();
   });
 
@@ -138,7 +138,7 @@ describe("a pal's profile", () => {
     for (const id of Object.keys(SPECIES)) {
       await open('pal-profile.html', 'game/pal-profile.js', `?pal=${id}`);
       expect(location.replace, id).not.toHaveBeenCalled();
-      expect(document.querySelectorAll('.profile-facts li').length, id).toBe(SPECIES[id].facts.length);
+      expect(document.querySelectorAll('.profile-facts li').length, id).toBe(factsOf(SPECIES[id]).length);
     }
   });
 

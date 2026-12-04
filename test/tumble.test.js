@@ -7,7 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { GAME, SPECIES, TUMBLE } from '../public/game/config.js';
+import { GAME, SPECIES, TUMBLE, factsOf } from '../public/game/config.js';
 
 const fake = vi.hoisted(() => ({ colony: null }));
 
@@ -265,7 +265,7 @@ describe('winning', () => {
     expect(banner.querySelector('h2').textContent).toBe('You found the food!');
     expect(banner.querySelector('.win-message').textContent)
       .toBe(`Your colony reached ${TARGET} cells with 3 tumbles.`);
-    expect(SPECIES.mona.facts).toContain(document.querySelector('.fun-fact-text').textContent);
+    expect(factsOf(SPECIES.mona)).toContain(document.querySelector('.fun-fact-text').textContent);
     expect(track).toHaveBeenCalledWith('tumble/won/mona', `Mona grew ${TARGET} cells in 3 tumbles`);
   });
 

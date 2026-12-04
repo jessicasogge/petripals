@@ -6,8 +6,8 @@ import { PALS } from '../public/game/pals.js';
 import { QUIZ_FACTS } from '../public/game/quiz-facts.js';
 
 describe('the quiz facts', () => {
-  // Jess picks these to point to one pal each, sometimes reworded from the
-  // pop-up facts in config.js, so they're checked here on their own.
+  // Jess picks these to point to one pal each: they're the facts marked
+  // quiz() in config.js (see quizFactsOf), so they're checked here on their own.
   it.each(PALS.map((pal) => [pal.name, pal.id]))('%s has quiz facts that each name her', (name, id) => {
     const facts = QUIZ_FACTS[id];
     expect(facts.length).toBeGreaterThan(0);

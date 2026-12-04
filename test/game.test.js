@@ -8,7 +8,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { GAME, LEVELS, SPECIES } from '../public/game/config.js';
+import { GAME, LEVELS, SPECIES, factsOf } from '../public/game/config.js';
 import { DRUG_FACTS } from '../public/game/drug-facts.js';
 
 // A stand-in colony whose cell count and division timing each test sets.
@@ -312,7 +312,7 @@ describe('the fun fact', () => {
     fake.colony.setCells(4);
     frame();
     vi.runAllTimers();
-    expect(SPECIES.goldie.facts).toContain(factShown());
+    expect(factsOf(SPECIES.goldie)).toContain(factShown());
   });
 
   it('shows how the drug she touched works on a game over, instead of a fact about her', () => {
@@ -328,7 +328,7 @@ describe('the fun fact', () => {
     fake.hit = { ...disk(0.05), antibiotic: { code: 'XYZ', name: 'Madeupmycin' } };
     frame();
     vi.runAllTimers();
-    expect(SPECIES.vi.facts).toContain(factShown());
+    expect(factsOf(SPECIES.vi)).toContain(factShown());
   });
 });
 

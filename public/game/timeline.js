@@ -1,7 +1,7 @@
 // Through the years: one moment per pal, oldest first, taken from the fun
 // facts she already has (`facts` in config.js). Nothing here is written
 // twice; the page is the roster in the order the world ran into them.
-import { SPECIES } from './config.js';
+import { factsOf, SPECIES } from './config.js';
 import { plainText, speciesName } from './italics.js';
 import { pageReady, watchLoading } from './loading.js';
 import { PALS, palById, palTile } from './pals.js';
@@ -19,7 +19,7 @@ export function yearIn(fact) {
 // rather than a judgement, so nobody has to decide which of Penny's two
 // turns at proving DNA carries genes is the better story.
 export function momentFor(id) {
-  const dated = SPECIES[id].facts
+  const dated = factsOf(SPECIES[id])
     .map((fact) => ({ fact, year: yearIn(fact) }))
     .filter((moment) => moment.year !== null)
     .sort((a, b) => a.year - b.year);

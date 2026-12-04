@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { JSDOM } from 'jsdom';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildId, buildSite, SITE_URL } from '../scripts/build-site.js';
-import { SPECIES } from '../public/game/config.js';
+import { SPECIES, factsOf } from '../public/game/config.js';
 import { plainText } from '../public/game/italics.js';
 import { PALS } from '../public/game/pals.js';
 
@@ -92,7 +92,7 @@ describe('the built site', () => {
     // Her stained picture keeps its stain colors.
     expect(doc.querySelector('.profile-stain-pal svg [style*="fill"]')).not.toBeNull();
     const facts = [...doc.querySelectorAll('.profile-facts li')].map((li) => li.textContent);
-    expect(facts).toEqual(SPECIES.hallie.facts.map(plainText));
+    expect(facts).toEqual(factsOf(SPECIES.hallie).map(plainText));
     // Her plates and the buttons to pick one, which need no script.
     // (Her own plate is blood agar, so it isn't one of the three to compare.)
     expect(doc.querySelectorAll('.plate-panels .profile-plate')).toHaveLength(3);

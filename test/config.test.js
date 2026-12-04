@@ -1,7 +1,7 @@
 // Checks that the game's settings in config.js are complete and sensible.
 // (The pals' names and drawings are checked in pals.test.js.)
 import { describe, expect, it } from 'vitest';
-import { GAME, LEVELS, MIXED, SPECIES } from '../public/game/config.js';
+import { GAME, LEVELS, MIXED, SPECIES, factText, factsOf, quizFactsOf } from '../public/game/config.js';
 import { PALS as DRAWINGS } from '../public/game/pals.js';
 
 const PALS = Object.keys(SPECIES);
@@ -407,12 +407,41 @@ describe('how each pal gets around', () => {
   it('agrees with her facts about flagella', () => {
     // A pal whose facts say she has no flagella doesn't swim as a rival.
     for (const [pal, species] of Object.entries(SPECIES)) {
-      const saysNone = species.facts.some((fact) => /\bno flagell(a|um)\b/.test(fact));
+      const saysNone = factsOf(species).some((fact) => /\bno flagell(a|um)\b/.test(fact));
       if (saysNone) expect(['still', 'crawls'], pal).toContain(species.swims);
     }
     // And the two who have none but still get about say so.
     expect(SPECIES.myra.swims).toBe('crawls'); // glides
     expect(SPECIES.nessa.swims).toBe('crawls'); // twitches on her pili
+  });
+});
+
+describe('the facts marked for the quiz', () => {
+  // A fact is a plain string, or quiz("...") when it points to one pal on
+  // its own. Who's That Pal? is built from the marked ones, so the mark is
+  // the only place the choice is written down.
+  it('are written as a string or a quiz() fact, and nothing else', () => {
+    for (const [pal, species] of Object.entries(SPECIES)) {
+      for (const fact of species.facts) {
+        if (typeof fact === 'string') continue;
+        expect(Object.keys(fact).sort(), pal).toEqual(['quiz', 'text']);
+        expect(typeof fact.text, pal).toBe('string'); // not quiz(quiz(...))
+        expect(fact.quiz, pal).toBe(true);
+      }
+    }
+  });
+
+  it('are what the quiz asks, and the only thing it asks', () => {
+    for (const [pal, species] of Object.entries(SPECIES)) {
+      const marked = species.facts.filter((fact) => typeof fact !== 'string');
+      expect(quizFactsOf(species), pal).toEqual(marked.map(factText));
+    }
+  });
+
+  it('leave nobody out: every pal has some to be asked about', () => {
+    for (const [pal, species] of Object.entries(SPECIES)) {
+      expect(quizFactsOf(species).length, pal).toBeGreaterThan(0);
+    }
   });
 });
 
