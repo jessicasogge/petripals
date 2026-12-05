@@ -19,6 +19,12 @@ afterEach(() => {
 
 const card = () => document.querySelector('.loading-overlay');
 
+// The picker, mode, rival and dish pages start with the card in their HTML.
+const pageHtml = (name) => {
+  const page = readFileSync(resolve(process.cwd(), 'public', name), 'utf8');
+  return page.slice(page.indexOf('<body'), page.indexOf('</body>'));
+};
+
 describe('the loading card', () => {
   it('is not on the page until something loads', () => {
     expect(card()).toBeNull();
@@ -59,12 +65,6 @@ describe('the loading card', () => {
 });
 
 describe('a page that starts covered', () => {
-  // The picker, mode, rival and dish pages start with the card in their HTML.
-  const pageHtml = (name) => {
-    const page = readFileSync(resolve(process.cwd(), 'public', name), 'utf8');
-    return page.slice(page.indexOf('<body'), page.indexOf('</body>'));
-  };
-
   it('is taken away by pageReady, and stays see-through after', () => {
     document.body.outerHTML = pageHtml('pal-picker.html');
     expect(card().hidden).toBe(false);
@@ -94,6 +94,78 @@ describe('a page that starts covered', () => {
       expect(normalize(started)).toBe(normalize(made));
     },
   );
+});
+
+describe('a page that never loads', () => {
+  // The dish page, covered by the card its HTML starts with, whose script
+  // never arrives. game/errors.js is what notices and calls pageFailed.
+  const covered = () => { document.body.outerHTML = pageHtml('petri-dish.html'); };
+  const stubWindow = () => ({ location: { reload: vi.fn() } });
+
+  it('says so, and offers the one thing that helps', () => {
+    covered();
+    loading.pageFailed(stubWindow());
+    expect(card().hidden).toBe(false);
+    expect(card().querySelector('.failed-text').textContent).toBe("The game didn't load.");
+    expect(card().querySelector('.failed-hint').textContent)
+      .toBe("Something it needed didn't arrive. Have another go.");
+    expect(card().querySelector('.failed-retry').textContent).toBe('Try again');
+    // No cells going on dividing over a page that isn't coming.
+    expect(card().querySelector('.loading-cells')).toBeNull();
+  });
+
+  it('is an alert, and puts the keyboard on the button', () => {
+    covered();
+    loading.pageFailed(stubWindow());
+    expect(card().querySelector('[role="alert"]')).not.toBeNull();
+    expect(document.activeElement).toBe(card().querySelector('.failed-retry'));
+  });
+
+  it("stops arriving, so the give-up in styles.css doesn't take the message", () => {
+    covered();
+    loading.pageFailed(stubWindow());
+    expect(card().classList.contains('arriving')).toBe(false);
+    expect(card().classList.contains('failed')).toBe(true);
+  });
+
+  it('loads the page again when the button is pressed', () => {
+    covered();
+    const win = stubWindow();
+    loading.pageFailed(win);
+    card().querySelector('.failed-retry').click();
+    expect(win.location.reload).toHaveBeenCalled();
+  });
+
+  it('leaves a page that was filled in alone: the game is running', () => {
+    covered();
+    loading.pageReady();
+    loading.pageFailed(stubWindow());
+    expect(card().hidden).toBe(true);
+    expect(card().querySelector('.failed-retry')).toBeNull();
+  });
+
+  it('leaves the card shown on the way out alone: that page is fine', () => {
+    loading.showLoading();
+    loading.pageFailed(stubWindow());
+    expect(card().textContent).toBe('Growing the colony…');
+  });
+
+  it('gives way if the page turns out to be fine after all', () => {
+    // A file that wasn't the one filling the page in (game/stale.js, say)
+    // can fail while the page's own script goes on to finish.
+    covered();
+    loading.pageFailed(stubWindow());
+    loading.pageReady();
+    expect(card()).toBeNull();
+    // And leaving later shows the usual card, not that message again.
+    loading.showLoading();
+    expect(card().textContent).toBe('Growing the colony…');
+  });
+
+  it('has nothing to say on a page that was never covered', () => {
+    expect(() => loading.pageFailed(stubWindow())).not.toThrow();
+    expect(card()).toBeNull();
+  });
 });
 
 describe('goTo', () => {
@@ -270,6 +342,10 @@ describe('every page', () => {
 
   it("gives up covering a page whose script never finishes, so it's never stuck", () => {
     expect(css).toMatch(/\.loading-overlay\.arriving \{[^}]*animation: loading-give-up 0s linear \d+s forwards;/);
+  });
+
+  it('keeps covering a page that failed, so the half built page stays hidden', () => {
+    expect(css).toContain('.loading-overlay.failed {\n  background: #ccfbf1;');
   });
 
   it("waits a moment before fading in, so a quick page change doesn't flash it", () => {

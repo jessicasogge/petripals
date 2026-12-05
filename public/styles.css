@@ -1908,6 +1908,34 @@ body:not(.picker-page) .signature {
   font-size: 1.05rem;
 }
 
+/* The page's script is never going to say it's done, because a file it needed
+   didn't arrive (see game/errors.js). The cover stays solid, so the half
+   built page doesn't show through, but it keeps the message rather than
+   giving up on it. */
+.loading-overlay.failed {
+  background: #ccfbf1;
+}
+
+.failed-card {
+  flex-direction: column;
+  gap: 0.25rem;
+  max-width: 20rem;
+  padding: 1.1rem 1.4rem 1.3rem;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.failed-text {
+  margin: 0;
+}
+
+.failed-hint {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #5d7480;
+}
+
 /* A little cell pinching into two daughter cells, over and over. */
 .loading-cells {
   position: relative;
