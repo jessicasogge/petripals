@@ -82,6 +82,13 @@ export function showLoading() {
 
 export function hideLoading() {
   if (!current()) return;
+  // Swapped for "didn't load" (see pageFailed), and the page turned out fine:
+  // throw it away rather than show that on the way out.
+  if (overlay.classList.contains('failed')) {
+    overlay.remove();
+    overlay = null;
+    return;
+  }
   overlay.hidden = true;
   // From here on it's only shown on the way out, see-through.
   overlay.classList.remove('arriving');
@@ -89,6 +96,44 @@ export function hideLoading() {
 
 // The page is filled in: take away the card it started with.
 export const pageReady = hideLoading;
+
+const FAILED_TEXT = "The game didn't load.";
+const RETRY_TEXT = 'Try again';
+
+// The card, swapped for a way out: game/errors.js calls this when nothing is
+// going to fill the page in. Only while the card is still the one the page
+// started with, because after pageReady the game is running.
+export function pageFailed(win = window) {
+  const el = current();
+  if (!el || el.hidden || !el.classList.contains('arriving')) return;
+  // The cover stays, but the give-up in styles.css must not take the
+  // message with it.
+  el.classList.replace('arriving', 'failed');
+  el.replaceChildren(makeFailedCard(win));
+  el.querySelector('.failed-retry').focus();
+}
+
+function makeFailedCard(win) {
+  const card = document.createElement('div');
+  card.className = 'loading-card failed-card';
+  // An alert, so a screen reader says it without being asked.
+  card.setAttribute('role', 'alert');
+
+  const text = document.createElement('p');
+  text.className = 'failed-text';
+  text.textContent = FAILED_TEXT;
+
+  // No link home: the pal pages sit a folder down, so one written here would
+  // miss on half the site.
+  const retry = document.createElement('button');
+  retry.type = 'button';
+  retry.className = 'pick-btn failed-retry';
+  retry.textContent = RETRY_TEXT;
+  retry.addEventListener('click', () => win.location.reload());
+
+  card.append(text, retry);
+  return card;
+}
 
 // Show the card, then go.
 export function goTo(address) {
