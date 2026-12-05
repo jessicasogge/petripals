@@ -346,6 +346,9 @@ describe('every page', () => {
 
   it('keeps covering a page that failed, so the half built page stays hidden', () => {
     expect(css).toContain('.loading-overlay.failed {\n  background: #ccfbf1;');
+    // Without this the cover fades in from nothing when the message is
+    // swapped in, flashing up the very page it is there to hide.
+    expect(css).toMatch(/\.loading-overlay\.failed \{[^}]*animation: none;/);
   });
 
   it("waits a moment before fading in, so a quick page change doesn't flash it", () => {
