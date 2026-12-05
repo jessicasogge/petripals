@@ -1938,13 +1938,6 @@ body:not(.picker-page) .signature {
   margin: 0;
 }
 
-.failed-hint {
-  margin: 0;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: #5d7480;
-}
-
 /* A little cell pinching into two daughter cells, over and over. */
 .loading-cells {
   position: relative;

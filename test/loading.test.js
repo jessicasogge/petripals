@@ -107,8 +107,6 @@ describe('a page that never loads', () => {
     loading.pageFailed(stubWindow());
     expect(card().hidden).toBe(false);
     expect(card().querySelector('.failed-text').textContent).toBe("The game didn't load.");
-    expect(card().querySelector('.failed-hint').textContent)
-      .toBe("Something it needed didn't arrive. Have another go.");
     expect(card().querySelector('.failed-retry').textContent).toBe('Try again');
     // No cells going on dividing over a page that isn't coming.
     expect(card().querySelector('.loading-cells')).toBeNull();

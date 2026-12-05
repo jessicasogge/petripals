@@ -99,7 +99,6 @@ export function hideLoading() {
 export const pageReady = hideLoading;
 
 const FAILED_TEXT = "The game didn't load.";
-const FAILED_HINT = "Something it needed didn't arrive. Have another go.";
 const RETRY_TEXT = 'Try again';
 
 // The card, swapped for a way out. game/errors.js calls this when one of the
@@ -131,10 +130,6 @@ function makeFailedCard(win) {
   text.className = 'failed-text';
   text.textContent = FAILED_TEXT;
 
-  const hint = document.createElement('p');
-  hint.className = 'failed-hint';
-  hint.textContent = FAILED_HINT;
-
   // Loading it again is the one thing that helps, and the one thing that is
   // right from every page: the pal pages sit a folder down, so a link home
   // written here would miss on half the site.
@@ -144,7 +139,7 @@ function makeFailedCard(win) {
   retry.textContent = RETRY_TEXT;
   retry.addEventListener('click', () => win.location.reload());
 
-  card.append(text, hint, retry);
+  card.append(text, retry);
   return card;
 }
 
