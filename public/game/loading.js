@@ -82,9 +82,8 @@ export function showLoading() {
 
 export function hideLoading() {
   if (!current()) return;
-  // It had already been swapped for "didn't load" (see pageFailed) and the
-  // page turned out fine after all: throw it away rather than show that
-  // message on the way out. The next one made is the usual card again.
+  // Swapped for "didn't load" (see pageFailed), and the page turned out fine:
+  // throw it away rather than show that on the way out.
   if (overlay.classList.contains('failed')) {
     overlay.remove();
     overlay = null;
@@ -101,20 +100,14 @@ export const pageReady = hideLoading;
 const FAILED_TEXT = "The game didn't load.";
 const RETRY_TEXT = 'Try again';
 
-// The card, swapped for a way out. game/errors.js calls this when one of the
-// page's files doesn't arrive, or its script breaks on the way up: either way
-// nothing is going to fill the page in, and the cells would go on dividing
-// over a page that is never coming.
-//
-// Only while the card is still the one the page started with (class
-// "arriving"). Once pageReady has taken it away the game is running, and a
-// fault after that is not this card's business.
+// The card, swapped for a way out: game/errors.js calls this when nothing is
+// going to fill the page in. Only while the card is still the one the page
+// started with, because after pageReady the game is running.
 export function pageFailed(win = window) {
   const el = current();
   if (!el || el.hidden || !el.classList.contains('arriving')) return;
-  // Not arriving any more: the cover stays, so the half built page behind it
-  // doesn't show, but the eight second give-up in styles.css must not take
-  // the message away with it.
+  // The cover stays, but the give-up in styles.css must not take the
+  // message with it.
   el.classList.replace('arriving', 'failed');
   el.replaceChildren(makeFailedCard(win));
   el.querySelector('.failed-retry').focus();
@@ -130,9 +123,8 @@ function makeFailedCard(win) {
   text.className = 'failed-text';
   text.textContent = FAILED_TEXT;
 
-  // Loading it again is the one thing that helps, and the one thing that is
-  // right from every page: the pal pages sit a folder down, so a link home
-  // written here would miss on half the site.
+  // No link home: the pal pages sit a folder down, so one written here would
+  // miss on half the site.
   const retry = document.createElement('button');
   retry.type = 'button';
   retry.className = 'pick-btn failed-retry';

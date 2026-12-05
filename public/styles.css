@@ -1908,19 +1908,17 @@ body:not(.picker-page) .signature {
   font-size: 1.05rem;
 }
 
-/* The page's script is never going to say it's done, because a file it needed
-   didn't arrive (see game/errors.js). The cover stays solid, so the half
-   built page doesn't show through, but it keeps the message rather than
-   giving up on it. */
+/* A file the page needed didn't arrive (see game/errors.js). The cover stays
+   solid, and keeps the message rather than giving up on it. */
 .loading-overlay.failed {
   background: #ccfbf1;
-  /* No animation of its own. Dropping "arriving" swaps which one applies,
-     and a different one starts from the beginning: the cover would fade from
-     nothing, flashing up the half built page it is there to hide. */
+  /* Dropping "arriving" swaps which animation applies, and a different one
+     starts from the beginning: the cover would fade up from nothing,
+     flashing the half built page it is there to hide. */
   animation: none;
 }
 
-/* The message fades in instead, over a cover that never moves. */
+/* The message fades in instead, over a cover that stays put. */
 .loading-overlay.failed .loading-card {
   animation: loading-in 0.2s ease-out both;
 }

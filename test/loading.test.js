@@ -97,8 +97,7 @@ describe('a page that starts covered', () => {
 });
 
 describe('a page that never loads', () => {
-  // The dish page, covered by the card its HTML starts with, whose script
-  // never arrives. game/errors.js is what notices and calls pageFailed.
+  // The dish page, covered by the card its HTML starts with.
   const covered = () => { document.body.outerHTML = pageHtml('petri-dish.html'); };
   const stubWindow = () => ({ location: { reload: vi.fn() } });
 
@@ -149,8 +148,7 @@ describe('a page that never loads', () => {
   });
 
   it('gives way if the page turns out to be fine after all', () => {
-    // A file that wasn't the one filling the page in (game/stale.js, say)
-    // can fail while the page's own script goes on to finish.
+    // game/stale.js, say, can fail while the page's own script finishes.
     covered();
     loading.pageFailed(stubWindow());
     loading.pageReady();
@@ -344,8 +342,7 @@ describe('every page', () => {
 
   it('keeps covering a page that failed, so the half built page stays hidden', () => {
     expect(css).toContain('.loading-overlay.failed {\n  background: #ccfbf1;');
-    // Without this the cover fades in from nothing when the message is
-    // swapped in, flashing up the very page it is there to hide.
+    // Or the cover fades up from nothing, flashing the half built page.
     expect(css).toMatch(/\.loading-overlay\.failed \{[^}]*animation: none;/);
   });
 

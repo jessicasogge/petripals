@@ -10,8 +10,7 @@ vi.mock('../public/game/track.js', async (original) => ({
 }));
 const { track } = await import('../public/game/track.js');
 
-// The card errors.js puts up when a page's script never arrives; its own
-// tests are in loading.test.js.
+// The card errors.js puts up; its own tests are in loading.test.js.
 vi.mock('../public/game/loading.js', async (original) => ({
   ...(await original()),
   pageFailed: vi.fn(),
@@ -194,8 +193,8 @@ describe('watching the page', () => {
     };
   }
 
-  // A script that wouldn't load, as the browser hands it over: an error
-  // event aimed at the element, with no message on it at all.
+  // A script that wouldn't load, as the browser hands it over: aimed at the
+  // element, with no message on it.
   const scriptTag = (src) => ({ target: { tagName: 'SCRIPT', src } });
 
   it('counts a script error', () => {
@@ -216,8 +215,7 @@ describe('watching the page', () => {
   it("hears a file that wouldn't load, whose event doesn't bubble up here", () => {
     const win = fakeWindow();
     errors.watchErrors(win);
-    // A file that won't load fires at the element it was asked for, and that
-    // event doesn't bubble: only a capturing listener on the page sees it.
+    // That event doesn't bubble, so only a capturing listener sees it.
     expect(win.capturing('error')).toBe(true);
   });
 
