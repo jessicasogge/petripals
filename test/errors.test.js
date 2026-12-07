@@ -10,6 +10,13 @@ vi.mock('../public/game/track.js', async (original) => ({
 }));
 const { track } = await import('../public/game/track.js');
 
+// The card errors.js puts up; its own tests are in loading.test.js.
+vi.mock('../public/game/loading.js', async (original) => ({
+  ...(await original()),
+  pageFailed: vi.fn(),
+}));
+const { pageFailed } = await import('../public/game/loading.js');
+
 let errors;
 
 // GoatCounter's script has loaded, or hasn't yet.
@@ -18,6 +25,7 @@ const notLoaded = () => { delete window.goatcounter; };
 
 beforeEach(async () => {
   track.mockClear();
+  pageFailed.mockClear();
   loaded();
   vi.resetModules();
   errors = await import('../public/game/errors.js');
@@ -90,6 +98,42 @@ describe('what one error is counted as', () => {
   });
 });
 
+describe('what a file that never arrived is counted as', () => {
+  it('is the file, because the event says nothing else', () => {
+    expect(errors.describeMissing('https://example.com/petripals/game/main.js'))
+      .toEqual({ path: 'missing/main.js', title: 'Never loaded: main.js' });
+  });
+
+  it('counts it once, and out of the same handful as the errors', () => {
+    for (let i = 0; i < 20; i++) errors.reportMissing('./game/main.js');
+    expect(paths()).toEqual(['missing/main.js']);
+  });
+
+  it('never throws, whatever it is handed', () => {
+    for (const address of [null, undefined, 7, {}]) {
+      expect(() => errors.reportMissing(address)).not.toThrow();
+    }
+  });
+});
+
+describe('telling our own files from everyone else\'s', () => {
+  const here = 'https://jessicasogge.github.io/petripals/petri-dish.html';
+
+  it('says yes to one of ours, written either way', () => {
+    expect(errors.sameSite('./game/main.js', here)).toBe(true);
+    expect(errors.sameSite('https://jessicasogge.github.io/petripals/game/main.js', here)).toBe(true);
+  });
+
+  it("says no to another site's, which is where blocked trackers come from", () => {
+    expect(errors.sameSite('https://gc.zgo.at/count.js', here)).toBe(false);
+  });
+
+  it('says no rather than throwing when there is no telling where we are', () => {
+    expect(errors.sameSite('./game/main.js', undefined)).toBe(false);
+    expect(errors.sameSite('./game/main.js', 'not an address')).toBe(false);
+  });
+});
+
 describe('counting them', () => {
   it('counts an error once, however many times it happens', () => {
     for (let i = 0; i < 20; i++) errors.report({ message: 'boom', source: 'colony.js', line: 9 });
@@ -141,11 +185,17 @@ describe('watching the page', () => {
   function fakeWindow() {
     const handlers = {};
     return {
-      addEventListener: (type, fn) => { handlers[type] = fn; },
-      fire: (type, event) => handlers[type]?.(event),
-      has: (type) => typeof handlers[type] === 'function',
+      location: { href: 'https://example.com/petripals/petri-dish.html' },
+      addEventListener: (type, fn, capture) => { handlers[type] = { fn, capture }; },
+      fire: (type, event) => handlers[type]?.fn(event),
+      has: (type) => typeof handlers[type]?.fn === 'function',
+      capturing: (type) => handlers[type]?.capture === true,
     };
   }
+
+  // A script that wouldn't load, as the browser hands it over: aimed at the
+  // element, with no message on it.
+  const scriptTag = (src) => ({ target: { tagName: 'SCRIPT', src } });
 
   it('counts a script error', () => {
     const win = fakeWindow();
@@ -155,12 +205,59 @@ describe('watching the page', () => {
     expect(track.mock.calls[0][1]).toBe('nope is not defined (game.js:71)');
   });
 
-  it("ignores a picture or script that wouldn't load, which says nothing about the game", () => {
+  it('tells the page its script broke before it could finish', () => {
     const win = fakeWindow();
     errors.watchErrors(win);
-    // No message: the browser fires this at the element, not at the code.
-    win.fire('error', { target: { tagName: 'IMG' } });
+    win.fire('error', { message: 'nope is not defined', filename: './game/game.js', lineno: 71 });
+    expect(pageFailed).toHaveBeenCalledWith(win);
+  });
+
+  it("hears a file that wouldn't load, whose event doesn't bubble up here", () => {
+    const win = fakeWindow();
+    errors.watchErrors(win);
+    // That event doesn't bubble, so only a capturing listener sees it.
+    expect(win.capturing('error')).toBe(true);
+  });
+
+  it("counts one of our scripts that never arrived, and says the page won't come", () => {
+    const win = fakeWindow();
+    errors.watchErrors(win);
+    win.fire('error', scriptTag('https://example.com/petripals/game/main.js'));
+    expect(paths()).toEqual(['missing/main.js']);
+    expect(track.mock.calls[0][1]).toBe('Never loaded: main.js');
+    expect(pageFailed).toHaveBeenCalledWith(win);
+  });
+
+  it('ignores a script from another site, which is how an ad blocker looks', () => {
+    const win = fakeWindow();
+    errors.watchErrors(win);
+    win.fire('error', scriptTag('https://gc.zgo.at/count.js'));
     expect(track).not.toHaveBeenCalled();
+    expect(pageFailed).not.toHaveBeenCalled();
+  });
+
+  it("ignores a picture that wouldn't load, which says nothing about the game", () => {
+    const win = fakeWindow();
+    errors.watchErrors(win);
+    win.fire('error', { target: { tagName: 'IMG', src: 'https://example.com/petripals/cat.png' } });
+    expect(track).not.toHaveBeenCalled();
+    expect(pageFailed).not.toHaveBeenCalled();
+  });
+
+  it('ignores a script with no address of its own', () => {
+    const win = fakeWindow();
+    errors.watchErrors(win);
+    win.fire('error', scriptTag(''));
+    expect(track).not.toHaveBeenCalled();
+    expect(pageFailed).not.toHaveBeenCalled();
+  });
+
+  it('ignores an event with neither an element nor a message', () => {
+    const win = fakeWindow();
+    errors.watchErrors(win);
+    win.fire('error', {});
+    expect(track).not.toHaveBeenCalled();
+    expect(pageFailed).not.toHaveBeenCalled();
   });
 
   it('counts a promise nobody caught, finding the file in its stack', () => {
@@ -179,6 +276,13 @@ describe('watching the page', () => {
     errors.watchErrors(win);
     win.fire('unhandledrejection', { reason: 'the dish never arrived' });
     expect(paths()).toEqual(['js-error/unknown/the-dish-never-arrived']);
+  });
+
+  it('leaves the page be for a rejected promise: the game may be fine', () => {
+    const win = fakeWindow();
+    errors.watchErrors(win);
+    win.fire('unhandledrejection', { reason: new Error('a fetch nobody waited for') });
+    expect(pageFailed).not.toHaveBeenCalled();
   });
 
   it('listens for both, on the real page, as soon as it is loaded', () => {

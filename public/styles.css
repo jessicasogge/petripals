@@ -1908,6 +1908,34 @@ body:not(.picker-page) .signature {
   font-size: 1.05rem;
 }
 
+/* A file the page needed didn't arrive (see game/errors.js). The cover stays
+   solid, and keeps the message rather than giving up on it. */
+.loading-overlay.failed {
+  background: #ccfbf1;
+  /* Dropping "arriving" swaps which animation applies, and a different one
+     starts from the beginning: the cover would fade up from nothing,
+     flashing the half built page it is there to hide. */
+  animation: none;
+}
+
+/* The message fades in instead, over a cover that stays put. */
+.loading-overlay.failed .loading-card {
+  animation: loading-in 0.2s ease-out both;
+}
+
+.failed-card {
+  flex-direction: column;
+  gap: 0.25rem;
+  max-width: 20rem;
+  padding: 1.1rem 1.4rem 1.3rem;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.failed-text {
+  margin: 0;
+}
+
 /* A little cell pinching into two daughter cells, over and over. */
 .loading-cells {
   position: relative;
