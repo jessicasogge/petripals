@@ -167,11 +167,13 @@ body {
   opacity: 0.85;
 }
 
-/* The link to FunGals, the sister game, under the description. */
+/* The link to FunGals, the sister game, under the description. A stated
+   color rather than opacity, which fades the link inside it too, and took
+   it under the 4.5:1 that small text needs. */
 .sister-game {
   margin: 0.75rem auto 0;
   padding: 0 1.25rem;
-  opacity: 0.85;
+  color: #2f6863;
 }
 
 .sister-game a {
@@ -1257,7 +1259,6 @@ a.pal-card:focus-visible {
   font-size: 0.9rem;
   font-weight: 700;
   color: #0f766e;
-  opacity: 0.75;
 }
 
 .guess-fact {
@@ -1702,12 +1703,13 @@ html.input-keys .for-keys {
   animation-play-state: paused;
 }
 
-/* Jess's signature at the foot of every page. */
+/* Jess's signature at the foot of every page. Quiet, but not quieter than
+   4.5:1 on the mint behind it. */
 .signature {
   margin: 2rem 0 1.5rem;
   font-size: 0.85rem;
   letter-spacing: 0.04em;
-  opacity: 0.6;
+  color: #3e7670;
 }
 
 .picker-page .signature {
