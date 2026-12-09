@@ -39,6 +39,20 @@ describe('signature', () => {
   });
 });
 
+describe('landmarks', () => {
+  // <main> is what "skip to main content" skips to, and what a screen reader
+  // offers when someone navigates a page by its landmarks.
+  it.each(PAGES)('%s puts its content in one main', (page) => {
+    const html = readFileSync(file(page), 'utf8');
+    expect([...html.matchAll(/<main[\s>]/g)]).toHaveLength(1);
+  });
+
+  it.each(PAGES)('%s keeps the signature out of it, as a footer of its own', (page) => {
+    const html = readFileSync(file(page), 'utf8');
+    expect(html.indexOf('<footer class="signature"')).toBeGreaterThan(html.indexOf('</main>'));
+  });
+});
+
 describe('the mode choice page', () => {
   // Its descriptions are typed into the page, so check they match the game.
   const html = readFileSync(file('choose-mode.html'), 'utf8');
