@@ -82,21 +82,20 @@ const SALLIE_FLAGELLA = [
 ]
   .map((f) => flagellum('#52525b', ...f))
   .join('');
-// Mirabelle's: the same arrangement as Colette's and Sallie's, with five a
-// side instead of three, spread over a rod that runs a good deal longer.
+// Mirabelle's: Colette's arrangement on a rod of about Colette's size, with
+// four a side instead of three. A swimming Proteus carries more flagella
+// than an E. coli does, but she is the same sort of short rod.
 const MIRABELLE_FLAGELLA = [
-  [50, 84, -120, 34, '0.7s'],
-  [76, 82, -100, 32, '0.66s'],
-  [102, 82, -90, 33, '0.72s'],
-  [128, 82, -80, 32, '0.64s'],
-  [152, 84, -60, 34, '0.74s'],
-  [50, 116, 120, 34, '0.73s'],
-  [76, 118, 100, 32, '0.69s'],
-  [102, 118, 90, 33, '0.75s'],
-  [128, 118, 80, 32, '0.67s'],
-  [152, 116, 60, 34, '0.71s'],
-  [24, 100, 180, 32, '0.6s'],
-  [176, 100, 0, 30, '0.66s'],
+  [62, 79, -115, 34, '0.7s'],
+  [90, 77, -95, 32, '0.66s'],
+  [118, 77, -85, 33, '0.72s'],
+  [142, 79, -65, 34, '0.74s'],
+  [62, 121, 115, 34, '0.73s'],
+  [90, 123, 95, 32, '0.69s'],
+  [118, 123, 85, 33, '0.75s'],
+  [142, 121, 65, 34, '0.71s'],
+  [38, 100, 180, 32, '0.6s'],
+  [162, 100, 0, 30, '0.66s'],
 ]
   .map((f) => flagellum('#0e7490', ...f))
   .join('');
@@ -1546,30 +1545,30 @@ export const PALS = [
       </g>
     `,
   },
-  // Mirabelle: Proteus mirabilis, a long, slim aqua rod with flagella all over.
-  // She's drawn longer and slimmer than Colette and Sallie, who are also rods
-  // with flagella all over: that length is her swarmer cell, the stretched
-  // form she grows to crawl across a plate.
+  // Mirabelle: Proteus mirabilis, an aqua rod with flagella all over.
+  // Drawn at about Colette's size, since away from a plate that's what she is:
+  // a short rod of about 2 micrometers, like an E. coli. The 20 to 80
+  // micrometer swarmer she stretches into on agar isn't what's pictured.
   {
     id: 'mirabelle',
     name: 'Mirabelle',
-    looks: 'a long, slim aqua Proteus mirabilis rod with flagella all around her',
+    looks: 'an aqua Proteus mirabilis rod with flagella all around her',
     motion: 'bob',
     frames: { home: '0 0 200 200', picker: '10 10 180 180', dish: '4 4 192 192' },
     // Her body in her art (not flagella or hairs), for comparing sizes.
-    bodyBox: [24, 82, 176, 118],
+    bodyBox: [36, 75, 164, 125],
     art: `
       <!-- flagella all over her body -->
       ${MIRABELLE_FLAGELLA}
-      <rect x="24" y="82" width="152" height="36" rx="18" fill="#22d3ee" data-stain="body" stroke="#0e7490" stroke-width="4" />
-      <path d="M128 89 Q146 86 162 92" stroke="#ecfeff" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.95" />
-      <circle cx="44" cy="109" r="2.8" fill="#ecfeff" />
+      <rect x="38" y="77" width="124" height="46" rx="23" fill="#22d3ee" data-stain="body" stroke="#0e7490" stroke-width="4" />
+      <path d="M114 84 Q132 80 148 87" stroke="#ecfeff" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.95" />
+      <circle cx="62" cy="111" r="2.8" fill="#ecfeff" />
       <g class="face">
-        <circle cx="87" cy="97" r="6" fill="#083344" />
-        <circle cx="113" cy="97" r="6" fill="#083344" />
+        <circle cx="88" cy="97" r="6" fill="#083344" />
+        <circle cx="112" cy="97" r="6" fill="#083344" />
         <circle cx="89" cy="95" r="2" fill="white" />
-        <circle cx="115" cy="95" r="2" fill="white" />
-        <ellipse cx="72" cy="109" rx="7" ry="4" fill="#f9a8d4" opacity="0.9" />
+        <circle cx="114" cy="95" r="2" fill="white" />
+        <ellipse cx="74" cy="109" rx="7" ry="4" fill="#f9a8d4" opacity="0.9" />
         <ellipse cx="128" cy="109" rx="7" ry="4" fill="#f9a8d4" opacity="0.9" />
         <path d="M94 109 Q100 115 106 109" stroke="#083344" stroke-width="3" fill="none" stroke-linecap="round" />
       </g>

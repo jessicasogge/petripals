@@ -796,6 +796,23 @@ describe('wiggly flagella', () => {
     expect(rod('colette')).toBeGreaterThanOrEqual(2.5);
   });
 
+  it('draws Mirabelle at about the size of Colette, who is the same sort of short rod', () => {
+    // Away from a plate she's about 2 micrometers, like an E. coli, so she
+    // can't be drawn as the long swarmer she turns into on agar.
+    const rod = (id) => {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.innerHTML = palById(id).art;
+      const r = svg.querySelector('rect');
+      return { w: Number(r.getAttribute('width')), h: Number(r.getAttribute('height')) };
+    };
+    const her = rod('mirabelle');
+    const colette = rod('colette');
+    expect(SPECIES.mirabelle.micrometers).toBeLessThanOrEqual(SPECIES.colette.micrometers);
+    expect(her.w).toBeLessThanOrEqual(colette.w);
+    // And no slimmer than Colette: the stretched-out look was the swarmer's.
+    expect(her.w / her.h).toBeLessThan(colette.w / colette.h);
+  });
+
   it("gives Mirabelle flagella all over her, built the same way as Colette's and Sallie's", () => {
     const flagella = (id) => {
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
