@@ -236,12 +236,21 @@ describe('the search box on the picker', () => {
     expect(rule).toContain('font-size: 1rem;');
   });
 
-  it('keeps the buttons below it off the count, on a phone', () => {
-    // Below 760px the two buttons come down off the corners into the flow,
-    // under the search box. A negative top margin there rides up over
-    // however many pals matched.
+  // Everything in the picker's header that follows the search box in the
+  // flow. Each of these was written when the search box wasn't there yet and
+  // the heading was what they followed, so a negative top margin tucked them
+  // up neatly. Now the same margin rides up over the box, or over the count
+  // of how many pals matched.
+  it.each([
+    // The two buttons, once they come down off the corners onto a phone.
+    ['@media (max-width: 760px) {\n  .picker-tools {', 'the buttons, on a phone'],
+    // The captions under the buttons. On a computer the buttons are in the
+    // card's corners (display: contents), so what these follow is the box.
+    ['.scale-caption {', 'the Compare sizes caption'],
+    ['.scope-caption {', 'the Gram stain caption'],
+  ])('leaves room above %s, instead of riding up over the search box', (start) => {
     const css = file('styles.css');
-    const at = css.indexOf('@media (max-width: 760px) {\n  .picker-tools {');
+    const at = css.indexOf(start);
     expect(at).toBeGreaterThan(-1);
     const rule = css.slice(at, css.indexOf('}', at));
     expect(rule).toMatch(/margin: [^-][^;]*;/);
