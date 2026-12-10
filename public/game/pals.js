@@ -1561,8 +1561,8 @@ export const PALS = [
       <!-- flagella all over her body -->
       ${MIRABELLE_FLAGELLA}
       <rect x="38" y="77" width="124" height="46" rx="23" fill="#22d3ee" data-stain="body" stroke="#0e7490" stroke-width="4" />
-      <path d="M114 84 Q132 80 148 87" stroke="#ecfeff" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.95" />
-      <circle cx="62" cy="111" r="2.8" fill="#ecfeff" />
+      <circle cx="142" cy="88" r="4" fill="#ecfeff" />
+      <circle cx="62" cy="112" r="3" fill="#ecfeff" />
       <g class="face">
         <circle cx="88" cy="97" r="6" fill="#083344" />
         <circle cx="112" cy="97" r="6" fill="#083344" />
