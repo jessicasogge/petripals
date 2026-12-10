@@ -133,7 +133,7 @@ describe('the search box on the picker', () => {
     await openPicker();
     type('strep');
     expect(showing()).toEqual(['Penny', 'Scarlett']);
-    expect(count()).toBe('2 of 32 pals');
+    expect(count()).toBe(`2 of ${PALS.length} pals`);
     // Nothing left to page through while a search is on.
     expect(pager().hidden).toBe(true);
   });
