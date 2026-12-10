@@ -145,6 +145,40 @@ describe('the search box on the picker', () => {
     expect(count()).toBe('No pals match. Search by name or species.');
   });
 
+  it('keeps every pal in the page when one search narrows to another', async () => {
+    // The matches are moved off their pages into the results grid, so the
+    // cards a second search replaces are only there: dropping them leaves
+    // them out of the document for good, and anything that looks a pal's
+    // card up by hand (Compare sizes, the Gram stain) then finds nothing.
+    await openPicker();
+    const cards = () => document.querySelectorAll('.pal-card').length;
+    expect(cards()).toBe(PALS.length);
+    type('s');
+    expect(cards()).toBe(PALS.length);
+    type('bacillus');
+    expect(cards()).toBe(PALS.length);
+    // And every one of them still has her picture to be found by.
+    for (const pal of PALS) {
+      expect(document.querySelector(`.pal-icon.${pal.id} svg`), pal.id).not.toBeNull();
+    }
+  });
+
+  it('keeps Compare sizes working after one search narrows to another', async () => {
+    // Compare sizes looks each pal's card up by name and shrinks it. A card
+    // that isn't in the page any more comes back null, which stops the loop
+    // dead: the pals it hadn't reached yet are left at full size.
+    await openPicker();
+    type('s');
+    type('bacillus');
+    document.querySelector('.scale-btn').dispatchEvent(new window.Event('click', { bubbles: true }));
+    // Every pal, not only the ones on screen: the loop has to get to the end.
+    for (const pal of PALS) {
+      const svg = document.querySelector(`.pal-icon.${pal.id} svg`);
+      expect(svg, pal.id).not.toBeNull();
+      expect(svg.style.transform, pal.id).not.toBe('');
+    }
+  });
+
   it('puts every pal back on her own page when the box is emptied', async () => {
     await openPicker();
     const before = [...document.querySelectorAll('.picker-grid[data-page] .pal-card')].map(
