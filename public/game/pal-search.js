@@ -15,20 +15,20 @@ export function tidy(value) {
   return value.trim().toLowerCase().replace(/\s+/g, ' ');
 }
 
-// The two things a pal can be found by: her name, and her genus, which is
-// the first word of her species. A kid who's heard of strep throat still
-// finds Scarlett, because Streptococcus starts the way she typed.
+// What a pal can be found by: her name, and each word of her species, so
+// both halves of it count. A kid who's heard of strep throat finds Scarlett
+// on Streptococcus, and one who's heard of pneumonia finds Penny and Myra on
+// pneumoniae.
 export function searchKeys(pal) {
   // The species name carries *asterisks* around the part that goes in
   // italics (see game/italics.js). They never reach the page, so nobody
   // types them either.
   const { scientific } = SPECIES[pal.id];
-  const [genus] = scientific.replace(/\*/g, '').split(' ');
-  return [tidy(pal.name), tidy(genus)];
+  return [pal.name, ...scientific.replace(/\*/g, '').split(' ')].map(tidy);
 }
 
-// The pals `term` finds, in the order they were given: the ones whose name
-// or genus starts with it, so typing "a" is the pals under A rather than
+// The pals `term` finds, in the order they were given: the ones where one of
+// those starts with it, so typing "a" is the pals filed under A rather than
 // every pal with an a in her somewhere. Nothing typed finds everyone.
 export function palsMatching(pals, term) {
   const wanted = tidy(term);

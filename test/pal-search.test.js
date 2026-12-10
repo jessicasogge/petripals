@@ -53,15 +53,19 @@ describe('what a pal is found by', () => {
     expect(tidy('strep\tthroat')).toBe('strep throat');
   });
 
-  it('is her name and her genus, not the rest of her species', () => {
+  it('is her name and both halves of her species', () => {
     const scarlett = PALS.find((pal) => pal.id === 'scarlett');
-    expect(searchKeys(scarlett)).toEqual(['scarlett', 'streptococcus']);
+    expect(searchKeys(scarlett)).toEqual(['scarlett', 'streptococcus', 'pyogenes']);
   });
 
   it('leaves out the asterisks that only mark italics', () => {
     // Sallie's species is written "*Salmonella* Typhi" (see game/italics.js).
     expect(SPECIES.sallie.scientific).toContain('*');
-    expect(searchKeys(PALS.find((pal) => pal.id === 'sallie'))).toEqual(['sallie', 'salmonella']);
+    expect(searchKeys(PALS.find((pal) => pal.id === 'sallie'))).toEqual([
+      'sallie',
+      'salmonella',
+      'typhi',
+    ]);
   });
 
   it('finds every pal by her own name', () => {
@@ -70,28 +74,39 @@ describe('what a pal is found by', () => {
     }
   });
 
-  it('finds every pal by her genus', () => {
+  it('finds every pal by every word of her species', () => {
     for (const pal of PALS) {
-      const [, genus] = searchKeys(pal);
-      expect(palsMatching(PALS, genus).map((p) => p.id), genus).toContain(pal.id);
+      for (const word of searchKeys(pal).slice(1)) {
+        expect(palsMatching(PALS, word).map((p) => p.id), word).toContain(pal.id);
+      }
     }
+  });
+
+  it('finds the pals of a disease by the half of the species it is named for', () => {
+    expect(palsMatching(bySpecies(PALS), 'pneumoniae').map((p) => p.name)).toEqual([
+      'Pearl',
+      'Myra',
+      'Penny',
+    ]);
   });
 
   it('finds the pals of a genus nobody knows the names of', () => {
     expect(palsMatching(bySpecies(PALS), 'strep').map((p) => p.name)).toEqual(['Penny', 'Scarlett']);
   });
 
-  it('is the pals under A when you type a, not every pal with an a in her', () => {
+  it('is the pals filed under A when you type a, not every pal with an a in her', () => {
     const found = palsMatching(bySpecies(PALS), 'a');
-    expect(found.map((p) => p.name)).toEqual(['Ari', 'Astrid', 'Ana']);
-    // Scarlett has four of them, and starts with neither.
+    // Mona and Goldie on aeruginosa and aureus, the other three on their names.
+    expect(found.map((p) => p.name)).toEqual(['Ari', 'Astrid', 'Ana', 'Mona', 'Goldie']);
+    // Scarlett has four of them, and none of her words begins with one.
     expect(found.map((p) => p.id)).not.toContain('scarlett');
   });
 
-  it('goes on the start of a name, not the middle of one', () => {
-    // Her species is Streptococcus pyogenes, so this is in there twice over.
+  it('goes on the start of a word, not the middle of one', () => {
+    // Scarlett is Streptococcus pyogenes, so this is in there twice over.
     expect(palsMatching(PALS, 'coccus')).toEqual([]);
     expect(palsMatching(PALS, 'carlett')).toEqual([]);
+    expect(palsMatching(PALS, 'ogenes')).toEqual([]);
   });
 
   it('pays no attention to case or stray spaces', () => {
@@ -197,9 +212,11 @@ describe('the search box on the picker', () => {
   it('has a label of its own, not just the words inside it', async () => {
     await openPicker();
     const label = document.querySelector('label[for="pal-search"]');
-    expect(label.textContent).toBe('Find a pal');
+    expect(label.textContent).toBe('Find your pal');
     expect(label.className).toBe('visually-hidden');
     expect(input().id).toBe('pal-search');
+    // What it says to a screen reader and what it shows are the same words.
+    expect(input().placeholder).toBe(label.textContent);
   });
 
   it('lets the field shrink, so the card still fits a 320px screen', () => {
