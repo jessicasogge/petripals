@@ -2,7 +2,9 @@
 // and a button to pick her. The pals are in alphabetical order by species,
 // so it's easy to find the one you're looking for, then split into pages of
 // eight (PAGE_SIZE in pals.js), shown one at a time
-// with Back and More pals buttons to move between them.
+// with Back and More pals buttons to move between them. The search box
+// narrows them to the pals whose name or genus starts with what is typed
+// (game/pal-search.js), in one grid in place of the pages.
 // The microscope button shows every pal as she'd look after a
 // Gram stain, with "Do the stain yourself" to walk the four steps that get
 // there (game/gram-steps.js), and the Compare sizes button shows the pals'
@@ -12,20 +14,33 @@ import { speciesName } from './italics.js';
 import { pageReady, watchLoading } from './loading.js';
 import { bySpecies, cellLength, PALS, palTile, pickerPages, toScale } from './pals.js';
 import { GRAM_STEPS } from './gram-steps.js';
+import { watchSearch } from './pal-search.js';
 import { paintPal, stainPal, unstainPal } from './stain.js';
 import { track } from './track.js';
 
 watchLoading();
 
-const pages = pickerPages(bySpecies(PALS)).map((pals, i) => {
+const sorted = bySpecies(PALS);
+// One card per pal, kept by id: a search moves these same cards about rather
+// than building new ones, so a pal keeps whatever the Gram stain and Compare
+// sizes buttons have done to her.
+const cardOf = new Map(sorted.map((pal) => [pal.id, card(pal)]));
+
+const pagePals = pickerPages(sorted);
+const pages = pagePals.map((pals, i) => {
   const grid = document.createElement('div');
   grid.className = 'picker-grid';
   grid.dataset.page = String(i + 1);
-  grid.append(...pals.map(card));
+  grid.append(...pals.map((pal) => cardOf.get(pal.id)));
   return grid;
 });
-document.querySelector('.picker-pages').append(...pages);
+// Where the pals a search finds go, in place of the pages.
+const results = document.createElement('div');
+results.className = 'picker-grid picker-results';
+results.hidden = true;
+document.querySelector('.picker-pages').append(...pages, results);
 
+const pager = document.querySelector('.picker-pager');
 const back = document.querySelector('.pager-back');
 const more = document.querySelector('.pager-more');
 let current = 0;
@@ -55,7 +70,7 @@ function showPage(index) {
   back.hidden = index === 0;
   more.hidden = index === pages.length - 1;
   // With only one page there's nothing to page through.
-  document.querySelector('.picker-pager').hidden = pages.length < 2;
+  pager.hidden = pages.length < 2;
 }
 
 back.addEventListener('click', () => {
@@ -68,6 +83,25 @@ more.addEventListener('click', () => {
   if (more.hidden) back.focus();
 });
 showPage(savedPage());
+
+watchSearch({
+  pals: sorted,
+  // While something is typed the pages step aside: the matches sit together
+  // in one grid, and there's nothing left to page through.
+  showMatches(found) {
+    results.replaceChildren(...found.map((pal) => cardOf.get(pal.id)));
+    results.hidden = false;
+    for (const grid of pages) grid.hidden = true;
+    pager.hidden = true;
+  },
+  // Box empty: every pal goes home to her own page, and you're back on the
+  // page you were reading.
+  showAll() {
+    pagePals.forEach((pals, i) => pages[i].append(...pals.map((pal) => cardOf.get(pal.id))));
+    results.hidden = true;
+    showPage(current);
+  },
+});
 
 // Her card: the whole card is the link that picks her.
 function card(pal) {

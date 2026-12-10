@@ -441,6 +441,91 @@ body {
   line-height: 1;
 }
 
+/* The search box (game/pal-search.js): type part of a name or a species and
+   only the pals that match stay on the page. Shaped like the two buttons in
+   the corners above it, so it reads as one set of controls. */
+.pal-find {
+  /* A browser that doesn't know <search> yet leaves it inline. */
+  display: block;
+}
+
+.pal-search {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  width: min(20rem, 100%);
+  margin: 0 auto;
+  padding: 0.45em 0.85em;
+  border: 2px solid #99f6e4;
+  border-radius: 999px;
+  background: #f0fdfa;
+}
+
+.pal-search:focus-within {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.18);
+}
+
+.pal-search-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.pal-search-input {
+  flex: 1;
+  /* A text field is about twenty characters wide whether you like it or not,
+     and the picker's card sits in a grid, which takes its smallest size from
+     what's inside it: without these the card is pushed off a 320px screen. */
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  /* Not a drop below 16px: iOS Safari zooms the whole page in on a field
+     with smaller text the moment it's tapped. */
+  font-size: 1rem;
+  color: #134e4a;
+}
+
+/* The ring is drawn around the whole box, so the field inside it doesn't
+   need one of its own. */
+.pal-search-input:focus {
+  outline: none;
+}
+
+.pal-search-input::placeholder {
+  color: #3e7670;
+}
+
+/* Chrome adds its own ✕ to a search field, and there's one of ours already. */
+.pal-search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.pal-search-clear {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #0f766e;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* How many matched. Empty until something is typed, and an empty paragraph
+   takes up no room, so the margin waits until there's something to say. */
+.pal-search-count {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0f766e;
+}
+
+.pal-search-count:not(:empty) {
+  margin-top: 0.7rem;
+}
+
 /* The two buttons sit in the picker's corners; on a phone they share a row. */
 .picker-tools {
   display: contents;
@@ -484,7 +569,10 @@ body {
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.6rem;
-    margin: -0.5rem auto 1rem;
+    /* The row comes down off the corners and into the flow, under the search
+       box. A negative top margin here would ride up over however many pals
+       matched. */
+    margin: 0.9rem auto 1rem;
   }
 
   .scope-btn,

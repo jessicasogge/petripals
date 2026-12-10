@@ -37,6 +37,12 @@ const TEXT = [
   { selector: '.sister-game', color: '#2f6863', behind: '#ccfbf1' },
   { selector: '.sister-game a', color: '#0f766e', behind: '#ccfbf1' },
   { selector: '.guess-counter', color: '#0f766e', behind: '#defcf6' },
+  // The picker's search box, on its own mint fill.
+  { selector: '.pal-search-input', color: '#134e4a', behind: '#f0fdfa' },
+  { selector: '.pal-search-input::placeholder', color: '#3e7670', behind: '#f0fdfa' },
+  { selector: '.pal-search-clear', color: '#0f766e', behind: '#f0fdfa' },
+  // How many matched, on the picker's card: white at 35% over the mint page.
+  { selector: '.pal-search-count', color: '#0f766e', behind: '#defcf6' },
 ];
 
 describe('the page in its own voice', () => {

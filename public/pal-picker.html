@@ -35,6 +35,22 @@
     </div>
     <main class="picker-shell picker-wide">
       <h1>Pick a Pal</h1>
+      <!-- Start typing a name or a species and only the pals that match stay
+           on the page (game/pal-search.js). -->
+      <search class="pal-find">
+        <div class="pal-search">
+          <label class="visually-hidden" for="pal-search">Find your pal</label>
+          <span class="pal-search-icon" aria-hidden="true">🔍</span>
+          <input class="pal-search-input" id="pal-search" type="search"
+                 autocomplete="off" placeholder="Find your pal" />
+          <button class="pal-search-clear" type="button" hidden>
+            <span aria-hidden="true">✕</span>
+            <span class="visually-hidden">Clear the search</span>
+          </button>
+        </div>
+        <!-- How many matched, said out loud for a screen reader. -->
+        <p class="pal-search-count" role="status"></p>
+      </search>
       <div class="picker-tools">
         <!-- Compare sizes: shows the pals' sizes relative to each other. -->
         <button class="scale-btn" type="button" aria-pressed="false">
