@@ -97,6 +97,8 @@ export const COLONIES = {
     caption: 'On XLD agar, her colonies are red, often with black centers from hydrogen sulfide production.' },
   terra: { agar: 'blood', look: 'film', fill: '#e7dfd0', ring: [['clear', 1]],
     caption: 'She swarms across the plate in a thin, almost clear film, so single colonies are hard to find.' },
+  mirabelle: { agar: 'blood', look: 'film', fill: '#ded9cf',
+    caption: 'She swarms out over the plate in wave after wave, so single colonies are hard to find.' },
   lissie: { agar: 'blood', look: 'round', size: [1.8, 2.6], fill: '#efece4', edge: '#a39c8c', ring: [['clear', 2]],
     caption: 'Small, smooth colonies on blood agar, each with a narrow clear ring.' },
   sara: { agar: 'nutrient', look: 'round', size: [3, 4.6], fill: '#d8263a', edge: '#8f1022',
@@ -213,6 +215,11 @@ export const COMPARE = {
   terra: {
     macconkey: NO_GRAM_POSITIVE,
     chocolate: 'Swarms across it in a thin film, grown in a jar with no oxygen.',
+  },
+  mirabelle: {
+    macconkey: { caption: "Pale colonies that stay put: the plate's bile salts stop her swarming.",
+      look: 'round', size: [2.4, 3.6], ...PALE },
+    chocolate: 'Swarms across it in wave after wave, the same as on blood agar.',
   },
   lissie: {
     macconkey: NO_GRAM_POSITIVE,

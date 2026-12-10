@@ -65,6 +65,50 @@ export const factsOf = (species) => (species.facts ?? []).map(factText);
 export const quizFactsOf = (species) => species.facts.filter((f) => f.quiz).map(factText);
 
 export const SPECIES = {
+  mirabelle: {
+    facts: [
+      'Mirabelle is a Gram-negative rod, so she stains pink on a Gram stain.',
+      'Mirabelle swims with flagella spread all over her body.',
+      quiz('Mirabelle swarms across agar in rings, like ripples spreading on a pond.'),
+      quiz('To swarm, Mirabelle grows dozens of times longer and sprouts thousands of flagella.'),
+      'On a fresh plate, Mirabelle can cover the whole surface in a single day.',
+      'Mirabelle is a common cause of urinary tract infections.',
+      quiz('Mirabelle splits urea with an enzyme called urease, which can harden into stones.'),
+      'Mirabelle lives in soil, in water, and in the guts of people and animals.',
+      'Mirabelle takes her name from mirabilis, the Latin word for wonderful.',
+      quiz("Mirabelle's genus is named for Proteus, a Greek sea god who changed shape."),
+      quiz('Gustav Hauser named Mirabelle\'s genus in 1885, for the way she changes.'),
+      'Away from a plate, Mirabelle is a short rod about 2 micrometers long.',
+      'Mirabelle can divide about every 25 minutes when she is well fed.',
+    ],
+    scientific: 'Proteus mirabilis',
+    micrometers: 2, // her picture's real length: one cell, not swarming
+    doubling: 25,
+    swims: 'flagella',
+    color: '#0e7490', // for her name above the dish
+    tile: 'rgba(34, 211, 238, 0.3)',
+    kind: 'rod',
+    gram: 'negative',
+    size: 11.5,
+    body: [
+      [-0.29, 0.0, 0.09],
+      [-0.218, 0.0, 0.09],
+      [-0.145, 0.0, 0.09],
+      [-0.073, 0.0, 0.09],
+      [0.0, 0.0, 0.09],
+      [0.073, 0.0, 0.09],
+      [0.145, 0.0, 0.09],
+      [0.218, 0.0, 0.09],
+      [0.29, 0.0, 0.09],
+    ],
+    antibiotics: [
+      { code: 'AMP', name: 'ampicillin', zone: 24 },
+      { code: 'SXT', name: 'trimethoprim-sulfamethoxazole', zone: 26 },
+      { code: 'CIP', name: 'ciprofloxacin', zone: 30 },
+      { code: 'CRO', name: 'ceftriaxone', zone: 33 },
+      { code: 'GM', name: 'gentamicin', zone: 20 },
+    ],
+  },
   mona: {
     facts: [
       "Mona usually swims with one whip-like tail, called a polar flagellum.",
