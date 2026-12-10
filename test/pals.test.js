@@ -736,7 +736,7 @@ describe('comparing sizes', () => {
 describe('wiggly flagella', () => {
 
   // One pal at a time, so adding a pal doesn't mean editing a list here.
-  it.each(['astrid', 'colette', 'diffany', 'hallie', 'kiki', 'lissie', 'mona', 'sallie', 'sara', 'terra', 'vi'])(
+  it.each(['astrid', 'colette', 'diffany', 'hallie', 'kiki', 'lissie', 'mirabelle', 'mona', 'sallie', 'sara', 'terra', 'vi'])(
     '%s swims with flagella, so she has wiggling tails (Astrid on her swarmers)',
     (id) => expect(SWIMMERS).toContain(id),
   );
@@ -794,6 +794,30 @@ describe('wiggly flagella', () => {
     };
     expect(rod('colette')).toBeGreaterThan(rod('sallie'));
     expect(rod('colette')).toBeGreaterThanOrEqual(2.5);
+  });
+
+  it("gives Mirabelle flagella all over her, built the same way as Colette's and Sallie's", () => {
+    const flagella = (id) => {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.innerHTML = palById(id).art;
+      return [...svg.querySelectorAll('.flagellum')];
+    };
+    const starts = flagella('mirabelle').map((f) => f.getAttribute('d').match(/^M([\d.]+) ([\d.]+)/).slice(1).map(Number));
+    // Some above her, some below, and one at each end: peritrichous, like her
+    // cousins. Measured against her own rod, since hers is slimmer than theirs.
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.innerHTML = palById('mirabelle').art;
+    const rod = svg.querySelector('rect');
+    const [top, bottom] = [Number(rod.getAttribute('y')), Number(rod.getAttribute('y')) + Number(rod.getAttribute('height'))];
+    const [left, right] = [Number(rod.getAttribute('x')), Number(rod.getAttribute('x')) + Number(rod.getAttribute('width'))];
+    expect(starts.length).toBeGreaterThanOrEqual(10);
+    expect(starts.some(([, y]) => y <= top + 2)).toBe(true);
+    expect(starts.some(([, y]) => y >= bottom - 2)).toBe(true);
+    expect(starts.some(([x]) => x <= left)).toBe(true);
+    expect(starts.some(([x]) => x >= right)).toBe(true);
+    // Each at its own speed, so they don't comb in step.
+    const speeds = flagella('mirabelle').map((f) => f.querySelector('animate').getAttribute('dur'));
+    expect(new Set(speeds).size).toBeGreaterThan(1);
   });
 
   it('gives Diffany flagella all over her body, with her spore near one end but not at the tip', () => {
