@@ -301,8 +301,12 @@ body {
   line-height: 1;
 }
 
+/* The captions under the two buttons. Their top margin has to stay
+   positive: the buttons above them sit in the card's corners (display:
+   contents), so what a caption actually follows in the flow is the search
+   box, and a negative margin rides up over it. */
 .scope-caption {
-  margin: -0.5rem 0 1rem;
+  margin: 0.9rem 0 1rem;
   text-align: center;
   font-size: 0.9rem;
   color: #475569;
@@ -532,7 +536,7 @@ body {
 }
 
 .scale-caption {
-  margin: -0.5rem 0 1rem;
+  margin: 0.9rem 0 1rem;
   text-align: center;
   font-size: 0.9rem;
   color: #475569;
