@@ -452,10 +452,10 @@ body {
 .pal-search {
   display: flex;
   align-items: center;
-  gap: 0.5em;
-  width: min(22rem, 100%);
+  gap: 0.45em;
+  width: min(20rem, 100%);
   margin: 0 auto;
-  padding: 0.5em 0.9em;
+  padding: 0.45em 0.85em;
   border: 2px solid #99f6e4;
   border-radius: 999px;
   background: #f0fdfa;
@@ -467,7 +467,7 @@ body {
 }
 
 .pal-search-icon {
-  font-size: 1.1rem;
+  font-size: 1rem;
   line-height: 1;
 }
 
@@ -481,6 +481,8 @@ body {
   border: 0;
   background: none;
   font: inherit;
+  /* Not a drop below 16px: iOS Safari zooms the whole page in on a field
+     with smaller text the moment it's tapped. */
   font-size: 1rem;
   color: #134e4a;
 }

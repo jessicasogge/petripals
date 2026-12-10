@@ -7,7 +7,7 @@
 import { SPECIES } from './config.js';
 import { track } from './track.js';
 
-const NOTHING_FOUND = 'No pals match. Try the start of a name or a species.';
+const NOTHING_FOUND = 'No pals match. Search by name or species.';
 
 // One case, no stray spaces: both what's typed and what it's matched against
 // go through this, so they meet on the same terms.

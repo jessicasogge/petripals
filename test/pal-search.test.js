@@ -142,7 +142,7 @@ describe('the search box on the picker', () => {
     await openPicker();
     type('zzz');
     expect(showing()).toEqual([]);
-    expect(count()).toBe('No pals match. Try the start of a name or a species.');
+    expect(count()).toBe('No pals match. Search by name or species.');
   });
 
   it('puts every pal back on her own page when the box is emptied', async () => {
@@ -226,6 +226,14 @@ describe('the search box on the picker', () => {
     const rule = css.slice(css.indexOf('.pal-search-input {'), css.indexOf('}', css.indexOf('.pal-search-input {')));
     expect(rule).toContain('width: 100%;');
     expect(rule).toContain('min-width: 0;');
+  });
+
+  it('keeps the text at 16px, whatever size the box is', () => {
+    // iOS Safari zooms the whole page in on a field with smaller text the
+    // moment it's tapped, and never zooms back out.
+    const css = file('styles.css');
+    const rule = css.slice(css.indexOf('.pal-search-input {'), css.indexOf('}', css.indexOf('.pal-search-input {')));
+    expect(rule).toContain('font-size: 1rem;');
   });
 
   it('keeps the buttons below it off the count, on a phone', () => {
