@@ -197,7 +197,7 @@ describe('the pages', () => {
 
   it('the picker puts the pals in alphabetical order by species, then splits them into pages', async () => {
     await open('pal-picker.html', 'game/pal-picker.js');
-    const grids = [...document.querySelectorAll('.picker-grid')];
+    const grids = [...document.querySelectorAll('.picker-grid[data-page]')];
     const species = grids.flatMap((grid) => [...grid.querySelectorAll('.pal-card .species')]
       .map((p) => p.firstChild.textContent));
     expect(species).toEqual([...species].sort((a, b) => a.localeCompare(b)));
@@ -219,7 +219,7 @@ describe('the pages', () => {
 
   it('the picker shows one page at a time, with More pals and Back buttons between them', async () => {
     await open('pal-picker.html', 'game/pal-picker.js');
-    const grids = [...document.querySelectorAll('.picker-grid')];
+    const grids = [...document.querySelectorAll('.picker-grid[data-page]')];
     const back = document.querySelector('.pager-back');
     const more = document.querySelector('.pager-more');
     const showing = () => grids.filter((grid) => !grid.hidden).map((grid) => grid.dataset.page);

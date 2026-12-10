@@ -1,0 +1,217 @@
+// @vitest-environment jsdom
+// The picker's search box (game/pal-search.js, wired up in
+// game/pal-picker.js): what a pal can be found by, and what the page does
+// while something is typed.
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { SPECIES } from '../public/game/config.js';
+import { PALS, bySpecies } from '../public/game/pals.js';
+import { palsMatching, searchText, tidy } from '../public/game/pal-search.js';
+
+vi.mock('../public/game/track.js', () => ({ track: vi.fn() }));
+const { track } = await import('../public/game/track.js');
+
+const file = (name) => readFileSync(resolve(process.cwd(), 'public', name), 'utf8');
+
+async function openPicker() {
+  const html = file('pal-picker.html');
+  vi.stubGlobal('location', { search: '', href: 'http://localhost/pal-picker.html', replace: vi.fn() });
+  document.body.outerHTML = html.slice(html.indexOf('<body'), html.indexOf('</body>'));
+  vi.resetModules();
+  track.mockClear();
+  await import('../public/game/pal-picker.js');
+}
+
+const input = () => document.querySelector('.pal-search-input');
+const count = () => document.querySelector('.pal-search-count').textContent;
+const pager = () => document.querySelector('.picker-pager');
+
+function type(text) {
+  input().value = text;
+  input().dispatchEvent(new window.Event('input'));
+}
+
+function press(key) {
+  input().dispatchEvent(new window.KeyboardEvent('keydown', { key, bubbles: true }));
+}
+
+// The names on screen: whichever cards are showing, pages or results alike.
+function showing() {
+  return [...document.querySelectorAll('.picker-grid:not([hidden]) .pal-card h2')].map(
+    (h) => h.textContent,
+  );
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe('what a pal is found by', () => {
+  it('reads what is typed and what it matches the same way', () => {
+    expect(tidy('  STREP  ')).toBe('strep');
+    expect(tidy('strep\tthroat')).toBe('strep throat');
+  });
+
+  it('is her name and her species', () => {
+    const scarlett = PALS.find((pal) => pal.id === 'scarlett');
+    expect(searchText(scarlett)).toBe('scarlett streptococcus pyogenes');
+  });
+
+  it('leaves out the asterisks that only mark italics', () => {
+    // Sallie's species is written "*Salmonella* Typhi" (see game/italics.js).
+    expect(SPECIES.sallie.scientific).toContain('*');
+    expect(searchText(PALS.find((pal) => pal.id === 'sallie'))).toBe('sallie salmonella typhi');
+  });
+
+  it('finds every pal by her own name', () => {
+    for (const pal of PALS) {
+      expect(palsMatching(PALS, pal.name).map((p) => p.id), pal.name).toContain(pal.id);
+    }
+  });
+
+  it('finds the pals of a genus nobody knows the names of', () => {
+    expect(palsMatching(bySpecies(PALS), 'strep').map((p) => p.name)).toEqual(['Penny', 'Scarlett']);
+  });
+
+  it('pays no attention to case or stray spaces', () => {
+    expect(palsMatching(PALS, '  ScArLeTt ').map((p) => p.id)).toEqual(['scarlett']);
+  });
+
+  it('finds everyone when nothing is typed', () => {
+    expect(palsMatching(PALS, '')).toHaveLength(PALS.length);
+    expect(palsMatching(PALS, '   ')).toHaveLength(PALS.length);
+  });
+});
+
+describe('the search box on the picker', () => {
+  it('starts empty, with the pages as they were', async () => {
+    await openPicker();
+    expect(input().value).toBe('');
+    expect(document.querySelector('.pal-search-clear').hidden).toBe(true);
+    expect(count()).toBe('');
+    expect(document.querySelector('.picker-results').hidden).toBe(true);
+    expect(pager().hidden).toBe(false);
+  });
+
+  it('leaves only the pals that match, in one grid', async () => {
+    await openPicker();
+    type('strep');
+    expect(showing()).toEqual(['Penny', 'Scarlett']);
+    expect(count()).toBe('2 of 32 pals');
+    // Nothing left to page through while a search is on.
+    expect(pager().hidden).toBe(true);
+  });
+
+  it('says so when nothing matches', async () => {
+    await openPicker();
+    type('zzz');
+    expect(showing()).toEqual([]);
+    expect(count()).toBe('No pals match. Try part of a name or a species.');
+  });
+
+  it('puts every pal back on her own page when the box is emptied', async () => {
+    await openPicker();
+    const before = [...document.querySelectorAll('.picker-grid[data-page] .pal-card')].map(
+      (el) => el.href,
+    );
+    type('strep');
+    type('');
+    expect(
+      [...document.querySelectorAll('.picker-grid[data-page] .pal-card')].map((el) => el.href),
+    ).toEqual(before);
+    expect(document.querySelector('.picker-results').children).toHaveLength(0);
+    expect(pager().hidden).toBe(false);
+  });
+
+  it('comes back to the page you were reading', async () => {
+    await openPicker();
+    document.querySelector('.pager-more').click();
+    const page2 = showing();
+    type('strep');
+    type('');
+    expect(showing()).toEqual(page2);
+  });
+
+  it('offers a clear button only while there is something to clear', async () => {
+    await openPicker();
+    const clear = document.querySelector('.pal-search-clear');
+    type('strep');
+    expect(clear.hidden).toBe(false);
+    clear.click();
+    expect(input().value).toBe('');
+    expect(clear.hidden).toBe(true);
+    expect(showing()).toHaveLength(8);
+    // The button it was on is gone, so the keyboard goes back to the field.
+    expect(document.activeElement).toBe(input());
+  });
+
+  it('empties the box on Escape', async () => {
+    await openPicker();
+    type('strep');
+    press('Escape');
+    expect(input().value).toBe('');
+    expect(showing()).toHaveLength(8);
+  });
+
+  it('leaves other keys alone', async () => {
+    await openPicker();
+    type('strep');
+    press('a');
+    expect(input().value).toBe('strep');
+  });
+
+  it('counts a search once a visit, however much is typed', async () => {
+    await openPicker();
+    type('s');
+    type('st');
+    type('str');
+    expect(track.mock.calls.filter(([name]) => name === 'pal-search/used')).toHaveLength(1);
+  });
+
+  it('counts nothing until something is typed', async () => {
+    await openPicker();
+    expect(track).not.toHaveBeenCalled();
+  });
+
+  it('has a label of its own, not just the words inside it', async () => {
+    await openPicker();
+    const label = document.querySelector('label[for="pal-search"]');
+    expect(label.textContent).toBe('Find a pal');
+    expect(label.className).toBe('visually-hidden');
+    expect(input().id).toBe('pal-search');
+  });
+
+  it('lets the field shrink, so the card still fits a 320px screen', () => {
+    // The picker's page is laid out as a grid, which takes its smallest size
+    // from what's inside it, and a text field claims about twenty characters.
+    const css = file('styles.css');
+    const rule = css.slice(css.indexOf('.pal-search-input {'), css.indexOf('}', css.indexOf('.pal-search-input {')));
+    expect(rule).toContain('width: 100%;');
+    expect(rule).toContain('min-width: 0;');
+  });
+
+  it('keeps the buttons below it off the count, on a phone', () => {
+    // Below 760px the two buttons come down off the corners into the flow,
+    // under the search box. A negative top margin there rides up over
+    // however many pals matched.
+    const css = file('styles.css');
+    const at = css.indexOf('@media (max-width: 760px) {\n  .picker-tools {');
+    expect(at).toBeGreaterThan(-1);
+    const rule = css.slice(at, css.indexOf('}', at));
+    expect(rule).toMatch(/margin: [^-][^;]*;/);
+  });
+
+  it('says how many matched out loud', async () => {
+    await openPicker();
+    expect(document.querySelector('.pal-search-count').getAttribute('role')).toBe('status');
+  });
+
+  it("keeps a pal's colors when a search moves her card about", async () => {
+    await openPicker();
+    document.querySelector('.scope-btn').click();
+    const stained = document.querySelector('.pal-icon.scarlett svg').outerHTML;
+    type('strep');
+    expect(document.querySelector('.pal-icon.scarlett svg').outerHTML).toBe(stained);
+  });
+});
