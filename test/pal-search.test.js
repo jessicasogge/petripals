@@ -7,7 +7,7 @@ import { resolve } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SPECIES } from '../public/game/config.js';
 import { PALS, bySpecies } from '../public/game/pals.js';
-import { palsMatching, searchText, tidy } from '../public/game/pal-search.js';
+import { palsMatching, searchKeys, tidy } from '../public/game/pal-search.js';
 
 vi.mock('../public/game/track.js', () => ({ track: vi.fn() }));
 const { track } = await import('../public/game/track.js');
@@ -53,15 +53,15 @@ describe('what a pal is found by', () => {
     expect(tidy('strep\tthroat')).toBe('strep throat');
   });
 
-  it('is her name and her species', () => {
+  it('is her name and her genus, not the rest of her species', () => {
     const scarlett = PALS.find((pal) => pal.id === 'scarlett');
-    expect(searchText(scarlett)).toBe('scarlett streptococcus pyogenes');
+    expect(searchKeys(scarlett)).toEqual(['scarlett', 'streptococcus']);
   });
 
   it('leaves out the asterisks that only mark italics', () => {
     // Sallie's species is written "*Salmonella* Typhi" (see game/italics.js).
     expect(SPECIES.sallie.scientific).toContain('*');
-    expect(searchText(PALS.find((pal) => pal.id === 'sallie'))).toBe('sallie salmonella typhi');
+    expect(searchKeys(PALS.find((pal) => pal.id === 'sallie'))).toEqual(['sallie', 'salmonella']);
   });
 
   it('finds every pal by her own name', () => {
@@ -70,8 +70,28 @@ describe('what a pal is found by', () => {
     }
   });
 
+  it('finds every pal by her genus', () => {
+    for (const pal of PALS) {
+      const [, genus] = searchKeys(pal);
+      expect(palsMatching(PALS, genus).map((p) => p.id), genus).toContain(pal.id);
+    }
+  });
+
   it('finds the pals of a genus nobody knows the names of', () => {
     expect(palsMatching(bySpecies(PALS), 'strep').map((p) => p.name)).toEqual(['Penny', 'Scarlett']);
+  });
+
+  it('is the pals under A when you type a, not every pal with an a in her', () => {
+    const found = palsMatching(bySpecies(PALS), 'a');
+    expect(found.map((p) => p.name)).toEqual(['Ari', 'Astrid', 'Ana']);
+    // Scarlett has four of them, and starts with neither.
+    expect(found.map((p) => p.id)).not.toContain('scarlett');
+  });
+
+  it('goes on the start of a name, not the middle of one', () => {
+    // Her species is Streptococcus pyogenes, so this is in there twice over.
+    expect(palsMatching(PALS, 'coccus')).toEqual([]);
+    expect(palsMatching(PALS, 'carlett')).toEqual([]);
   });
 
   it('pays no attention to case or stray spaces', () => {
@@ -107,7 +127,7 @@ describe('the search box on the picker', () => {
     await openPicker();
     type('zzz');
     expect(showing()).toEqual([]);
-    expect(count()).toBe('No pals match. Try part of a name or a species.');
+    expect(count()).toBe('No pals match. Try the start of a name or a species.');
   });
 
   it('puts every pal back on her own page when the box is emptied', async () => {

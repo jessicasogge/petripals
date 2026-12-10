@@ -3,7 +3,7 @@
 // so it's easy to find the one you're looking for, then split into pages of
 // eight (PAGE_SIZE in pals.js), shown one at a time
 // with Back and More pals buttons to move between them. The search box
-// narrows them to the pals whose name or species matches what's typed
+// narrows them to the pals whose name or genus starts with what is typed
 // (game/pal-search.js), in one grid in place of the pages.
 // The microscope button shows every pal as she'd look after a
 // Gram stain, with "Do the stain yourself" to walk the four steps that get

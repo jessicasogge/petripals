@@ -1,12 +1,13 @@
-// The picker's search box: type part of a pal's name or her species and only
+// The picker's search box: start typing a pal's name or her species and only
 // the pals that match stay on the page (wired up in game/pal-picker.js).
 //
 // It narrows what's already there rather than looking anything up: every pal
-// is on the page from the start, so a match is a plain substring test.
+// is on the page from the start, so a match is a plain test of what she
+// begins with.
 import { SPECIES } from './config.js';
 import { track } from './track.js';
 
-const NOTHING_FOUND = 'No pals match. Try part of a name or a species.';
+const NOTHING_FOUND = 'No pals match. Try the start of a name or a species.';
 
 // One case, no stray spaces: both what's typed and what it's matched against
 // go through this, so they meet on the same terms.
@@ -14,22 +15,25 @@ export function tidy(value) {
   return value.trim().toLowerCase().replace(/\s+/g, ' ');
 }
 
-// What a pal can be found by: her name and her species. A kid who's heard of
-// strep throat finds Scarlett without knowing she's called Scarlett.
-export function searchText(pal) {
+// The two things a pal can be found by: her name, and her genus, which is
+// the first word of her species. A kid who's heard of strep throat still
+// finds Scarlett, because Streptococcus starts the way she typed.
+export function searchKeys(pal) {
   // The species name carries *asterisks* around the part that goes in
   // italics (see game/italics.js). They never reach the page, so nobody
   // types them either.
   const { scientific } = SPECIES[pal.id];
-  return tidy(`${pal.name} ${scientific.replace(/\*/g, '')}`);
+  const [genus] = scientific.replace(/\*/g, '').split(' ');
+  return [tidy(pal.name), tidy(genus)];
 }
 
-// The pals `term` finds, in the order they were given. Nothing typed finds
-// everyone.
+// The pals `term` finds, in the order they were given: the ones whose name
+// or genus starts with it, so typing "a" is the pals under A rather than
+// every pal with an a in her somewhere. Nothing typed finds everyone.
 export function palsMatching(pals, term) {
   const wanted = tidy(term);
   if (!wanted) return [...pals];
-  return pals.filter((pal) => searchText(pal).includes(wanted));
+  return pals.filter((pal) => searchKeys(pal).some((key) => key.startsWith(wanted)));
 }
 
 // `showMatches` puts those pals on the page in place of the pages of eight;
