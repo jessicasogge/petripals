@@ -84,11 +84,22 @@ more.addEventListener('click', () => {
 });
 showPage(savedPage());
 
+// Every pal back onto her own page. Appending a card that's somewhere else
+// moves it, so this both puts the pages back together and makes sure no card
+// is left out of the document: the ones sitting in the results grid are only
+// there, having been moved off their pages, and replacing them would drop
+// them out of the page for good. Anything that looks a pal's card up by hand
+// (Compare sizes, the Gram stain) would then find nothing.
+function everyPalHome() {
+  pagePals.forEach((pals, i) => pages[i].append(...pals.map((pal) => cardOf.get(pal.id))));
+}
+
 watchSearch({
   pals: sorted,
   // While something is typed the pages step aside: the matches sit together
   // in one grid, and there's nothing left to page through.
   showMatches(found) {
+    everyPalHome();
     results.replaceChildren(...found.map((pal) => cardOf.get(pal.id)));
     results.hidden = false;
     for (const grid of pages) grid.hidden = true;
@@ -97,7 +108,7 @@ watchSearch({
   // Box empty: every pal goes home to her own page, and you're back on the
   // page you were reading.
   showAll() {
-    pagePals.forEach((pals, i) => pages[i].append(...pals.map((pal) => cardOf.get(pal.id))));
+    everyPalHome();
     results.hidden = true;
     showPage(current);
   },
