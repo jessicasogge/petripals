@@ -1096,6 +1096,57 @@ export const SPECIES = {
       { code: 'SXT', name: 'trimethoprim-sulfamethoxazole', zone: 25 },
     ],
   },
+  // Klebsiella oxytoca, Pearl's sister species
+  indie: {
+    facts: [
+      "Indie is a Gram-negative rod, so she stains pink on a Gram stain.",
+      "Indie's thick, slimy capsule helps protect her from immune defenses.",
+      "Indie has no flagella.",
+      "Indie has tiny sticky hairs called fimbriae, or pili, that help her cling to cells.",
+      quiz("Indie's name comes from the indole test, which she passes and her cousin Pearl fails."),
+      quiz("Indie turns a drop of Kovacs reagent cherry red, because she makes indole."),
+      quiz("Indie shares her genus, Klebsiella, with her cousin Pearl."),
+      quiz("Hans Lautrop gave Indie her name, Klebsiella oxytoca, in 1956."),
+      quiz("Indie's species name, oxytoca, means quick birth, for how fast she makes gas."),
+      quiz("Indie can still grow at 10 degrees Celsius, cooler than many of her cousins."),
+      "On MacConkey agar, Indie's colonies turn pink because she ferments lactose.",
+      "Indie's colonies are wet and shiny, so like Pearl's that labs test to tell them apart.",
+      "Indie is naturally resistant to ampicillin.",
+      "Indie can upset the gut after antibiotics clear away her competition.",
+      "Indie lives in soil, in water, on plants and in the guts of people.",
+      "Indie is a common cause of infections picked up in hospitals.",
+      "Indie can divide about every 25 minutes when she is well fed.",
+    ],
+    scientific: 'Klebsiella oxytoca',
+    micrometers: 3, // her picture's real length: in her capsule
+    cellMicrometers: 2.5, // her cell body, without her capsule
+    doubling: 25,
+    swims: 'still',
+    color: '#4b3f8c', // for her name above the dish
+    tile: 'rgba(196, 192, 240, 0.38)',
+    kind: 'rod',
+    gram: 'negative',
+    size: 10.5,
+    // Her capsule, not just the rod inside it: it's part of her.
+    body: [
+      [-0.17, 0.0, 0.295],
+      [-0.085, 0.0, 0.295],
+      [0.0, 0.0, 0.295],
+      [0.085, 0.0, 0.295],
+      [0.17, 0.0, 0.295],
+    ],
+    // The same drugs as Pearl's, since labs reach for the same ones against
+    // the whole order (Enterobacterales); there are no disk sizes just for
+    // Klebsiella, so these zones are ballpark figures for a susceptible
+    // strain. No ampicillin: like Pearl, she's naturally resistant to it.
+    antibiotics: [
+      { code: 'CRO', name: 'ceftriaxone', zone: 27 },
+      { code: 'MEM', name: 'meropenem', zone: 29 },
+      { code: 'CIP', name: 'ciprofloxacin', zone: 30 },
+      { code: 'GM', name: 'gentamicin', zone: 20 },
+      { code: 'SXT', name: 'trimethoprim-sulfamethoxazole', zone: 25 },
+    ],
+  },
   // Francisella tularensis
   frannie: {
     facts: [

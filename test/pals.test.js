@@ -34,6 +34,26 @@ describe('the pals', () => {
     expect(new Set(IDS).size).toBe(IDS.length);
   });
 
+  // Nothing in the code reads the README, so a new pal can be added and
+  // tested all the way through and still be missing from the list of who's
+  // in the game. Mirabelle was, until this test went in.
+  it('are each in the README table, with her species', () => {
+    const readme = readFileSync(resolve(process.cwd(), 'README.md'), 'utf8');
+    // Her name, then the species cell with its italics taken off. Some
+    // cells say more after the species (Vera's "(VRE)"), so this is the
+    // start of the cell, not all of it.
+    const rows = new Map(
+      [...readme.matchAll(/^\| \*\*(\w+)\*\* \| ([^|]+)\|/gm)]
+        .map((m) => [m[1], m[2].replaceAll('*', '').trim()]),
+    );
+    for (const pal of PALS) {
+      expect([...rows.keys()], pal.id).toContain(pal.name);
+      expect(rows.get(pal.name), pal.id).toMatch(
+        new RegExp(`^${plainText(SPECIES[pal.id].scientific)}\\b`),
+      );
+    }
+  });
+
   it('splits into pages of eight for the picker (a tidy four-by-two), with the rest on the last page', () => {
     expect(PAGE_SIZE).toBe(8);
     const pages = pickerPages();
@@ -578,7 +598,8 @@ describe('Pearl, in her capsule', () => {
   };
 
   it('gets a softer teal glow when she\'s the player, since it traces her whole capsule', () => {
-    const rule = css.match(/\.pal-mover\.player:has\(> \[data-pal="pearl"\]:not\(\[hidden\]\)\) \{([^}]*)\}/);
+    // She shares the rule with Indie, whose capsule is just as big.
+    const rule = css.match(/[^{}]*\[data-pal="pearl"\][^{}]*\{([^}]*)\}/);
     expect(rule).not.toBeNull();
     expect(rule[1]).toMatch(/drop-shadow\(0 0 4px rgba\(15, 118, 110, 0\.28\)\)/);
   });
@@ -611,6 +632,60 @@ describe('Pearl, in her capsule', () => {
     expect(art().querySelector('.pilus animate')).toBeNull();
     expect(pili.some((p) => p.getAttribute('d').includes('l0.0 -'))).toBe(true); // up
     expect(pili.some((p) => p.getAttribute('d').includes('l0.0 6'))).toBe(true); // down
+  });
+});
+
+describe('Indie, Pearl\'s sister species', () => {
+  const art = (id = 'indie') => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.innerHTML = palById(id).art;
+    return svg;
+  };
+
+  it("has no flagella, since Klebsiella can't swim", () => {
+    expect(art().querySelector('.flagellum')).toBeNull();
+    expect(SWIMMERS).not.toContain('indie');
+  });
+
+  it('has a see-through capsule all around her rod, built like Pearl\'s', () => {
+    const svg = art();
+    const capsule = svg.querySelector('ellipse[fill="#ffffff"]');
+    const rod = svg.querySelector('rect');
+    expect(Number(capsule.getAttribute('fill-opacity'))).toBeLessThan(1);
+    const [cx, rx] = ['cx', 'rx'].map((k) => Number(capsule.getAttribute(k)));
+    const [x, w] = ['x', 'width'].map((k) => Number(rod.getAttribute(k)));
+    expect(cx - rx).toBeLessThan(x);
+    expect(cx + rx).toBeGreaterThan(x + w);
+  });
+
+  it('has still pili all around her, inside her capsule, the same as Pearl', () => {
+    const pili = [...art().querySelectorAll('.pilus')];
+    expect(pili.length).toBeGreaterThanOrEqual(20);
+    for (const pilus of pili) {
+      const [x, y, dx, dy] = pilus.getAttribute('d').match(/-?[\d.]+/g).map(Number);
+      expect(Math.hypot(dx, dy)).toBeLessThan(10); // tiny
+      const [ex, ey] = [x + dx - 100, y + dy - 100];
+      expect((ex * ex) / (72 * 72) + (ey * ey) / (46 * 46)).toBeLessThan(1); // inside her capsule
+    }
+    expect(art().querySelector('.pilus animate')).toBeNull();
+  });
+
+  it("draws her rod a little longer than Pearl's, as her species runs", () => {
+    const rod = (id) => {
+      const r = art(id).querySelector('rect');
+      return ['width', 'height'].map((k) => Number(r.getAttribute(k)));
+    };
+    const [hers, herHeight] = rod('indie');
+    const [pearls, pearlHeight] = rod('pearl');
+    expect(hers).toBeGreaterThan(pearls);
+    // Longer, not a different shape: she's still a short, plump rod.
+    expect(hers / herHeight).toBeLessThan((pearls / pearlHeight) * 1.15);
+  });
+
+  it("gets the same softened glow as Pearl, since her capsule is just as big", () => {
+    const rule = css.match(/[^{}]*\[data-pal="indie"\][^{}]*\{([^}]*)\}/);
+    expect(rule).not.toBeNull();
+    expect(rule[1]).toMatch(/drop-shadow\(0 0 4px rgba\(15, 118, 110, 0\.28\)\)/);
   });
 });
 
@@ -713,8 +788,8 @@ describe('comparing sizes', () => {
     }
   });
 
-  it("sizes Astrid and Pearl by their cell bodies, inside their stalks and capsule", () => {
-    for (const id of ['astrid', 'pearl']) {
+  it("sizes Astrid, Pearl and Indie by their cell bodies, inside their stalks and capsules", () => {
+    for (const id of ['astrid', 'pearl', 'indie']) {
       const pal = palById(id);
       const [cx0, cy0, cx1, cy1] = pal.cellBox;
       const [bx0, by0, bx1, by1] = pal.bodyBox;
@@ -740,7 +815,7 @@ describe('wiggly flagella', () => {
     '%s swims with flagella, so she has wiggling tails (Astrid on her swarmers)',
     (id) => expect(SWIMMERS).toContain(id),
   );
-  it.each(['goldie', 'scarlett', 'penny', 'coco', 'ana', 'ivy', 'nova', 'pearl', 'frannie', 'electra', 'dina', 'ari', 'marina', 'bree', 'nessa', 'cora', 'myra', 'cleo', 'vera', 'elia', 'ceres'])(
+  it.each(['goldie', 'scarlett', 'penny', 'coco', 'ana', 'ivy', 'nova', 'pearl', 'indie', 'frannie', 'electra', 'dina', 'ari', 'marina', 'bree', 'nessa', 'cora', 'myra', 'cleo', 'vera', 'elia', 'ceres'])(
     "%s has no wiggling tails (Elia's flagella are inside her; the others can't swim, or Ceres's are left off)",
     (id) => expect(SWIMMERS).not.toContain(id),
   );
