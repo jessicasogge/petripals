@@ -1110,7 +1110,7 @@ export const SPECIES = {
       quiz("Indie's species name, oxytoca, means quick birth, for how fast she makes gas."),
       quiz("Indie can still grow at 10 degrees Celsius, cooler than many of her cousins."),
       "On MacConkey agar, Indie's colonies turn pink because she ferments lactose.",
-      "Indie's colonies are big, wet and shiny, much like Pearl's.",
+      "Indie's colonies are wet and shiny, so like Pearl's that labs test to tell them apart.",
       "Indie is naturally resistant to ampicillin.",
       "Indie can upset the gut after antibiotics clear away her competition.",
       "Indie lives in soil, in water, on plants and in the guts of people.",
