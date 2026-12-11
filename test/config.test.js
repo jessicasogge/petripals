@@ -126,6 +126,22 @@ describe('pals', () => {
     for (const [, y, r] of body) expect(Math.abs(y) + r).toBeCloseTo(30 / 160, 2);
   });
 
+  it('gives Mirabelle her ordinary length, not the swarmer cell she stretches into', () => {
+    const { kind, gram, swims, micrometers, facts } = SPECIES.mirabelle;
+    expect(kind).toBe('rod');
+    expect(gram).toBe('negative');
+    expect(swims).toBe('flagella');
+    // A swarming Proteus runs 20 to 80 micrometers. Her picture is one
+    // ordinary cell, so Compare sizes has to measure that one, not the other.
+    expect(micrometers).toBe(2);
+    // And her facts say which cell that is, so the long one isn't a surprise.
+    expect(facts.map((f) => f.text ?? f).join(' ')).toContain('As a swimmer');
+    // She's intrinsically resistant to both, and the game has no resistant disks.
+    const codes = SPECIES.mirabelle.antibiotics.map((a) => a.code);
+    expect(codes).not.toContain('F'); // nitrofurantoin
+    expect(codes).not.toContain('CT'); // colistin
+  });
+
   it('makes Vera a Gram-positive chain of oval cocci, up to four, with no vancomycin or gentamicin disk', () => {
     const { kind, layout, maxCells, shape, gram, antibiotics } = SPECIES.vera;
     expect(kind).toBe('coccus');

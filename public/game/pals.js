@@ -82,6 +82,23 @@ const SALLIE_FLAGELLA = [
 ]
   .map((f) => flagellum('#52525b', ...f))
   .join('');
+// Mirabelle's: Colette's arrangement on a rod of about Colette's size, with
+// four a side instead of three. A swimming Proteus carries more flagella
+// than an E. coli does, but she is the same sort of short rod.
+const MIRABELLE_FLAGELLA = [
+  [62, 79, -115, 34, '0.7s'],
+  [90, 77, -95, 32, '0.66s'],
+  [118, 77, -85, 33, '0.72s'],
+  [142, 79, -65, 34, '0.74s'],
+  [62, 121, 115, 34, '0.73s'],
+  [90, 123, 95, 32, '0.69s'],
+  [118, 123, 85, 33, '0.75s'],
+  [142, 121, 65, 34, '0.71s'],
+  [38, 100, 180, 32, '0.6s'],
+  [162, 100, 0, 30, '0.66s'],
+]
+  .map((f) => flagellum('#0e7490', ...f))
+  .join('');
 // Terra's: fewer, along her slim rod (her spore end has none).
 const TERRA_FLAGELLA = [
   [56, 80, -115, 30, '0.7s'],
@@ -1525,6 +1542,35 @@ export const PALS = [
         <ellipse cx="107" cy="107" rx="3.6" ry="2.3" fill="#f9a8d4" opacity="0.95" />
         <ellipse cx="134" cy="107" rx="3.6" ry="2.3" fill="#f9a8d4" opacity="0.95" />
         <path d="M117 106.5 Q120.5 110 124 106.5" stroke="#3d0f2c" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      </g>
+    `,
+  },
+  // Mirabelle: Proteus mirabilis, an aqua rod with flagella all over.
+  // Drawn at about Colette's size, since away from a plate that's what she is:
+  // a short rod of about 2 micrometers, like an E. coli. The 20 to 80
+  // micrometer swarmer she stretches into on agar isn't what's pictured.
+  {
+    id: 'mirabelle',
+    name: 'Mirabelle',
+    looks: 'an aqua Proteus mirabilis rod with flagella all around her',
+    motion: 'bob',
+    frames: { home: '0 0 200 200', picker: '10 10 180 180', dish: '4 4 192 192' },
+    // Her body in her art (not flagella or hairs), for comparing sizes.
+    bodyBox: [36, 75, 164, 125],
+    art: `
+      <!-- flagella all over her body -->
+      ${MIRABELLE_FLAGELLA}
+      <rect x="38" y="77" width="124" height="46" rx="23" fill="#22d3ee" data-stain="body" stroke="#0e7490" stroke-width="4" />
+      <circle cx="142" cy="88" r="4" fill="#ecfeff" />
+      <circle cx="62" cy="112" r="3" fill="#ecfeff" />
+      <g class="face">
+        <circle cx="88" cy="97" r="6" fill="#083344" />
+        <circle cx="112" cy="97" r="6" fill="#083344" />
+        <circle cx="89" cy="95" r="2" fill="white" />
+        <circle cx="114" cy="95" r="2" fill="white" />
+        <ellipse cx="74" cy="109" rx="7" ry="4" fill="#f9a8d4" opacity="0.9" />
+        <ellipse cx="128" cy="109" rx="7" ry="4" fill="#f9a8d4" opacity="0.9" />
+        <path d="M94 109 Q100 115 106 109" stroke="#083344" stroke-width="3" fill="none" stroke-linecap="round" />
       </g>
     `,
   },
