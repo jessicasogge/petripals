@@ -135,7 +135,7 @@ describe('pals', () => {
     // ordinary cell, so Compare sizes has to measure that one, not the other.
     expect(micrometers).toBe(2);
     // And her facts say which cell that is, so the long one isn't a surprise.
-    expect(facts.map((f) => f.text ?? f).join(' ')).toContain('Away from a plate');
+    expect(facts.map((f) => f.text ?? f).join(' ')).toContain('As a swimmer');
     // She's intrinsically resistant to both, and the game has no resistant disks.
     const codes = SPECIES.mirabelle.antibiotics.map((a) => a.code);
     expect(codes).not.toContain('F'); // nitrofurantoin
