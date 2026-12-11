@@ -4,6 +4,8 @@ A cute microbiology game for the browser. Pick a bacterial pal and eat nutrients
 
 **[▶ Play PetriPals](https://jessicasogge.github.io/petripals/)**: works on computers, phones and tablets.
 
+<img src="docs/gameplay.gif" alt="Classic mode, level 3: Scarlett, a red Streptococcus pyogenes, swims around the antibiotic disks E, P and CC eating nutrients. Each bite makes a cell divide, her chains of round cells spread across the plate, and at 16 cells a pop-up says Level 3 complete, with a fun fact about rapid strep tests" width="400">
+
 <img src="docs/screenshot.png" alt="Classic mode: Scarlett, a red Streptococcus pyogenes, swimming in a petri dish between antibiotic disks labeled E, CC and P, each with a clear zone around it" width="400"> <img src="docs/mixed-culture.png" alt="Mixed Culture mode: Goldie vs. Mona, with Goldie's round cells and Mona's green rods spread across the plate, and a counter reading Goldie 4, Mona 13 out of 64 cells" width="400">
 
 ## How to play
