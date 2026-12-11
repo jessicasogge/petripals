@@ -282,6 +282,9 @@ describe('the search box on the picker', () => {
     // card's corners (display: contents), so what these follow is the box.
     ['.scale-caption {', 'the Compare sizes caption'],
     ['.scope-caption {', 'the Gram stain caption'],
+    // Once the stain is running its caption is gone, so the row of steps is
+    // what sits under the box instead.
+    ['.stain-steps {', 'the Gram stain steps'],
   ])('leaves room above %s, instead of riding up over the search box', (start) => {
     const css = file('styles.css');
     const at = css.indexOf(start);
