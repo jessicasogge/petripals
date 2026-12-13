@@ -12,6 +12,7 @@
 import { SPECIES } from './config.js';
 import { speciesName } from './italics.js';
 import { pageReady, watchLoading } from './loading.js';
+import { rememberPage, savedPage } from './picker-page.js';
 import { bySpecies, cellLength, PALS, palTile, pickerPages, toScale } from './pals.js';
 import { GRAM_STEPS } from './gram-steps.js';
 import { watchSearch } from './pal-search.js';
@@ -45,25 +46,9 @@ const back = document.querySelector('.pager-back');
 const more = document.querySelector('.pager-more');
 let current = 0;
 
-const PAGE_KEY = 'petripals-picker-page';
-
-function savedPage() {
-  try {
-    const page = Number(sessionStorage.getItem(PAGE_KEY));
-    // A page that no longer exists (fewer pals than before) opens page one.
-    return Number.isInteger(page) && page > 0 && page < pages.length ? page : 0;
-  } catch {
-    return 0; // No storage (private browsing, etc.): page one, as before.
-  }
-}
-
 function showPage(index) {
   current = index;
-  try {
-    sessionStorage.setItem(PAGE_KEY, String(index));
-  } catch {
-    // See savedPage.
-  }
+  rememberPage(index);
   pages.forEach((grid, i) => {
     grid.hidden = i !== index;
   });
@@ -82,7 +67,7 @@ more.addEventListener('click', () => {
   showPage(current + 1);
   if (more.hidden) back.focus();
 });
-showPage(savedPage());
+showPage(savedPage(pages.length));
 
 // Every pal back onto her own page. Appending a card that's somewhere else
 // moves it, so this both puts the pages back together and makes sure no card
