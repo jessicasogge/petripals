@@ -285,6 +285,22 @@ describe('the pages', () => {
     expect(showing()).toEqual(['1']);
   });
 
+  it('forgets the page once you go back to the home page, so starting again starts at page one', async () => {
+    await open('pal-picker.html', 'game/pal-picker.js');
+    document.querySelector('.pager-more').click();
+    expect(sessionStorage.getItem('petripals-picker-page')).toBe('1');
+    // Home, by whichever route: the page is forgotten on the way in, and
+    // again on pageshow, for a Back button that restores the page as it was.
+    await open('index.html', 'script.js');
+    expect(sessionStorage.getItem('petripals-picker-page')).toBeNull();
+    sessionStorage.setItem('petripals-picker-page', '1');
+    window.dispatchEvent(new window.Event('pageshow'));
+    expect(sessionStorage.getItem('petripals-picker-page')).toBeNull();
+    // So Start opens the picker at page one.
+    await open('pal-picker.html', 'game/pal-picker.js');
+    expect(document.querySelector('.picker-grid[data-page="1"]').hidden).toBe(false);
+  });
+
   it.each([['a page that no longer exists', '99'], ['a garbled page', 'two'], ['a negative page', '-1']])(
     'the picker opens page one for %s',
     async (_, saved) => {

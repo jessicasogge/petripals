@@ -1,10 +1,17 @@
 // The home page: the row of pals, and the "Press Start to Play" button.
 import { HOME_PALS, homePal } from './game/pals.js';
 import { goTo, watchLoading } from './game/loading.js';
+import { forgetPage } from './game/picker-page.js';
 import { splitOnTap } from './game/split.js';
 
 // "Growing the colony…" while the next screen loads.
 watchLoading();
+
+// Back at the start, so the picker starts at page one. Also on pageshow,
+// since the browser's Back button can restore this page without rerunning
+// anything.
+forgetPage();
+window.addEventListener('pageshow', forgetPage);
 
 const friends = document.querySelector('.friends');
 friends?.append(...HOME_PALS.map(homePal));
