@@ -146,18 +146,15 @@ describe('pals', () => {
     const { kind, gram, swims, micrometers, cellMicrometers, facts } = SPECIES.indie;
     expect(kind).toBe('rod');
     expect(gram).toBe('negative');
-    // Neither Klebsiella swims.
     expect(swims).toBe('still');
     expect(SPECIES.pearl.swims).toBe('still');
-    // Her picture is a cell in a capsule, so Compare sizes measures the cell.
+    // Her picture is a cell in a capsule, and she runs longer than Pearl.
     expect(cellMicrometers).toBeLessThan(micrometers);
-    // She runs a little longer than Pearl, as her species does.
     expect(cellMicrometers).toBeGreaterThan(SPECIES.pearl.cellMicrometers);
     // Her name is the test, so her facts have to say what the test is.
     const text = facts.map((f) => f.text ?? f).join(' ');
     expect(text).toContain('indole test');
-    // Both Klebsiella are born resistant to it, and the game has no
-    // resistant disks.
+    // Both are born resistant, and the game has no resistant disks.
     for (const pal of ['indie', 'pearl']) {
       expect(SPECIES[pal].antibiotics.map((a) => a.code), pal).not.toContain('AMP');
     }
@@ -393,8 +390,7 @@ describe('real sizes', () => {
 
   it("gives one cell's length for each pal whose picture shows several cells, or more than her cell", () => {
     const groups = Object.keys(SPECIES).filter((pal) => SPECIES[pal].cellMicrometers).sort();
-    // Pairs, chains and clusters, plus Astrid (stalks) and Pearl and Indie
-    // (capsules).
+    // Pairs, chains and clusters, plus Astrid's stalks and two capsules.
     expect(groups).toEqual(['ari', 'astrid', 'ceres', 'cora', 'dina', 'goldie', 'indie', 'ivy', 'nessa', 'pearl', 'penny', 'scarlett', 'vera']);
     for (const pal of groups) {
       expect(SPECIES[pal].cellMicrometers, pal).toBeLessThan(SPECIES[pal].micrometers);

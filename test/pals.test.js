@@ -34,14 +34,13 @@ describe('the pals', () => {
     expect(new Set(IDS).size).toBe(IDS.length);
   });
 
-  // Nothing in the code reads the README, so a new pal can be added and
-  // tested all the way through and still be missing from the list of who's
-  // in the game. Mirabelle was, until this test went in.
+  // Nothing in the code reads the README, so a pal can pass every other
+  // test and still be missing from the list of who's in the game. Mirabelle
+  // was, until this test went in.
   it('are each in the README table, with her species', () => {
     const readme = readFileSync(resolve(process.cwd(), 'README.md'), 'utf8');
-    // Her name, then the species cell with its italics taken off. Some
-    // cells say more after the species (Vera's "(VRE)"), so this is the
-    // start of the cell, not all of it.
+    // Her name, then the species cell without its italics. Some cells say
+    // more after the species (Vera's "(VRE)"), so match only the start.
     const rows = new Map(
       [...readme.matchAll(/^\| \*\*(\w+)\*\* \| ([^|]+)\|/gm)]
         .map((m) => [m[1], m[2].replaceAll('*', '').trim()]),

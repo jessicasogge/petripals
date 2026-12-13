@@ -1115,11 +1115,11 @@ export const SPECIES = {
       "Indie is a common cause of infections picked up in hospitals.",
     ],
     scientific: 'Klebsiella oxytoca',
-    micrometers: 3, // her picture's real length: in her capsule
-    cellMicrometers: 2.5, // her cell body, without her capsule
+    micrometers: 3, // in her capsule; cellMicrometers is the rod inside it
+    cellMicrometers: 2.5,
     doubling: 25,
     swims: 'still',
-    color: '#4b3f8c', // for her name above the dish
+    color: '#4b3f8c',
     tile: 'rgba(196, 192, 240, 0.38)',
     kind: 'rod',
     gram: 'negative',
@@ -1132,10 +1132,9 @@ export const SPECIES = {
       [0.085, 0.0, 0.295],
       [0.17, 0.0, 0.295],
     ],
-    // The same drugs as Pearl's, since labs reach for the same ones against
-    // the whole order (Enterobacterales); there are no disk sizes just for
-    // Klebsiella, so these zones are ballpark figures for a susceptible
-    // strain. No ampicillin: like Pearl, she's naturally resistant to it.
+    // Pearl's drugs: labs reach for the same ones against the whole order,
+    // and the zones are ballpark figures, as hers are. No ampicillin, since
+    // like Pearl she's naturally resistant to it.
     antibiotics: [
       { code: 'CRO', name: 'ceftriaxone', zone: 27 },
       { code: 'MEM', name: 'meropenem', zone: 29 },

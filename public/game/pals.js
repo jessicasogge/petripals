@@ -274,10 +274,9 @@ const COLETTE_FLAGELLA = [
   .map((f) => flagellum('#2e6b0e', ...f))
   .join('');
 
-// Pili (fimbriae) for Pearl and Indie: short, straight, sticky hairs spread
-// evenly around a stadium that follows the rod, each pointing straight out.
-// They're short enough to stay inside the capsule, and they don't move:
-// pili aren't for swimming.
+// Pili (fimbriae) for Pearl and Indie: short, still hairs spread evenly
+// around a stadium that follows the rod, each pointing straight out. They
+// stay inside the capsule, and they don't move: pili aren't for swimming.
 const pili = (x1, x2, cy, r, count) => {
   const straight = x2 - x1;
   const arc = Math.PI * r;
@@ -303,8 +302,7 @@ const pili = (x1, x2, cy, r, count) => {
 };
 
 const PEARL_PILI = pili(82, 118, 100, 24, 26);
-// Indie's rod is a little longer than Pearl's, so her hairs go round a
-// longer stadium, and there are a couple more of them to keep the spacing.
+// A longer stadium than Pearl's, so a couple more hairs keep the spacing.
 const INDIE_PILI = pili(80, 120, 100, 25, 28);
 
 // Dina's four cells, two across and two down. Each is fully round on its
@@ -1577,31 +1575,24 @@ export const PALS = [
       </g>
     `,
   },
-  // Indie: Klebsiella oxytoca, Pearl's sister species, drawn as her sister:
-  // the same thick capsule and the same pili, on a rod that runs a little
-  // longer, in indigo so the two are never mixed up in the picker. Nothing
-  // visible tells the two species apart in real life either: the test that
-  // does is indole, which she passes and Pearl fails, and which her name
-  // comes from.
+  // Indie: Klebsiella oxytoca, drawn as Pearl's sister, since nothing
+  // visible separates the two species. Indigo keeps them apart in the
+  // picker; in a lab it takes the indole test.
   {
     id: 'indie',
     name: 'Indie',
     looks: 'a plump indigo Klebsiella oxytoca rod in a thick, glossy capsule, with tiny hairs all around her',
     motion: 'bob',
     frames: { home: '0 0 200 200', picker: '26 26 148 148', dish: '22 22 156 156' },
-    // Her body in her art (not her hairs), for comparing sizes.
+    // Her whole picture, then the rod alone: what Compare sizes measures.
     bodyBox: [28, 54, 172, 146],
-    // Compare sizes measures her cell body: her rod, without her capsule.
     cellBox: [52, 73, 148, 127],
     art: `
-      <!-- her capsule: a thick, slimy coat around her, glossy and see-through.
-           Pure white, so a Gram stain leaves it clear, as on a real slide -->
+      <!-- her capsule: pure white, so a Gram stain leaves it clear -->
       <ellipse cx="100" cy="100" rx="72" ry="46" fill="#ffffff" fill-opacity="0.55" stroke="#e4e2f6" stroke-width="3.5" />
       <path d="M50 78 Q68 59 102 57" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.9" />
       <circle cx="148" cy="127" r="3" fill="#ffffff" opacity="0.9" />
-      <!-- her pili: tiny sticky hairs all around her, inside her capsule -->
       <g stroke="#4b3f8c" stroke-width="1.8" stroke-linecap="round" opacity="0.85">${INDIE_PILI}</g>
-      <!-- her rod, a little longer than Pearl's -->
       <rect x="54" y="75" width="92" height="50" rx="25" fill="#b3aef0" stroke="#4b3f8c" stroke-width="4" />
       <circle cx="128" cy="87" r="4" fill="#f2f0ff" />
       <circle cx="68" cy="113" r="3" fill="#f2f0ff" />
