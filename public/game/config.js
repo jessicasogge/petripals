@@ -1103,8 +1103,7 @@ export const SPECIES = {
       "Indie's thick, slimy capsule helps protect her from immune defenses.",
       "Indie has no flagella.",
       "Indie has tiny sticky hairs called fimbriae, or pili, that help her cling to cells.",
-      quiz("Indie's name comes from the indole test, which she passes and her cousin Pearl fails."),
-      quiz("Indie turns Kovacs reagent cherry red, because she makes indole."),
+      quiz("Indie's PetriPals name comes from the indole test, which she passes and Pearl fails."),
       quiz("Indie shares her genus, Klebsiella, with her cousin Pearl."),
       quiz("Indie was first found in sour milk in 1886. Lautrop gave her current name in 1956."),
       quiz("Indie's species name, oxytoca, means acid-producing, from the sour milk she came from."),
@@ -1114,7 +1113,6 @@ export const SPECIES = {
       "Indie can upset the gut after antibiotics clear away her competition.",
       "Indie lives in soil, in water, on plants and in the guts of people.",
       "Indie is a common cause of infections picked up in hospitals.",
-      "Indie can divide about every 25 minutes when she is well fed.",
     ],
     scientific: 'Klebsiella oxytoca',
     micrometers: 3, // her picture's real length: in her capsule
