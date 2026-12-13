@@ -142,6 +142,24 @@ describe('pals', () => {
     expect(codes).not.toContain('CT'); // colistin
   });
 
+  it('gives Indie the same build as Pearl, and the indole test that tells them apart', () => {
+    const { kind, gram, swims, micrometers, cellMicrometers, facts } = SPECIES.indie;
+    expect(kind).toBe('rod');
+    expect(gram).toBe('negative');
+    expect(swims).toBe('still');
+    expect(SPECIES.pearl.swims).toBe('still');
+    // Her picture is a cell in a capsule, and she runs longer than Pearl.
+    expect(cellMicrometers).toBeLessThan(micrometers);
+    expect(cellMicrometers).toBeGreaterThan(SPECIES.pearl.cellMicrometers);
+    // Her name is the test, so her facts have to say what the test is.
+    const text = facts.map((f) => f.text ?? f).join(' ');
+    expect(text).toContain('indole test');
+    // Both are born resistant, and the game has no resistant disks.
+    for (const pal of ['indie', 'pearl']) {
+      expect(SPECIES[pal].antibiotics.map((a) => a.code), pal).not.toContain('AMP');
+    }
+  });
+
   it('makes Vera a Gram-positive chain of oval cocci, up to four, with no vancomycin or gentamicin disk', () => {
     const { kind, layout, maxCells, shape, gram, antibiotics } = SPECIES.vera;
     expect(kind).toBe('coccus');
@@ -372,8 +390,8 @@ describe('real sizes', () => {
 
   it("gives one cell's length for each pal whose picture shows several cells, or more than her cell", () => {
     const groups = Object.keys(SPECIES).filter((pal) => SPECIES[pal].cellMicrometers).sort();
-    // Pairs, chains and clusters, plus Astrid (stalks) and Pearl (capsule).
-    expect(groups).toEqual(['ari', 'astrid', 'ceres', 'cora', 'dina', 'goldie', 'ivy', 'nessa', 'pearl', 'penny', 'scarlett', 'vera']);
+    // Pairs, chains and clusters, plus Astrid's stalks and two capsules.
+    expect(groups).toEqual(['ari', 'astrid', 'ceres', 'cora', 'dina', 'goldie', 'indie', 'ivy', 'nessa', 'pearl', 'penny', 'scarlett', 'vera']);
     for (const pal of groups) {
       expect(SPECIES[pal].cellMicrometers, pal).toBeLessThan(SPECIES[pal].micrometers);
     }
@@ -503,7 +521,7 @@ describe('Gram stains', () => {
     '%s is Gram-positive, like her real species',
     (name) => expect(SPECIES[name].gram).toBe('positive'),
   );
-  it.each(['mona', 'vi', 'elia', 'coco', 'sallie', 'sara', 'astrid', 'kiki', 'electra', 'pearl', 'frannie', 'colette', 'ari', 'bree', 'nessa', 'hallie'])(
+  it.each(['mona', 'vi', 'elia', 'coco', 'sallie', 'sara', 'astrid', 'kiki', 'electra', 'pearl', 'indie', 'frannie', 'colette', 'ari', 'bree', 'nessa', 'hallie'])(
     '%s is Gram-negative, like her real species',
     (name) => expect(SPECIES[name].gram).toBe('negative'),
   );
