@@ -738,6 +738,23 @@ describe('Sandy, a pair on a dry bench', () => {
     expect(Math.max(...xs)).toBeGreaterThan(160);
     expect(art().querySelector('.pilus animate')).toBeNull();
   });
+
+  it('starts every hair on a cell, not out in the gap at her waist', () => {
+    // One ring round the pair cut the corner at her waist, so the hairs
+    // there began well above her and looked like they were floating. Each
+    // cell is a stadium: a 32 radius round the segment between its two cap
+    // centers, so a hair on her outline sits 32 away from that segment.
+    const onOutline = ([x, y], cx) => {
+      const along = Math.max(Math.abs(x - cx) - 8, 0);
+      return Math.abs(Math.hypot(along, y - 100) - 32) < 1.5;
+    };
+    const starts = [...art().querySelectorAll('.pilus')]
+      .map((p) => p.getAttribute('d').match(/^M([\d.]+) ([\d.]+)/).slice(1).map(Number));
+    expect(starts.length).toBeGreaterThan(0);
+    for (const start of starts) {
+      expect(onOutline(start, 63) || onOutline(start, 137), String(start)).toBe(true);
+    }
+  });
 });
 
 describe('Frannie, with bunny ears', () => {
