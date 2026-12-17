@@ -1677,7 +1677,7 @@ export const PALS = [
     motion: 'bob',
     // Square like everyone's, but tighter: she is a thin band across the
     // middle, so a full frame leaves her small with empty space above.
-    frames: { home: '0 0 200 200', picker: '14 14 172 172', dish: '10 10 180 180' },
+    frames: { home: '0 0 200 200', picker: '4 4 192 192', dish: '4 4 192 192' },
     bodyBox: [20, 81, 180, 119],
     art: `
       <rect x="20" y="81" width="160" height="38" rx="19" fill="#fde8a8" stroke="#7a5c18" stroke-width="4.5" />
