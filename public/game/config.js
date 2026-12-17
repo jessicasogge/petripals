@@ -1168,7 +1168,7 @@ export const SPECIES = {
     doubling: 30,
     swims: 'still',
     color: '#4a3b2a',
-    tile: 'rgba(214, 206, 192, 0.3)', // a pale wash: a stronger one and she vanishes into it
+    tile: 'rgba(214, 206, 192, 0.3)', // pale: in her own color she vanishes into it
     kind: 'coccus',
     gram: 'negative',
     layout: 'chain',
@@ -1180,9 +1180,8 @@ export const SPECIES = {
       highlight: '#efe7da',
       dark: '#2b2118',
     },
-    // Drugs still used against her, with ballpark zones for a susceptible
-    // strain. Many of her strains resist most of them, and the game has no
-    // resistant disks, so her plate is the hopeful case.
+    // Ballpark zones for a susceptible strain. Many of hers resist most of
+    // these, and the game has no resistant disks, so this is the hopeful case.
     antibiotics: [
       { code: 'MEM', name: 'meropenem', zone: 28 },
       { code: 'CIP', name: 'ciprofloxacin', zone: 25 },

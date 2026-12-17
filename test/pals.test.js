@@ -721,7 +721,7 @@ describe('Sandy, a pair on a dry bench', () => {
     const cells = (key) => new Set([...art(key).querySelectorAll('rect')].map((r) => r.getAttribute('x')));
     expect(cells('art').size).toBe(2);
     expect(cells('cellArt').size).toBe(1);
-    // The one cell is the one with her face, so it sits inside her picture.
+    // That cell is the one with her face, so it sits inside her picture.
     const [cx0, , cx1] = [0, 1, 2].map((i) => palById('sandy').cellBox[i]);
     const [bx0, , bx1] = [0, 1, 2].map((i) => palById('sandy').bodyBox[i]);
     expect(cx0).toBeGreaterThanOrEqual(bx0);
@@ -740,10 +740,8 @@ describe('Sandy, a pair on a dry bench', () => {
   });
 
   it('starts every hair on a cell, not out in the gap at her waist', () => {
-    // One ring round the pair cut the corner at her waist, so the hairs
-    // there began well above her and looked like they were floating. Each
-    // cell is a stadium: a 32 radius round the segment between its two cap
-    // centers, so a hair on her outline sits 32 away from that segment.
+    // Each cell is a stadium, so a hair on her outline sits 32 from the
+    // segment between its cap centers. One ring round the pair missed that.
     const onOutline = ([x, y], cx) => {
       const along = Math.max(Math.abs(x - cx) - 8, 0);
       return Math.abs(Math.hypot(along, y - 100) - 32) < 1.5;

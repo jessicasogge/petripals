@@ -304,10 +304,8 @@ const pili = (x1, x2, cy, r, count) => {
 const PEARL_PILI = pili(82, 118, 100, 24, 26);
 // A longer stadium than Pearl's, so a couple more hairs keep the spacing.
 const INDIE_PILI = pili(80, 120, 100, 25, 28);
-// Sandy's go round each cell of the pair. One ring round the two of them
-// together would cut the corner at her waist, leaving those hairs floating
-// off her. The waist band is dropped from each ring: those hairs are either
-// hidden under her other cell or left poking into the notch between them.
+// A ring per cell: one round the pair would cut the corner at her waist and
+// leave those hairs floating. The waist band is dropped from each ring.
 const waistward = (hairs, keep) => hairs
   .match(/<path[^>]*\/>/g)
   .filter((hair) => keep(Number(hair.match(/M([\d.]+)/)[1])))
@@ -1618,21 +1616,19 @@ export const PALS = [
       </g>
     `,
   },
-  // Sandy: Acinetobacter baumannii, a stone pair of plump coccobacilli with
-  // short pili. Stone for the dry surfaces she lives on, which is what she's
-  // known for: she lasts weeks on one.
+  // Sandy: Acinetobacter baumannii, stone for the dry surfaces she lasts
+  // weeks on, which is what she's known for.
   {
     id: 'sandy',
     name: 'Sandy',
     looks: 'a stone-colored pair of plump Acinetobacter baumannii cells with tiny hairs all around',
     motion: 'bob',
     frames: { home: '0 0 200 200', picker: '14 14 172 172', dish: '10 10 180 180' },
-    // Her body in her art, not her hairs, for comparing sizes.
+    // Her body, not her hairs: what Compare sizes measures.
     bodyBox: [23, 68, 177, 132],
     art: `
-      <!-- her pili: short, still hairs she twitches along on, not for swimming -->
+      <!-- pili: she twitches along on these, so they don't move -->
       <g stroke="#4a3b2a" stroke-width="1.8" stroke-linecap="round" opacity="0.8">${SANDY_PILI}</g>
-      <!-- a pair of plump coccobacilli, the way she usually turns up -->
       <g fill="#c2b6a6">
         <rect x="23" y="68" width="80" height="64" rx="31" />
         <rect x="97" y="68" width="80" height="64" rx="31" />
@@ -1653,7 +1649,7 @@ export const PALS = [
         <path d="M58 109 Q63 114 68 109" stroke="#2b2118" stroke-width="3" fill="none" stroke-linecap="round" />
       </g>
     `,
-    // Compare sizes shows the cell with her face, at one cell's length.
+    // Compare sizes shows the cell with her face.
     cellBox: [23, 68, 103, 132],
     cellArt: `
       <g stroke="#4a3b2a" stroke-width="1.8" stroke-linecap="round" opacity="0.8">${SANDY_CELL_PILI}</g>
