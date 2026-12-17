@@ -1143,6 +1143,45 @@ export const SPECIES = {
       { code: 'SXT', name: 'trimethoprim-sulfamethoxazole', zone: 25 },
     ],
   },
+  // Elizabethkingia meningoseptica
+  elizabeth: {
+    facts: [
+      "Elizabeth is a Gram-negative rod, long and slender with rounded ends.",
+      "Elizabeth often keeps growing into a long filament instead of splitting in two.",
+      "Elizabeth has no flagella, so she cannot swim.",
+      quiz("Elizabeth is named for Elizabeth O. King, who first described her in 1959."),
+      quiz("Elizabeth's old name, Chryseobacterium, means golden bacterium."),
+      quiz("Elizabeth was moved to a genus of her own in 2005, after two earlier names."),
+      quiz("Elizabeth shrugs off many of the drugs that stop other Gram-negative rods."),
+      "Elizabeth is usually treated with trimethoprim-sulfamethoxazole or a fluoroquinolone.",
+      "Elizabeth makes only a faint yellow pigment, if she makes any at all.",
+      "Elizabeth grows poorly on MacConkey agar, or not at all.",
+      "Elizabeth lives in soil and water, and turns up in hospital taps and sinks.",
+      "Elizabeth grows more slowly than most of the rods in the game.",
+      "Elizabeth rarely troubles healthy people, but hospitals keep an eye on her.",
+    ],
+    scientific: 'Elizabethkingia meningoseptica',
+    micrometers: 2, // her length: she is only about half a micrometer wide
+    doubling: 40,
+    swims: 'still',
+    color: '#7a5c18',
+    tile: 'rgba(240, 226, 190, 0.32)', // cream, not yellow: a yellow tile swallows her
+    kind: 'rod',
+    gram: 'negative',
+    size: 10,
+    // Long and thin, so more circles of a smaller radius than a plump rod's.
+    body: [[-0.3,0,0.17],[-0.15,0,0.17],[0,0,0.17],[0.15,0,0.17],[0.3,0,0.17]],
+    // The point of her plate: the carbapenem and the cephalosporin do nothing,
+    // while drugs that are not the usual answer for a Gram-negative rod work.
+    // Ballpark zones for a susceptible strain, as every pal's are.
+    antibiotics: [
+      { code: 'SXT', name: 'trimethoprim-sulfamethoxazole', zone: 28 },
+      { code: 'CIP', name: 'ciprofloxacin', zone: 22 },
+      { code: 'DO', name: 'doxycycline', zone: 17 },
+      { code: 'MEM', name: 'meropenem', zone: null }, // resistant: no zone
+      { code: 'CRO', name: 'ceftriaxone', zone: null }, // resistant: no zone
+    ],
+  },
   // Acinetobacter baumannii
   sandy: {
     facts: [
