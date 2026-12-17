@@ -4,38 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sprinkle Shift</title>
-<meta name="claude:search" content="A cute browser game where smiling cartoon cupcakes ride a bakery conveyor belt and you frost and top each one to match the order ticket before it rolls away. Tap the frosting and topping buttons or use the keyboard; the belt speeds up and orders grow longer each level. Drawn in a soft mint and teal style with round outlined characters, rosy cheeks and pill-shaped buttons. Similar to order-matching cooking games.">
+<meta name="claude:search" content="A cute browser game where smiling cartoon cupcakes ride a bakery conveyor belt and you frost and top each one to match the order ticket before it rolls away. Tap the frosting and topping buttons or use the keyboard; the belt speeds up and orders grow longer each level. Drawn in a soft pink style with round outlined characters, rosy cheeks and pill-shaped buttons. Similar to order-matching cooking games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700&display=swap" rel="stylesheet">
 <style>
-/* Same look as PetriPals: mint page, deep teal ink, Fredoka titles, Nunito
-   tagline, a frosted white card, and teal pill buttons with a solid shadow. */
+/* PetriPals' look in pink: blush page, deep berry ink, Fredoka titles, Nunito
+   tagline, a frosted white card, and pink pill buttons with a solid shadow. */
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#ccfbf1;color:#134e4a;font-family:system-ui,sans-serif;text-align:center;overflow-x:clip}
+body{margin:0;background:#fce7f3;color:#831843;font-family:system-ui,sans-serif;text-align:center;overflow-x:clip}
 main{min-height:100vh;display:grid;place-items:center;align-content:center;padding:2rem 1rem}
-.shell{width:min(760px,100%);background:rgba(255,255,255,.35);border:2px solid rgba(19,78,74,.15);border-radius:24px;padding:clamp(1rem,4vw,2rem);box-shadow:0 20px 40px rgba(19,78,74,.08)}
+.shell{width:min(760px,100%);background:rgba(255,255,255,.35);border:2px solid rgba(131,24,67,.15);border-radius:24px;padding:clamp(1rem,4vw,2rem);box-shadow:0 20px 40px rgba(131,24,67,.08)}
 h1{margin:0;font:700 clamp(2.4rem,9vw,3.6rem)/1 Fredoka,system-ui,sans-serif;letter-spacing:.01em}
-.tagline{margin:.4rem 0 1.2rem;font:700 clamp(1.05rem,4.6vw,1.25rem) Nunito,system-ui,sans-serif;color:#0f766e}
-canvas{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;border:2px solid rgba(19,78,74,.15);background:#f0fdfa;box-shadow:0 10px 24px rgba(19,78,74,.1);touch-action:manipulation}
+.tagline{margin:.4rem 0 1.2rem;font:700 clamp(1.05rem,4.6vw,1.25rem) Nunito,system-ui,sans-serif;color:#db2777}
+canvas{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;border:2px solid rgba(131,24,67,.15);background:#fdf2f8;box-shadow:0 10px 24px rgba(131,24,67,.1);touch-action:manipulation}
 .hud{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.25rem 1rem;margin:.9rem 0 .2rem;font-weight:700;font-size:1.1rem}
 .hearts{display:inline-flex;gap:3px}.hearts svg{width:20px;height:20px}
 .hearts .gone{opacity:.25}
-h2{margin:1rem 0 .5rem;font:600 1.1rem Fredoka,system-ui,sans-serif;color:#0f766e}
+h2{margin:1rem 0 .5rem;font:600 1.1rem Fredoka,system-ui,sans-serif;color:#db2777}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
-.chip{display:inline-flex;align-items:center;gap:.45em;min-height:44px;padding:.45em .95em;border:2px solid #99f6e4;border-radius:999px;background:#f0fdfa;color:#0f766e;font:700 1rem system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s ease,transform .1s ease}
-.chip:hover{background:#ccfbf1}
-.chip:active,.chip.hit{transform:translateY(2px);background:#99f6e4}
-.chip:focus-visible,.start-btn:focus-visible{outline:3px solid #0f766e;outline-offset:3px}
+.chip{display:inline-flex;align-items:center;gap:.45em;min-height:44px;padding:.45em .95em;border:2px solid #fbcfe8;border-radius:999px;background:#fdf2f8;color:#db2777;font:700 1rem system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s ease,transform .1s ease}
+.chip:hover{background:#fce7f3}
+.chip:active,.chip.hit{transform:translateY(2px);background:#fbcfe8}
+.chip:focus-visible,.start-btn:focus-visible{outline:3px solid #db2777;outline-offset:3px}
 .dot{width:1.2em;height:1.2em;border-radius:50%;background:var(--c);border:2px solid var(--d)}
 .chip svg{width:1.3em;height:1.3em}
-.chip kbd{font:700 .75rem system-ui,sans-serif;color:#2f6863;background:#fff;border:1px solid #99f6e4;border-radius:6px;padding:0 .35em}
-.start-btn{margin-top:1.3rem;padding:.8rem 2rem;font:600 1.3rem Fredoka,system-ui,sans-serif;letter-spacing:.02em;color:#fff;background:#0f766e;border:none;border-radius:999px;box-shadow:0 4px 0 #134e4a;cursor:pointer;transition:background .2s ease,transform .15s ease,box-shadow .15s ease}
-.start-btn:hover{background:#14b8a6}
-.start-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #134e4a}
+.chip kbd{font:700 .75rem system-ui,sans-serif;color:#9d174d;background:#fff;border:1px solid #fbcfe8;border-radius:6px;padding:0 .35em}
+.start-btn{margin-top:1.3rem;padding:.8rem 2rem;font:600 1.3rem Fredoka,system-ui,sans-serif;letter-spacing:.02em;color:#fff;background:#db2777;border:none;border-radius:999px;box-shadow:0 4px 0 #831843;cursor:pointer;transition:background .2s ease,transform .15s ease,box-shadow .15s ease}
+.start-btn:hover{background:#ec4899}
+.start-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #831843}
 .help{max-width:34rem;margin:1rem auto 0;line-height:1.5;opacity:.85}
-.sig{margin-top:1rem;font-size:.85rem;color:#2f6863}
+.sig{margin-top:1rem;font-size:.85rem;color:#9d174d}
 @media(prefers-reduced-motion:reduce){.chip,.start-btn{transition:none}}
 </style>
 </head>
@@ -68,7 +68,7 @@ const TOP=[
   {n:'Drizzle',k:'l',svg:'<path d="M2 8c3 4 5-4 8 0s5-4 8 0 3 2 4 1M2 15c3 4 5-4 8 0s5-4 8 0 3 2 4 1" stroke="#6b3f26" stroke-width="2.6" fill="none" stroke-linecap="round"/>'}];
 const WRAP=[['#bae6fd','#0284c7'],['#ddd6fe','#7c3aed'],['#fecdd3','#e11d48'],['#bbf7d0','#16a34a']];
 const SPR=['#ec4899','#3b82f6','#f59e0b','#8b5cf6','#10b981','#ef4444'];
-const INK='#134e4a',TEAL='#0f766e',BLUSH='#f9a8d4';
+const INK='#831843',ACCENT='#db2777',BLUSH='#f9a8d4';
 
 const $=i=>document.getElementById(i);
 $('frostRow').innerHTML=FROST.map((f,i)=>`<button class="chip" type="button" id="f${i}" data-f="${i}"><span class="dot" style="--c:${f.c};--d:${f.d}"></span>${f.n}<kbd>${f.k.toUpperCase()}</kbd></button>`).join('');
@@ -126,7 +126,7 @@ function apply(kind,i){
     c.done=1;G.combo++;G.served++;
     const mult=Math.min(G.combo,5),bonus=Math.max(0,Math.round(150*(1-(c.x+80)/(END+80))));
     const pts=(100+50*o.t.length+bonus)*mult;G.score+=pts;
-    say(`+${pts}${mult>1?'  ×'+mult:''}`,c.x,BELT-190,TEAL);puff(c.x,top,null,26);
+    say(`+${pts}${mult>1?'  ×'+mult:''}`,c.x,BELT-190,ACCENT);puff(c.x,top,null,26);
     beep(990,.1);beep(1320,.14,.09);
     if(G.served%5===0){G.lvl++;say(`Level ${G.lvl}!`,W/2-60,120,'#7c3aed');beep(660,.12,.22);beep(990,.18,.34)}
     G.wait=.7;hud();
@@ -162,7 +162,7 @@ function cupcake(cx,by,s,c,mood){
   // toppings sit on top, soft and shaded, with no outlines.
   const fr=c.f!==null?FROST[c.f]:null,[wc,wd]=WRAP[c.w],lw=3.2*s;
   x.lineJoin='round';x.lineCap='round';
-  ell(cx,by+3*s,44*s,6*s,'rgba(19,78,74,.12)');
+  ell(cx,by+3*s,44*s,6*s,'rgba(131,24,67,.12)');
   const cup=()=>{x.beginPath();x.moveTo(cx-44*s,by-52*s);x.lineTo(cx+44*s,by-52*s);x.lineTo(cx+34*s,by);x.lineTo(cx-34*s,by);x.closePath()};
   cup();x.fillStyle=wc;x.fill();x.save();x.clip();x.strokeStyle=wd;x.globalAlpha=.25;x.lineWidth=2*s;
   for(let i=-4;i<=4;i+=2){x.beginPath();x.moveTo(cx+i*10*s,by-52*s);x.lineTo(cx+i*7.7*s,by);x.stroke()}x.restore();
@@ -188,10 +188,10 @@ function cupcake(cx,by,s,c,mood){
 }
 
 function scene(){
-  x.fillStyle='#f0fdfa';x.fillRect(0,0,W,H);
-  x.fillStyle='rgba(153,246,228,.35)';for(let r=0;r<6;r++)for(let i=0;i<14;i++)ell(i*64+(r%2)*32+16,r*56+24,5,5,'rgba(153,246,228,.45)');
+  x.fillStyle='#fdf2f8';x.fillRect(0,0,W,H);
+  x.fillStyle='rgba(251,207,232,.35)';for(let r=0;r<6;r++)for(let i=0;i<14;i++)ell(i*64+(r%2)*32+16,r*56+24,5,5,'rgba(251,207,232,.45)');
   // shelf of sprinkle jars
-  rr(24,158,300,12,6);x.fillStyle='#ccfbf1';x.fill();x.strokeStyle='#5eead4';x.lineWidth=3;x.stroke();
+  rr(24,158,300,12,6);x.fillStyle='#fce7f3';x.fill();x.strokeStyle='#f9a8d4';x.lineWidth=3;x.stroke();
   [['#f9a8d4','#db2777'],['#99f6e4','#0d9488'],['#fde68a','#ca8a04'],['#ddd6fe','#7c3aed']].forEach(([c,d],i)=>{
     const jx=40+i*70;rr(jx,104,50,52,12);x.fillStyle='rgba(255,255,255,.8)';x.fill();x.strokeStyle=d;x.lineWidth=3;x.stroke();
     rr(jx+6,120,38,30,7);x.fillStyle=c;x.fill();
@@ -199,32 +199,32 @@ function scene(){
     ell(jx+12,114,2.5,2.5,'#fff');
   });
   // conveyor belt
-  rr(-20,BELT,W+40,34,17);x.fillStyle='#99f6e4';x.fill();x.strokeStyle=TEAL;x.lineWidth=4;x.stroke();
-  x.save();rr(-20,BELT,W+40,34,17);x.clip();x.fillStyle='rgba(15,118,110,.18)';const off=G.belt%44;for(let i=-44;i<W+44;i+=44)rr(i+off,BELT+8,22,6,3),x.fill();x.restore();
-  for(let i=-((G.belt*.5)%80)+40;i<W+40;i+=80){ell(i,BELT+24,6,6,'#f0fdfa',TEAL,3)}
-  rr(0,BELT+40,W,H,0);x.fillStyle='#ccfbf1';x.fill();
+  rr(-20,BELT,W+40,34,17);x.fillStyle='#fbcfe8';x.fill();x.strokeStyle=ACCENT;x.lineWidth=4;x.stroke();
+  x.save();rr(-20,BELT,W+40,34,17);x.clip();x.fillStyle='rgba(219,39,119,.18)';const off=G.belt%44;for(let i=-44;i<W+44;i+=44)rr(i+off,BELT+8,22,6,3),x.fill();x.restore();
+  for(let i=-((G.belt*.5)%80)+40;i<W+40;i+=80){ell(i,BELT+24,6,6,'#fdf2f8',ACCENT,3)}
+  rr(0,BELT+40,W,H,0);x.fillStyle='#fce7f3';x.fill();
 }
 
 function ticket(){
   const o=G.order,c=G.cup;if(!o||G.st!=='play')return;
   const X=590,Y=14,w=196,h=190+o.t.length*24;
-  x.fillStyle='rgba(19,78,74,.08)';rr(X,Y+6,w,h,16);x.fill();
-  rr(X,Y,w,h,16);x.fillStyle='#fff';x.fill();x.strokeStyle='rgba(19,78,74,.18)';x.lineWidth=2;x.stroke();
+  x.fillStyle='rgba(131,24,67,.08)';rr(X,Y+6,w,h,16);x.fill();
+  rr(X,Y,w,h,16);x.fillStyle='#fff';x.fill();x.strokeStyle='rgba(131,24,67,.18)';x.lineWidth=2;x.stroke();
   x.fillStyle=INK;x.font='600 20px Fredoka, system-ui';x.textAlign='center';x.fillText('Order '+G.no,X+w/2,Y+30);x.textAlign='left';
   cupcake(X+w/2,Y+150,.75,{f:o.f,t:o.t,w:c?c.w:0,sp:c?c.sp:[]},'happy');
   x.font='700 15px system-ui, sans-serif';
   [[FROST[o.f].n+' frosting',c&&c.f===o.f]].concat(o.t.map(t=>[TOP[t].n,c&&c.t.includes(t)])).forEach(([s,ok],i)=>{
-    const yy=Y+182+i*24;rr(X+16,yy-13,16,16,5);x.fillStyle=ok?TEAL:'#f0fdfa';x.fill();x.strokeStyle=TEAL;x.lineWidth=2;x.stroke();
+    const yy=Y+182+i*24;rr(X+16,yy-13,16,16,5);x.fillStyle=ok?ACCENT:'#fdf2f8';x.fill();x.strokeStyle=ACCENT;x.lineWidth=2;x.stroke();
     if(ok){x.strokeStyle='#fff';x.lineWidth=2.4;x.beginPath();x.moveTo(X+20,yy-5);x.lineTo(X+23,yy-2);x.lineTo(X+28,yy-9);x.stroke()}
-    x.fillStyle=ok?TEAL:INK;x.fillText(s,X+40,yy)});
+    x.fillStyle=ok?ACCENT:INK;x.fillText(s,X+40,yy)});
 }
 
 function overlay(){
   if(G.st==='play')return;
-  x.fillStyle='rgba(240,253,250,.86)';x.fillRect(0,0,W,BELT-40);
+  x.fillStyle='rgba(253,242,248,.86)';x.fillRect(0,0,W,BELT-40);
   x.textAlign='center';x.fillStyle=INK;x.font='700 46px Fredoka, system-ui';
   x.fillText(G.st==='over'?'Shift over!':'Sprinkle Shift',W/2,120);
-  x.font='700 19px Nunito, system-ui';x.fillStyle=TEAL;
+  x.font='700 19px Nunito, system-ui';x.fillStyle=ACCENT;
   if(G.st==='over'){x.fillText(`You served ${G.served} cupcake${G.served===1?'':'s'} for ${G.score} points.`,W/2,162);if(G.score>=best&&G.score>0)x.fillText('A new best!',W/2,190)}
   else x.fillText('Frost and top each cupcake to match its order.',W/2,162);
   x.font='600 20px Fredoka, system-ui';x.fillStyle=INK;x.fillText('Press Start to play',W/2,228);
