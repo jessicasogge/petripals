@@ -160,6 +160,22 @@ describe('pals', () => {
     }
   });
 
+  it('makes Sandy a pair of coccobacilli that cannot swim, with no ampicillin disk', () => {
+    const { kind, gram, swims, layout, maxCells, shape, micrometers, cellMicrometers, facts } = SPECIES.sandy;
+    expect(kind).toBe('coccus');
+    expect(shape).toBe('oval');
+    expect(layout).toBe('chain');
+    expect(maxCells).toBe(2); // a pair, never a longer chain
+    expect(gram).toBe('negative');
+    expect(swims).toBe('still');
+    // Her picture is the pair, so Compare sizes measures one cell of it.
+    expect(cellMicrometers).toBeLessThan(micrometers);
+    // What she's known for, and the reason for her color.
+    expect(facts.map((f) => f.text ?? f).join(' ')).toContain('dry surface');
+    // Her strains resist it, and the game has no resistant disks.
+    expect(SPECIES.sandy.antibiotics.map((a) => a.code)).not.toContain('AMP');
+  });
+
   it('makes Vera a Gram-positive chain of oval cocci, up to four, with no vancomycin or gentamicin disk', () => {
     const { kind, layout, maxCells, shape, gram, antibiotics } = SPECIES.vera;
     expect(kind).toBe('coccus');
@@ -391,7 +407,7 @@ describe('real sizes', () => {
   it("gives one cell's length for each pal whose picture shows several cells, or more than her cell", () => {
     const groups = Object.keys(SPECIES).filter((pal) => SPECIES[pal].cellMicrometers).sort();
     // Pairs, chains and clusters, plus Astrid's stalks and two capsules.
-    expect(groups).toEqual(['ari', 'astrid', 'ceres', 'cora', 'dina', 'goldie', 'indie', 'ivy', 'nessa', 'pearl', 'penny', 'scarlett', 'vera']);
+    expect(groups).toEqual(['ari', 'astrid', 'ceres', 'cora', 'dina', 'goldie', 'indie', 'ivy', 'nessa', 'pearl', 'penny', 'sandy', 'scarlett', 'vera']);
     for (const pal of groups) {
       expect(SPECIES[pal].cellMicrometers, pal).toBeLessThan(SPECIES[pal].micrometers);
     }
@@ -521,7 +537,7 @@ describe('Gram stains', () => {
     '%s is Gram-positive, like her real species',
     (name) => expect(SPECIES[name].gram).toBe('positive'),
   );
-  it.each(['mona', 'vi', 'elia', 'coco', 'sallie', 'sara', 'astrid', 'kiki', 'electra', 'pearl', 'indie', 'frannie', 'colette', 'ari', 'bree', 'nessa', 'hallie'])(
+  it.each(['mona', 'vi', 'elia', 'coco', 'sallie', 'sara', 'astrid', 'kiki', 'electra', 'pearl', 'indie', 'frannie', 'colette', 'ari', 'bree', 'nessa', 'hallie', 'sandy'])(
     '%s is Gram-negative, like her real species',
     (name) => expect(SPECIES[name].gram).toBe('negative'),
   );

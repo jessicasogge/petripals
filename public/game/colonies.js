@@ -119,6 +119,8 @@ export const COLONIES = {
     caption: 'Big, wet, shiny colonies. Touch one with a loop and it can stretch into a string.' },
   indie: { agar: 'nutrient', look: 'round', size: [3.2, 5.6], fill: '#f3f1e8', edge: '#bcb5a3',
     caption: 'Wet, shiny colonies, so like Pearl\'s that a lab tells the two apart by testing.' },
+  sandy: { agar: 'nutrient', look: 'round', size: [1.5, 2.6], fill: '#eeeae0', edge: '#b3ab98',
+    caption: 'Smooth, pale gray colonies. She also lasts for weeks on a dry bench, with no agar at all.' },
   frannie: { agar: 'chocolate', look: 'round', size: [1.2, 1.8], fill: '#d3cfc6', edge: '#8f897d',
     caption: 'Tiny gray colonies that take days to grow, on a plate with extra cysteine she needs.' },
   colette: { agar: 'emb', look: 'round', size: [2.8, 4], fill: '#2e2433', edge: '#1a141d', sheen: '#7fd36b',
@@ -271,6 +273,11 @@ export const COMPARE = {
     blood: 'Wet, shiny colonies.',
     macconkey: { caption: 'Wet, pink colonies: she ferments lactose, the same as Pearl.', ...PINK },
     chocolate: 'Wet, shiny colonies.',
+  },
+  sandy: {
+    blood: { caption: 'Smooth gray colonies that leave the blood around them alone.', ...GRAY },
+    macconkey: { caption: 'Pale colonies: she grows on it, but she does not ferment lactose.', ...PALE },
+    chocolate: { caption: 'Grows well.', ...GRAY },
   },
   frannie: {
     blood: { caption: 'Little or no growth: she needs a plate enriched with cysteine.', ...SCANT },

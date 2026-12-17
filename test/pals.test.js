@@ -229,7 +229,7 @@ describe('the pages', () => {
 
   it('sorts by species, ignoring italics markers, without changing the list it was given', () => {
     const order = bySpecies(PALS).map((pal) => SPECIES[pal.id].scientific.replaceAll('*', ''));
-    expect(order[0]).toBe('Anabaena variabilis');
+    expect(order[0]).toBe('Acinetobacter baumannii');
     expect(order).toContain('Salmonella Typhi');
     expect(order.indexOf('Salmonella Typhi')).toBeGreaterThan(order.indexOf('Pseudomonas aeruginosa'));
     expect(order.indexOf('Salmonella Typhi')).toBeLessThan(order.indexOf('Serratia marcescens'));
@@ -704,6 +704,57 @@ describe('Indie, Pearl\'s sister species', () => {
   });
 });
 
+describe('Sandy, a pair on a dry bench', () => {
+  const art = (key = 'art') => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.innerHTML = palById('sandy')[key];
+    return svg;
+  };
+
+  it("has no flagella, since Acinetobacter can't swim", () => {
+    expect(art().querySelector('.flagellum')).toBeNull();
+    expect(SWIMMERS).not.toContain('sandy');
+  });
+
+  it('is drawn as two cells, and compares as one of them', () => {
+    // Each cell is drawn twice, filled and then outlined, so count places.
+    const cells = (key) => new Set([...art(key).querySelectorAll('rect')].map((r) => r.getAttribute('x')));
+    expect(cells('art').size).toBe(2);
+    expect(cells('cellArt').size).toBe(1);
+    // That cell is the one with her face, so it sits inside her picture.
+    const [cx0, , cx1] = [0, 1, 2].map((i) => palById('sandy').cellBox[i]);
+    const [bx0, , bx1] = [0, 1, 2].map((i) => palById('sandy').bodyBox[i]);
+    expect(cx0).toBeGreaterThanOrEqual(bx0);
+    expect(cx1).toBeLessThanOrEqual(bx1);
+  });
+
+  it('has short, still pili all round the pair, not just one cell', () => {
+    const pili = [...art().querySelectorAll('path[d^="M"]')]
+      .filter((p) => /^M[\d.]+ [\d.]+ l/.test(p.getAttribute('d')));
+    expect(pili.length).toBeGreaterThanOrEqual(20);
+    const xs = pili.map((p) => Number(p.getAttribute('d').match(/^M([\d.]+)/)[1]));
+    // Some out past each end of the pair, so they go round the whole of her.
+    expect(Math.min(...xs)).toBeLessThan(40);
+    expect(Math.max(...xs)).toBeGreaterThan(160);
+    expect(art().querySelector('.pilus animate')).toBeNull();
+  });
+
+  it('starts every hair on a cell, not out in the gap at her waist', () => {
+    // Each cell is a stadium, so a hair on her outline sits 32 from the
+    // segment between its cap centers. One ring round the pair missed that.
+    const onOutline = ([x, y], cx) => {
+      const along = Math.max(Math.abs(x - cx) - 8, 0);
+      return Math.abs(Math.hypot(along, y - 100) - 32) < 1.5;
+    };
+    const starts = [...art().querySelectorAll('.pilus')]
+      .map((p) => p.getAttribute('d').match(/^M([\d.]+) ([\d.]+)/).slice(1).map(Number));
+    expect(starts.length).toBeGreaterThan(0);
+    for (const start of starts) {
+      expect(onOutline(start, 63) || onOutline(start, 137), String(start)).toBe(true);
+    }
+  });
+});
+
 describe('Frannie, with bunny ears', () => {
   const art = () => {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -771,7 +822,7 @@ describe('comparing sizes', () => {
 
   it('has a one-cell drawing for exactly the pals whose pictures show several cells', () => {
     const withCell = PALS.filter((pal) => pal.cellArt).map((pal) => pal.id).sort();
-    expect(withCell).toEqual(['ari', 'ceres', 'cora', 'dina', 'goldie', 'ivy', 'nessa', 'penny', 'scarlett', 'vera']);
+    expect(withCell).toEqual(['ari', 'ceres', 'cora', 'dina', 'goldie', 'ivy', 'nessa', 'penny', 'sandy', 'scarlett', 'vera']);
     for (const pal of PALS.filter((p) => p.cellArt)) {
       expect(pal.cellBox, pal.id).toHaveLength(4);
       // Her face comes along, so she's still her.
@@ -830,7 +881,7 @@ describe('wiggly flagella', () => {
     '%s swims with flagella, so she has wiggling tails (Astrid on her swarmers)',
     (id) => expect(SWIMMERS).toContain(id),
   );
-  it.each(['goldie', 'scarlett', 'penny', 'coco', 'ana', 'ivy', 'nova', 'pearl', 'indie', 'frannie', 'electra', 'dina', 'ari', 'marina', 'bree', 'nessa', 'cora', 'myra', 'cleo', 'vera', 'elia', 'ceres'])(
+  it.each(['goldie', 'scarlett', 'penny', 'coco', 'ana', 'ivy', 'nova', 'pearl', 'indie', 'frannie', 'electra', 'dina', 'ari', 'marina', 'bree', 'nessa', 'cora', 'myra', 'cleo', 'vera', 'sandy', 'elia', 'ceres'])(
     "%s has no wiggling tails (Elia's flagella are inside her; the others can't swim, or Ceres's are left off)",
     (id) => expect(SWIMMERS).not.toContain(id),
   );

@@ -304,6 +304,15 @@ const pili = (x1, x2, cy, r, count) => {
 const PEARL_PILI = pili(82, 118, 100, 24, 26);
 // A longer stadium than Pearl's, so a couple more hairs keep the spacing.
 const INDIE_PILI = pili(80, 120, 100, 25, 28);
+// A ring per cell: one round the pair would cut the corner at her waist and
+// leave those hairs floating. The waist band is dropped from each ring.
+const waistward = (hairs, keep) => hairs
+  .match(/<path[^>]*\/>/g)
+  .filter((hair) => keep(Number(hair.match(/M([\d.]+)/)[1])))
+  .join('');
+const SANDY_CELL_PILI = pili(55, 71, 100, 32, 15);
+const SANDY_PILI = waistward(SANDY_CELL_PILI, (x) => x < 86)
+  + waistward(pili(129, 145, 100, 32, 15), (x) => x > 114);
 
 // Dina's four cells, two across and two down. Each is fully round on its
 // outer corner, rounder than a tile on the sides it shares with one
@@ -1604,6 +1613,57 @@ export const PALS = [
         <ellipse cx="74" cy="108" rx="6" ry="3.5" fill="#f9a8d4" opacity="0.9" />
         <ellipse cx="126" cy="108" rx="6" ry="3.5" fill="#f9a8d4" opacity="0.9" />
         <path d="M94 108 Q100 114 106 108" stroke="#241c4a" stroke-width="3" fill="none" stroke-linecap="round" />
+      </g>
+    `,
+  },
+  // Sandy: Acinetobacter baumannii, stone for the dry surfaces she lasts
+  // weeks on, which is what she's known for.
+  {
+    id: 'sandy',
+    name: 'Sandy',
+    looks: 'a stone-colored pair of plump Acinetobacter baumannii cells with tiny hairs all around',
+    motion: 'bob',
+    frames: { home: '0 0 200 200', picker: '14 14 172 172', dish: '10 10 180 180' },
+    // Her body, not her hairs: what Compare sizes measures.
+    bodyBox: [23, 68, 177, 132],
+    art: `
+      <!-- pili: she twitches along on these, so they don't move -->
+      <g stroke="#4a3b2a" stroke-width="1.8" stroke-linecap="round" opacity="0.8">${SANDY_PILI}</g>
+      <g fill="#c2b6a6">
+        <rect x="23" y="68" width="80" height="64" rx="31" />
+        <rect x="97" y="68" width="80" height="64" rx="31" />
+      </g>
+      <g fill="none" stroke="#4a3b2a" stroke-width="4">
+        <rect x="23" y="68" width="80" height="64" rx="31" />
+        <rect x="97" y="68" width="80" height="64" rx="31" />
+      </g>
+      <path d="M38 84 Q46 77 58 76" stroke="#efe7da" stroke-width="4" fill="none" stroke-linecap="round" />
+      <circle cx="160" cy="118" r="3" fill="#efe7da" />
+      <g class="face">
+        <circle cx="52" cy="98" r="5.5" fill="#2b2118" />
+        <circle cx="74" cy="98" r="5.5" fill="#2b2118" />
+        <circle cx="53.8" cy="96.2" r="1.9" fill="white" />
+        <circle cx="75.8" cy="96.2" r="1.9" fill="white" />
+        <ellipse cx="39" cy="109" rx="6" ry="3.6" fill="#f9a8d4" opacity="0.9" />
+        <ellipse cx="87" cy="109" rx="6" ry="3.6" fill="#f9a8d4" opacity="0.9" />
+        <path d="M58 109 Q63 114 68 109" stroke="#2b2118" stroke-width="3" fill="none" stroke-linecap="round" />
+      </g>
+    `,
+    // Compare sizes shows the cell with her face.
+    cellBox: [23, 68, 103, 132],
+    cellArt: `
+      <g stroke="#4a3b2a" stroke-width="1.8" stroke-linecap="round" opacity="0.8">${SANDY_CELL_PILI}</g>
+      <rect x="23" y="68" width="80" height="64" rx="32" fill="#c2b6a6" />
+      <rect x="23" y="68" width="80" height="64" rx="32" fill="none" stroke="#4a3b2a" stroke-width="4" />
+      <path d="M38 84 Q46 77 58 76" stroke="#efe7da" stroke-width="4" fill="none" stroke-linecap="round" />
+      <g class="face">
+        <circle cx="52" cy="98" r="5.5" fill="#2b2118" />
+        <circle cx="74" cy="98" r="5.5" fill="#2b2118" />
+        <circle cx="53.8" cy="96.2" r="1.9" fill="white" />
+        <circle cx="75.8" cy="96.2" r="1.9" fill="white" />
+        <ellipse cx="39" cy="109" rx="6" ry="3.6" fill="#f9a8d4" opacity="0.9" />
+        <ellipse cx="87" cy="109" rx="6" ry="3.6" fill="#f9a8d4" opacity="0.9" />
+        <path d="M58 109 Q63 114 68 109" stroke="#2b2118" stroke-width="3" fill="none" stroke-linecap="round" />
       </g>
     `,
   },

@@ -1143,6 +1143,53 @@ export const SPECIES = {
       { code: 'SXT', name: 'trimethoprim-sulfamethoxazole', zone: 25 },
     ],
   },
+  // Acinetobacter baumannii
+  sandy: {
+    facts: [
+      "Sandy is a Gram-negative coccobacillus, a rod so short she looks almost round.",
+      "Sandy often turns up in pairs, two plump cells side by side.",
+      "Sandy has no flagella, so she cannot swim.",
+      "Sandy twitches along a surface on tiny hairs called pili, instead of swimming.",
+      quiz("Sandy's genus name, Acinetobacter, is Greek for a rod that does not move."),
+      quiz("Sandy's species name, baumannii, honors Paul and Linda Baumann, two bacteriologists."),
+      quiz("Bouvet and Grimont gave Sandy her species name in 1986."),
+      "Sandy can live for weeks on a dry surface, which few bacteria manage.",
+      "Sandy grows on MacConkey agar but stays pale, since she does not ferment lactose.",
+      "Sandy turns up on hospital bed rails, keyboards and breathing tubes.",
+      "Sandy resists drying out, so cleaning crews scrub hard to be rid of her.",
+      "Sandy is one of the hardest bacteria to treat, since many drugs no longer stop her.",
+      "Carbapenem-resistant Sandy is on the WHO's critical list of urgent threats.",
+      "Sandy lives in soil and water, and most of her relatives never make anyone sick.",
+      "Sandy can divide about every 30 minutes when she is well fed.",
+    ],
+    scientific: 'Acinetobacter baumannii',
+    micrometers: 2.5, // her picture: the pair, end to end
+    cellMicrometers: 1.3, // one cell on her own
+    doubling: 30,
+    swims: 'still',
+    color: '#4a3b2a',
+    tile: 'rgba(214, 206, 192, 0.3)', // pale: in her own color she vanishes into it
+    kind: 'coccus',
+    gram: 'negative',
+    layout: 'chain',
+    maxCells: 2,
+    shape: 'oval',
+    colors: {
+      fill: '#c2b6a6',
+      stroke: '#4a3b2a',
+      highlight: '#efe7da',
+      dark: '#2b2118',
+    },
+    // Ballpark zones for a susceptible strain. Many of hers resist most of
+    // these, and the game has no resistant disks, so this is the hopeful case.
+    antibiotics: [
+      { code: 'MEM', name: 'meropenem', zone: 28 },
+      { code: 'CIP', name: 'ciprofloxacin', zone: 25 },
+      { code: 'AN', name: 'amikacin', zone: 22 },
+      { code: 'SXT', name: 'trimethoprim-sulfamethoxazole', zone: 19 },
+      { code: 'DO', name: 'doxycycline', zone: 16 },
+    ],
+  },
   // Francisella tularensis
   frannie: {
     facts: [
