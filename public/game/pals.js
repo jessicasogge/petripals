@@ -1667,6 +1667,33 @@ export const PALS = [
       </g>
     `,
   },
+  // Elizabeth: Elizabethkingia meningoseptica, a long slender rod with
+  // rounded ends and nothing else to her. Honey for the faint yellow her
+  // old genus names, Flavobacterium and Chryseobacterium, were both about.
+  {
+    id: 'elizabeth',
+    name: 'Elizabeth',
+    looks: 'a honey-colored Elizabethkingia meningoseptica, a long slender rod with rounded ends',
+    motion: 'bob',
+    // Square like everyone's, but tighter: she is a thin band across the
+    // middle, so a full frame leaves her small with empty space above.
+    frames: { home: '0 0 200 200', picker: '4 4 192 192', dish: '4 4 192 192' },
+    bodyBox: [20, 81, 180, 119],
+    art: `
+      <rect x="20" y="81" width="160" height="38" rx="19" fill="#fde8a8" stroke="#7a5c18" stroke-width="4.5" />
+      <path d="M36 93 Q52 85 76 84" stroke="#fffaf0" stroke-width="4" fill="none" stroke-linecap="round" />
+      <circle cx="162" cy="109" r="3" fill="#fffaf0" />
+      <g class="face">
+        <circle cx="88" cy="97" r="5.5" fill="#42320d" />
+        <circle cx="112" cy="97" r="5.5" fill="#42320d" />
+        <circle cx="89.8" cy="95" r="2" fill="white" />
+        <circle cx="113.8" cy="95" r="2" fill="white" />
+        <ellipse cx="72" cy="106" rx="5.5" ry="3.4" fill="#f9a8d4" opacity="0.85" />
+        <ellipse cx="128" cy="106" rx="5.5" ry="3.4" fill="#f9a8d4" opacity="0.85" />
+        <path d="M93 107 Q100 113 107 107" stroke="#42320d" stroke-width="3" fill="none" stroke-linecap="round" />
+      </g>
+    `,
+  },
 ];
 
 // The pals in the home page's row, in PALS order. The row is full: pals

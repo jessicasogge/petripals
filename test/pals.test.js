@@ -755,6 +755,29 @@ describe('Sandy, a pair on a dry bench', () => {
   });
 });
 
+describe('Elizabeth, a long slender rod', () => {
+  const art = () => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.innerHTML = palById('elizabeth').art;
+    return svg;
+  };
+
+  it("has no flagella, since Elizabethkingia can't swim", () => {
+    expect(art().querySelector('.flagellum')).toBeNull();
+    expect(SWIMMERS).not.toContain('elizabeth');
+  });
+
+  it('is drawn long and thin, not as a plump coccobacillus', () => {
+    // She is about half a micrometer wide and several long. Drawn stubby she
+    // reads as a bread roll, and sits too close to the other yellow rods.
+    const rod = art().querySelector('rect');
+    const [w, h] = ['width', 'height'].map((a) => Number(rod.getAttribute(a)));
+    expect(w / h).toBeGreaterThanOrEqual(3.5);
+    // Rounded ends, not square ones: the radius is half her width.
+    expect(Number(rod.getAttribute('rx'))).toBeCloseTo(h / 2, 0);
+  });
+});
+
 describe('Frannie, with bunny ears', () => {
   const art = () => {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -881,7 +904,7 @@ describe('wiggly flagella', () => {
     '%s swims with flagella, so she has wiggling tails (Astrid on her swarmers)',
     (id) => expect(SWIMMERS).toContain(id),
   );
-  it.each(['goldie', 'scarlett', 'penny', 'coco', 'ana', 'ivy', 'nova', 'pearl', 'indie', 'frannie', 'electra', 'dina', 'ari', 'marina', 'bree', 'nessa', 'cora', 'myra', 'cleo', 'vera', 'sandy', 'elia', 'ceres'])(
+  it.each(['goldie', 'scarlett', 'penny', 'coco', 'ana', 'ivy', 'nova', 'pearl', 'indie', 'frannie', 'electra', 'dina', 'ari', 'marina', 'bree', 'nessa', 'cora', 'myra', 'cleo', 'vera', 'sandy', 'elia', 'ceres', 'elizabeth'])(
     "%s has no wiggling tails (Elia's flagella are inside her; the others can't swim, or Ceres's are left off)",
     (id) => expect(SWIMMERS).not.toContain(id),
   );
