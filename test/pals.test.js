@@ -767,6 +767,25 @@ describe('Elizabeth, a long slender rod', () => {
     expect(SWIMMERS).not.toContain('elizabeth');
   });
 
+  it('collides as the shape she is drawn, not as a plump rod', () => {
+    // Her `body` circles are what the dish tests against a zone edge or a
+    // nutrient, so they have to follow the drawing. Drawn at 2% of the dish
+    // thick but colliding at 3.4%, she bumped things she hadn't reached.
+    const pal = palById('elizabeth');
+    const [vx, vy, vw] = pal.frames.dish.split(' ').map(Number);
+    const [x0, y0, x1, y1] = pal.bodyBox;
+    const half = (lo, hi, origin) => [(lo - origin - vw / 2) / vw, (hi - origin - vw / 2) / vw];
+    const [left, right] = half(x0, x1, vx);
+    const [top, bottom] = half(y0, y1, vy);
+    const { body } = SPECIES.elizabeth;
+    const spread = (i) => [Math.min(...body.map((c) => c[i] - c[2])), Math.max(...body.map((c) => c[i] + c[2]))];
+    expect(spread(0)).toEqual([expect.closeTo(left, 3), expect.closeTo(right, 3)]);
+    expect(spread(1)).toEqual([expect.closeTo(top, 3), expect.closeTo(bottom, 3)]);
+    // And closely enough spaced that her edge doesn't scallop between them.
+    const gaps = body.slice(1).map((c, i) => c[0] - body[i][0]);
+    for (const gap of gaps) expect(gap).toBeLessThan(body[0][2]);
+  });
+
   it('is drawn long and thin, not as a plump coccobacillus', () => {
     // She is about half a micrometer wide and several long. Drawn stubby she
     // reads as a bread roll, and sits too close to the other yellow rods.
