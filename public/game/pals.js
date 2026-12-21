@@ -1680,7 +1680,7 @@ export const PALS = [
     bodyBox: [20, 81, 180, 119],
     art: `
       <rect x="20" y="81" width="160" height="38" rx="19" fill="#fde8a8" stroke="#7a5c18" stroke-width="4.5" />
-      <path d="M38 95 Q54 88 92 87" stroke="#fffaf0" stroke-width="3" fill="none" stroke-linecap="round" />
+      <circle cx="56" cy="91" r="3.2" fill="#fffaf0" />
       <circle cx="162" cy="109" r="3" fill="#fffaf0" />
       <g class="face">
         <circle cx="88" cy="97" r="5.5" fill="#42320d" />

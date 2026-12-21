@@ -768,18 +768,21 @@ describe('Elizabeth, a long slender rod', () => {
   });
 
   it('keeps her shine inside her outline, not running into it', () => {
-    // The white streak sat with its top edge at 82, inside the brown stroke
-    // whose inner edge is 83.25, so it read as leaking over her border.
+    // A streak here used to overlap the brown stroke. Her shine is two dots
+    // now, and they have to clear it too: she is 38 thick, so there is not
+    // much room between her outline and her face.
     const rod = art().querySelector('rect');
     const [ry, rh, rw] = ['y', 'height', 'stroke-width'].map((a) => Number(rod.getAttribute(a)));
-    const shine = art().querySelector('path[stroke="#fffaf0"]');
-    const half = Number(shine.getAttribute('stroke-width')) / 2;
-    // A curve stays inside the box of its control points, so the smallest y
-    // among them bounds the shine from above.
-    const ys = [...shine.getAttribute('d').matchAll(/[\d.]+ ([\d.]+)/g)].map((m) => Number(m[1]));
-    expect(ys.length).toBeGreaterThan(1);
-    expect(Math.min(...ys) - half).toBeGreaterThan(ry + rw / 2);
-    expect(Math.max(...ys) + half).toBeLessThan(ry + rh - rw / 2);
+    const inner = (rh - rw) / 2; // half her height, inside the outline
+    const dots = [...art().querySelectorAll('circle[fill="#fffaf0"]')];
+    expect(dots).toHaveLength(2);
+    for (const dot of dots) {
+      const [cx, cy, r] = ['cx', 'cy', 'r'].map((a) => Number(dot.getAttribute(a)));
+      // Distance out from her spine, which runs between the two cap centers.
+      const along = Math.max(Math.abs(cx - 100) - (160 / 2 - rh / 2), 0);
+      const out = Math.hypot(along, cy - (ry + rh / 2));
+      expect(out + r, `dot at ${cx},${cy}`).toBeLessThanOrEqual(inner);
+    }
   });
 
   it('collides as the shape she is drawn, not as a plump rod', () => {
