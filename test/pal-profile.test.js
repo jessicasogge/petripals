@@ -70,9 +70,8 @@ describe("a pal's profile", () => {
     }
   });
 
-  // One case per pal rather than one loop over all of them: building the page
-  // costs about a tenth of a second each, so a single test crept up on the
-  // five second limit as the roster grew, and would have tipped over it.
+  // One case per pal, not one loop over all of them: the page costs about a
+  // tenth of a second to build, so a single test grew into the 5s limit.
   it.each(Object.keys(SPECIES))('reads as a whole sentence on %s, with nothing left over', async (id) => {
     await open('pal-profile.html', 'game/pal-profile.js', `?pal=${id}`);
     const label = [...document.querySelectorAll('.profile-quick dt')].at(-1).textContent;

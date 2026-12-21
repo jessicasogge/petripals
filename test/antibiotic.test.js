@@ -259,10 +259,9 @@ describe('levels', () => {
 describe("a drug she's resistant to (no zone)", () => {
   const gentamicin = { code: 'GM', name: 'gentamicin', zone: null };
 
-  // Only two pals have one, and in both cases it's what she's known for:
-  // Ana because bifidobacteria are naturally resistant to gentamicin, and
-  // Elizabeth because the drugs usually reached for against a Gram-negative
-  // rod are the ones that do nothing to her. Her plate is the lesson.
+  // Two pals, and in both cases it's what she's known for: bifidobacteria
+  // are naturally resistant to gentamicin, and Elizabeth shrugs off the
+  // drugs a Gram-negative rod is usually treated with.
   it('belongs to Ana and to Elizabeth, and to nobody else', () => {
     const resistant = Object.entries(SPECIES).flatMap(([pal, s]) =>
       s.antibiotics.filter((a) => a.zone === null).map((a) => `${pal} ${a.code}`));

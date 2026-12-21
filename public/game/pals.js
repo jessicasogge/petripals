@@ -1667,16 +1667,15 @@ export const PALS = [
       </g>
     `,
   },
-  // Elizabeth: Elizabethkingia meningoseptica, a long slender rod with
-  // rounded ends and nothing else to her. Honey for the faint yellow her
-  // old genus names, Flavobacterium and Chryseobacterium, were both about.
+  // Honey for the faint yellow her old genus names, Flavobacterium and
+  // Chryseobacterium, were both about.
   {
     id: 'elizabeth',
     name: 'Elizabeth',
     looks: 'a honey-colored Elizabethkingia meningoseptica, a long slender rod with rounded ends',
     motion: 'bob',
-    // Square like everyone's, but tighter: she is a thin band across the
-    // middle, so a full frame leaves her small with empty space above.
+    // Tighter than most: she is a thin band, so a full frame leaves her
+    // small with empty space above and below.
     frames: { home: '0 0 200 200', picker: '4 4 192 192', dish: '4 4 192 192' },
     bodyBox: [20, 81, 180, 119],
     art: `

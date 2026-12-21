@@ -1169,15 +1169,12 @@ export const SPECIES = {
     kind: 'rod',
     gram: 'negative',
     size: 10,
-    // Her outline in the dish, traced from the drawing rather than guessed:
-    // her rod is 38 units tall in a 192 frame, so each circle's radius is
-    // 19/192, and their centers run between the two cap centers. Five fatter
-    // circles made her collide as though she were a plump rod.
+    // Traced from the drawing, not guessed: her rod is 38 tall in a 192
+    // frame, so r is 19/192 and the centers run between her two cap centers.
     body: [[-0.3177,0,0.099],[-0.2383,0,0.099],[-0.1589,0,0.099],[-0.0794,0,0.099],[0,0,0.099],
       [0.0794,0,0.099],[0.1589,0,0.099],[0.2383,0,0.099],[0.3177,0,0.099]],
-    // The point of her plate: the carbapenem and the cephalosporin do nothing,
-    // while drugs that are not the usual answer for a Gram-negative rod work.
-    // Ballpark zones for a susceptible strain, as every pal's are.
+    // The point of her plate: the two drugs you'd reach for against a
+    // Gram-negative rod do nothing. Ballpark zones, as every pal's are.
     antibiotics: [
       { code: 'SXT', name: 'trimethoprim-sulfamethoxazole', zone: 28 },
       { code: 'CIP', name: 'ciprofloxacin', zone: 22 },

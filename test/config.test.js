@@ -165,13 +165,12 @@ describe('pals', () => {
     expect(kind).toBe('rod');
     expect(gram).toBe('negative');
     expect(swims).toBe('still');
-    // The two that usually answer a Gram-negative rod are the two she ignores,
-    // and what is left is not the obvious choice. Lose that and she is any rod.
+    // Lose this and she is any other rod.
     const noZone = antibiotics.filter((a) => a.zone === null).map((a) => a.code);
     expect(noZone).toEqual(['MEM', 'CRO']);
     expect(antibiotics.filter((a) => a.zone !== null).map((a) => a.code))
       .toEqual(['SXT', 'CIP', 'DO']);
-    // Her pigment is faint and argued over, so her facts must not promise it.
+    // Her pigment is argued over, so her facts must not promise it.
     const text = facts.map((f) => f.text ?? f).join(' ');
     expect(text).toContain('faint yellow');
     expect(text).toContain('filament');
