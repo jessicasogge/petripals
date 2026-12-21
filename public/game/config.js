@@ -1173,14 +1173,14 @@ export const SPECIES = {
     // frame, so r is 19/192 and the centers run between her two cap centers.
     body: [[-0.3177,0,0.099],[-0.2383,0,0.099],[-0.1589,0,0.099],[-0.0794,0,0.099],[0,0,0.099],
       [0.0794,0,0.099],[0.1589,0,0.099],[0.2383,0,0.099],[0.3177,0,0.099]],
-    // The point of her plate: the two drugs you'd reach for against a
-    // Gram-negative rod do nothing. Ballpark zones, as every pal's are.
+    // The drugs she is actually treated with, rather than the ones you'd
+    // reach for against a Gram-negative rod. Ballpark zones, as every pal's.
     antibiotics: [
       { code: 'SXT', name: 'trimethoprim-sulfamethoxazole', zone: 28 },
-      { code: 'CIP', name: 'ciprofloxacin', zone: 22 },
-      { code: 'DO', name: 'doxycycline', zone: 17 },
-      { code: 'MEM', name: 'meropenem', zone: null }, // resistant: no zone
-      { code: 'CRO', name: 'ceftriaxone', zone: null }, // resistant: no zone
+      { code: 'LVX', name: 'levofloxacin', zone: 23 },
+      { code: 'CIP', name: 'ciprofloxacin', zone: 19 },
+      { code: 'DO', name: 'doxycycline', zone: 16 },
+      { code: 'RA', name: 'rifampin', zone: 13 },
     ],
   },
   // Acinetobacter baumannii

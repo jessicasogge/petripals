@@ -160,16 +160,15 @@ describe('pals', () => {
     }
   });
 
-  it('gives Elizabeth two drugs that do nothing to her, which is the point of her plate', () => {
+  it('puts the drugs Elizabeth is treated with on her plate, and no others', () => {
     const { kind, gram, swims, antibiotics, facts } = SPECIES.elizabeth;
     expect(kind).toBe('rod');
     expect(gram).toBe('negative');
     expect(swims).toBe('still');
-    // Lose this and she is any other rod.
-    const noZone = antibiotics.filter((a) => a.zone === null).map((a) => a.code);
-    expect(noZone).toEqual(['MEM', 'CRO']);
-    expect(antibiotics.filter((a) => a.zone !== null).map((a) => a.code))
-      .toEqual(['SXT', 'CIP', 'DO']);
+    // A carbapenem or a cephalosporin would be the usual answer for a
+    // Gram-negative rod and the wrong one for her, so neither is here.
+    expect(antibiotics.map((a) => a.code)).toEqual(['SXT', 'LVX', 'CIP', 'DO', 'RA']);
+    expect(antibiotics.every((a) => a.zone !== null)).toBe(true);
     // Her pigment is argued over, so her facts must not promise it.
     const text = facts.map((f) => f.text ?? f).join(' ');
     expect(text).toContain('faint yellow');
