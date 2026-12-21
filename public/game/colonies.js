@@ -278,7 +278,7 @@ export const COMPARE = {
   },
   elizabeth: {
     blood: 'Smooth, pale colonies.',
-    macconkey: { caption: 'Little or no growth: MacConkey holds her back where it lets other rods through.', ...SCANT },
+    macconkey: { caption: 'Little or no growth: MacConkey often holds her back.', ...SCANT },
     chocolate: 'Grows well.',
   },
   sandy: {
