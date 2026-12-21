@@ -1168,10 +1168,10 @@ export const SPECIES = {
     kind: 'rod',
     gram: 'negative',
     size: 10,
-    // Traced from the drawing, not guessed: her rod is 38 tall in a 192
-    // frame, so r is 19/192 and the centers run between her two cap centers.
-    body: [[-0.3177,0,0.099],[-0.2383,0,0.099],[-0.1589,0,0.099],[-0.0794,0,0.099],[0,0,0.099],
-      [0.0794,0,0.099],[0.1589,0,0.099],[0.2383,0,0.099],[0.3177,0,0.099]],
+    // Traced from the drawing, not guessed: her rod is 38 tall in a 210
+    // frame, so r is 19/210 and the centers run between her two cap centers.
+    body: [[-0.2905,0,0.0905],[-0.2179,0,0.0905],[-0.1452,0,0.0905],[-0.0726,0,0.0905],[0.0,0,0.0905],
+      [0.0726,0,0.0905],[0.1452,0,0.0905],[0.2179,0,0.0905],[0.2905,0,0.0905]],
     // The drugs she is actually treated with, rather than the ones you'd
     // reach for against a Gram-negative rod. Ballpark zones, as every pal's.
     // Ordered by how reliably each one works on her, which is not the order
