@@ -1676,11 +1676,11 @@ export const PALS = [
     motion: 'bob',
     // Tighter than most: she is a thin band, so a full frame leaves her
     // small with empty space above and below.
-    frames: { home: '0 0 200 200', picker: '-5 -5 210 210', dish: '-5 -5 210 210' },
+    frames: { home: '0 0 200 200', picker: '4 4 192 192', dish: '4 4 192 192' },
     bodyBox: [20, 81, 180, 119],
     art: `
       <rect x="20" y="81" width="160" height="38" rx="19" fill="#fde8a8" stroke="#7a5c18" stroke-width="4.5" />
-      <path d="M36 93 Q52 85 76 84" stroke="#fffaf0" stroke-width="4" fill="none" stroke-linecap="round" />
+      <path d="M40 96 Q55 89 76 88" stroke="#fffaf0" stroke-width="4" fill="none" stroke-linecap="round" />
       <circle cx="162" cy="109" r="3" fill="#fffaf0" />
       <g class="face">
         <circle cx="88" cy="97" r="5.5" fill="#42320d" />

@@ -767,6 +767,21 @@ describe('Elizabeth, a long slender rod', () => {
     expect(SWIMMERS).not.toContain('elizabeth');
   });
 
+  it('keeps her shine inside her outline, not running into it', () => {
+    // The white streak sat with its top edge at 82, inside the brown stroke
+    // whose inner edge is 83.25, so it read as leaking over her border.
+    const rod = art().querySelector('rect');
+    const [ry, rh, rw] = ['y', 'height', 'stroke-width'].map((a) => Number(rod.getAttribute(a)));
+    const shine = art().querySelector('path[stroke="#fffaf0"]');
+    const half = Number(shine.getAttribute('stroke-width')) / 2;
+    // A curve stays inside the box of its control points, so the smallest y
+    // among them bounds the shine from above.
+    const ys = [...shine.getAttribute('d').matchAll(/[\d.]+ ([\d.]+)/g)].map((m) => Number(m[1]));
+    expect(ys.length).toBeGreaterThan(1);
+    expect(Math.min(...ys) - half).toBeGreaterThan(ry + rw / 2);
+    expect(Math.max(...ys) + half).toBeLessThan(ry + rh - rw / 2);
+  });
+
   it('collides as the shape she is drawn, not as a plump rod', () => {
     // Her `body` circles are what the dish tests against a zone edge, so
     // they have to follow the drawing: once 1.7x too fat, she bumped things
