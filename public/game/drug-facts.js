@@ -9,6 +9,7 @@ export const DRUG_FACTS = {
   MEM: "Meropenem blocks cell wall building, so a growing bacterium can burst.",
   DO: "Doxycycline blocks delivery of protein building blocks to the ribosome.",
   TE: "Tetracycline blocks delivery of protein building blocks to the ribosome.",
+  MI: "Minocycline blocks delivery of protein building blocks to the ribosome.",
   CC: "Clindamycin blocks the big half of the ribosome, so the bacterium can't make proteins.",
   AZM: "Azithromycin plugs the ribosome's exit tunnel, slowing protein production.",
   C: "Chloramphenicol stops the ribosome linking building blocks, so no proteins get made.",

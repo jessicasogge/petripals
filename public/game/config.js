@@ -1175,11 +1175,11 @@ export const SPECIES = {
     // The drugs she is actually treated with, rather than the ones you'd
     // reach for against a Gram-negative rod. Ballpark zones, as every pal's.
     // Ordered by how reliably each one works on her, which is not the order
-    // you'd expect: the tetracycline leads (minocycline is the dependable one,
-    // and doxycycline stands in for it), while trimethoprim-sulfamethoxazole
-    // sits mid-panel because it is the least consistent of them.
+    // you'd expect: minocycline leads, while trimethoprim-sulfamethoxazole
+    // sits mid-panel because it is the least consistent of them. Hers is the
+    // only minocycline disk in the game, and her facts name it.
     antibiotics: [
-      { code: 'DO', name: 'doxycycline', zone: 27 },
+      { code: 'MI', name: 'minocycline', zone: 27 },
       { code: 'RA', name: 'rifampin', zone: 22 },
       { code: 'LVX', name: 'levofloxacin', zone: 20 },
       { code: 'SXT', name: 'trimethoprim-sulfamethoxazole', zone: 19 },
