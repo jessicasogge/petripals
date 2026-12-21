@@ -1143,6 +1143,49 @@ export const SPECIES = {
       { code: 'SXT', name: 'trimethoprim-sulfamethoxazole', zone: 25 },
     ],
   },
+  // Elizabethkingia meningoseptica
+  elizabeth: {
+    facts: [
+      "Elizabeth is a Gram-negative rod, long and slender with rounded ends.",
+      "Elizabeth often keeps growing into a long filament instead of splitting in two.",
+      "Elizabeth has no flagella, so she cannot swim.",
+      quiz("Elizabeth is named for Elizabeth O. King, who first described her in 1959."),
+      quiz("Elizabeth's old name, Chryseobacterium, means golden bacterium."),
+      quiz("Elizabeth was moved to a brand-new genus in 2005, after two earlier names."),
+      "Elizabeth is born resistant to carbapenems, drugs that stop most Gram-negative rods.",
+      "Elizabeth's treatment follows lab tests; minocycline and some quinolones often work.",
+      "Elizabeth makes only a faint yellow pigment, if she makes any at all.",
+      "Elizabeth grows poorly on MacConkey agar, or not at all.",
+      "Elizabeth lives in soil and water, and turns up in hospital taps and sinks.",
+      "Elizabeth rarely troubles healthy people, but hospitals keep an eye on her.",
+    ],
+    scientific: 'Elizabethkingia meningoseptica',
+    micrometers: 2, // her length: she is only about half a micrometer wide
+    doubling: 40,
+    swims: 'still',
+    color: '#7a5c18',
+    tile: 'rgba(240, 226, 190, 0.32)', // cream, not yellow: a yellow tile swallows her
+    kind: 'rod',
+    gram: 'negative',
+    size: 10,
+    // Traced from the drawing, not guessed: her rod is 38 tall in a 192
+    // frame, so r is 19/192 and the centers run between her two cap centers.
+    body: [[-0.3177,0,0.099],[-0.2383,0,0.099],[-0.1589,0,0.099],[-0.0794,0,0.099],[0,0,0.099],
+      [0.0794,0,0.099],[0.1589,0,0.099],[0.2383,0,0.099],[0.3177,0,0.099]],
+    // The drugs she is actually treated with, rather than the ones you'd
+    // reach for against a Gram-negative rod. Ballpark zones, as every pal's.
+    // Ordered by how reliably each one works on her, which is not the order
+    // you'd expect: minocycline leads, while trimethoprim-sulfamethoxazole
+    // sits mid-panel because it is the least consistent of them. Hers is the
+    // only minocycline disk in the game, and her facts name it.
+    antibiotics: [
+      { code: 'MI', name: 'minocycline', zone: 27 },
+      { code: 'RA', name: 'rifampin', zone: 22 },
+      { code: 'LVX', name: 'levofloxacin', zone: 20 },
+      { code: 'SXT', name: 'trimethoprim-sulfamethoxazole', zone: 19 },
+      { code: 'CIP', name: 'ciprofloxacin', zone: 16 },
+    ],
+  },
   // Acinetobacter baumannii
   sandy: {
     facts: [

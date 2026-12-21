@@ -70,13 +70,13 @@ describe("a pal's profile", () => {
     }
   });
 
-  it('reads as a whole sentence on every pal, with nothing left over', async () => {
-    for (const id of Object.keys(SPECIES)) {
-      await open('pal-profile.html', 'game/pal-profile.js', `?pal=${id}`);
-      const label = [...document.querySelectorAll('.profile-quick dt')].at(-1).textContent;
-      expect(`${label} ${text('.profile-doubling')}`, id)
-        .toMatch(/^Approximate doubling time: \d+(\.5)? (minutes|hours?) in favorable conditions$/);
-    }
+  // One case per pal, not one loop over all of them: the page costs about a
+  // tenth of a second to build, so a single test grew into the 5s limit.
+  it.each(Object.keys(SPECIES))('reads as a whole sentence on %s, with nothing left over', async (id) => {
+    await open('pal-profile.html', 'game/pal-profile.js', `?pal=${id}`);
+    const label = [...document.querySelectorAll('.profile-quick dt')].at(-1).textContent;
+    expect(`${label} ${text('.profile-doubling')}`, id)
+      .toMatch(/^Approximate doubling time: \d+(\.5)? (minutes|hours?) in favorable conditions$/);
   });
 
   it('shows her after a Gram stain, and says why she turns that color', async () => {
@@ -134,12 +134,10 @@ describe("a pal's profile", () => {
     expect(document.querySelector('.profile-back').getAttribute('href')).toBe('./choose-mode.html?pal=mona');
   });
 
-  it('works for every pal', async () => {
-    for (const id of Object.keys(SPECIES)) {
-      await open('pal-profile.html', 'game/pal-profile.js', `?pal=${id}`);
-      expect(location.replace, id).not.toHaveBeenCalled();
-      expect(document.querySelectorAll('.profile-facts li').length, id).toBe(factsOf(SPECIES[id]).length);
-    }
+  it.each(Object.keys(SPECIES))('works for %s', async (id) => {
+    await open('pal-profile.html', 'game/pal-profile.js', `?pal=${id}`);
+    expect(location.replace, id).not.toHaveBeenCalled();
+    expect(document.querySelectorAll('.profile-facts li').length, id).toBe(factsOf(SPECIES[id]).length);
   });
 
   it('sends you back to the picker for a pal who doesn\'t exist', async () => {

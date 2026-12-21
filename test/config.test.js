@@ -160,6 +160,28 @@ describe('pals', () => {
     }
   });
 
+  it('puts the drugs Elizabeth is treated with on her plate, and no others', () => {
+    const { kind, gram, swims, antibiotics, facts } = SPECIES.elizabeth;
+    expect(kind).toBe('rod');
+    expect(gram).toBe('negative');
+    expect(swims).toBe('still');
+    // A carbapenem or a cephalosporin would be the usual answer for a
+    // Gram-negative rod and the wrong one for her, so neither is here.
+    expect(antibiotics.map((a) => a.code)).toEqual(['MI', 'RA', 'LVX', 'SXT', 'CIP']);
+    expect(antibiotics.every((a) => a.zone !== null)).toBe(true);
+    // The panel runs widest to narrowest, and that order is the lesson: the
+    // tetracycline over the quinolones, and SXT mid-panel, not leading.
+    const zones = antibiotics.map((a) => a.zone);
+    expect([...zones].sort((a, b) => b - a)).toEqual(zones);
+    const of = (code) => antibiotics.find((a) => a.code === code).zone;
+    expect(of('LVX')).toBeGreaterThan(of('CIP'));
+    expect(of('SXT')).toBeLessThan(of('MI'));
+    // Her pigment is argued over, so her facts must not promise it.
+    const text = facts.map((f) => f.text ?? f).join(' ');
+    expect(text).toContain('faint yellow');
+    expect(text).toContain('filament');
+  });
+
   it('makes Sandy a pair of coccobacilli that cannot swim, with no ampicillin disk', () => {
     const { kind, gram, swims, layout, maxCells, shape, micrometers, cellMicrometers, facts } = SPECIES.sandy;
     expect(kind).toBe('coccus');
@@ -537,7 +559,7 @@ describe('Gram stains', () => {
     '%s is Gram-positive, like her real species',
     (name) => expect(SPECIES[name].gram).toBe('positive'),
   );
-  it.each(['mona', 'vi', 'elia', 'coco', 'sallie', 'sara', 'astrid', 'kiki', 'electra', 'pearl', 'indie', 'frannie', 'colette', 'ari', 'bree', 'nessa', 'hallie', 'sandy'])(
+  it.each(['mona', 'vi', 'elia', 'coco', 'sallie', 'sara', 'astrid', 'kiki', 'electra', 'pearl', 'indie', 'frannie', 'colette', 'ari', 'bree', 'nessa', 'hallie', 'sandy', 'elizabeth'])(
     '%s is Gram-negative, like her real species',
     (name) => expect(SPECIES[name].gram).toBe('negative'),
   );

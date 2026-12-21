@@ -755,6 +755,66 @@ describe('Sandy, a pair on a dry bench', () => {
   });
 });
 
+describe('Elizabeth, a long slender rod', () => {
+  const art = () => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.innerHTML = palById('elizabeth').art;
+    return svg;
+  };
+
+  it("has no flagella, since Elizabethkingia can't swim", () => {
+    expect(art().querySelector('.flagellum')).toBeNull();
+    expect(SWIMMERS).not.toContain('elizabeth');
+  });
+
+  it('keeps her shine inside her outline, not running into it', () => {
+    // A streak here used to overlap the brown stroke. Her shine is two dots
+    // now, and they have to clear it too: she is 38 thick, so there is not
+    // much room between her outline and her face.
+    const rod = art().querySelector('rect');
+    const [ry, rh, rw] = ['y', 'height', 'stroke-width'].map((a) => Number(rod.getAttribute(a)));
+    const inner = (rh - rw) / 2; // half her height, inside the outline
+    const dots = [...art().querySelectorAll('circle[fill="#fffaf0"]')];
+    expect(dots).toHaveLength(2);
+    for (const dot of dots) {
+      const [cx, cy, r] = ['cx', 'cy', 'r'].map((a) => Number(dot.getAttribute(a)));
+      // Distance out from her spine, which runs between the two cap centers.
+      const along = Math.max(Math.abs(cx - 100) - (160 / 2 - rh / 2), 0);
+      const out = Math.hypot(along, cy - (ry + rh / 2));
+      expect(out + r, `dot at ${cx},${cy}`).toBeLessThanOrEqual(inner);
+    }
+  });
+
+  it('collides as the shape she is drawn, not as a plump rod', () => {
+    // Her `body` circles are what the dish tests against a zone edge, so
+    // they have to follow the drawing: once 1.7x too fat, she bumped things
+    // she hadn't reached.
+    const pal = palById('elizabeth');
+    const [vx, vy, vw] = pal.frames.dish.split(' ').map(Number);
+    const [x0, y0, x1, y1] = pal.bodyBox;
+    const half = (lo, hi, origin) => [(lo - origin - vw / 2) / vw, (hi - origin - vw / 2) / vw];
+    const [left, right] = half(x0, x1, vx);
+    const [top, bottom] = half(y0, y1, vy);
+    const { body } = SPECIES.elizabeth;
+    const spread = (i) => [Math.min(...body.map((c) => c[i] - c[2])), Math.max(...body.map((c) => c[i] + c[2]))];
+    expect(spread(0)).toEqual([expect.closeTo(left, 3), expect.closeTo(right, 3)]);
+    expect(spread(1)).toEqual([expect.closeTo(top, 3), expect.closeTo(bottom, 3)]);
+    // Close enough spaced that her edge doesn't scallop between them.
+    const gaps = body.slice(1).map((c, i) => c[0] - body[i][0]);
+    for (const gap of gaps) expect(gap).toBeLessThan(body[0][2]);
+  });
+
+  it('is drawn long and thin, not as a plump coccobacillus', () => {
+    // Half a micrometer wide and several long. Drawn stubby she reads as a
+    // bread roll, and crowds the other yellow rods.
+    const rod = art().querySelector('rect');
+    const [w, h] = ['width', 'height'].map((a) => Number(rod.getAttribute(a)));
+    expect(w / h).toBeGreaterThanOrEqual(3.5);
+    // Rounded ends, not square ones: the radius is half her width.
+    expect(Number(rod.getAttribute('rx'))).toBeCloseTo(h / 2, 0);
+  });
+});
+
 describe('Frannie, with bunny ears', () => {
   const art = () => {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -881,7 +941,7 @@ describe('wiggly flagella', () => {
     '%s swims with flagella, so she has wiggling tails (Astrid on her swarmers)',
     (id) => expect(SWIMMERS).toContain(id),
   );
-  it.each(['goldie', 'scarlett', 'penny', 'coco', 'ana', 'ivy', 'nova', 'pearl', 'indie', 'frannie', 'electra', 'dina', 'ari', 'marina', 'bree', 'nessa', 'cora', 'myra', 'cleo', 'vera', 'sandy', 'elia', 'ceres'])(
+  it.each(['goldie', 'scarlett', 'penny', 'coco', 'ana', 'ivy', 'nova', 'pearl', 'indie', 'frannie', 'electra', 'dina', 'ari', 'marina', 'bree', 'nessa', 'cora', 'myra', 'cleo', 'vera', 'sandy', 'elia', 'ceres', 'elizabeth'])(
     "%s has no wiggling tails (Elia's flagella are inside her; the others can't swim, or Ceres's are left off)",
     (id) => expect(SWIMMERS).not.toContain(id),
   );

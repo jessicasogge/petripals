@@ -259,7 +259,9 @@ describe('levels', () => {
 describe("a drug she's resistant to (no zone)", () => {
   const gentamicin = { code: 'GM', name: 'gentamicin', zone: null };
 
-  it('only Ana has one, and it\'s gentamicin: bifidobacteria are naturally resistant to it', () => {
+  // Ana's alone: bifidobacteria are naturally resistant to gentamicin. A
+  // plate where a drug does nothing is her lesson, so nobody else gets one.
+  it('belongs to Ana and to nobody else', () => {
     const resistant = Object.entries(SPECIES).flatMap(([pal, s]) =>
       s.antibiotics.filter((a) => a.zone === null).map((a) => `${pal} ${a.code}`));
     expect(resistant).toEqual(['ana GM']);
