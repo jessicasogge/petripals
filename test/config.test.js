@@ -167,8 +167,15 @@ describe('pals', () => {
     expect(swims).toBe('still');
     // A carbapenem or a cephalosporin would be the usual answer for a
     // Gram-negative rod and the wrong one for her, so neither is here.
-    expect(antibiotics.map((a) => a.code)).toEqual(['SXT', 'LVX', 'CIP', 'DO', 'RA']);
+    expect(antibiotics.map((a) => a.code)).toEqual(['DO', 'RA', 'LVX', 'SXT', 'CIP']);
     expect(antibiotics.every((a) => a.zone !== null)).toBe(true);
+    // The panel runs widest to narrowest, and that order is the lesson: the
+    // tetracycline over the quinolones, and SXT mid-panel, not leading.
+    const zones = antibiotics.map((a) => a.zone);
+    expect([...zones].sort((a, b) => b - a)).toEqual(zones);
+    const of = (code) => antibiotics.find((a) => a.code === code).zone;
+    expect(of('LVX')).toBeGreaterThan(of('CIP'));
+    expect(of('SXT')).toBeLessThan(of('DO'));
     // Her pigment is argued over, so her facts must not promise it.
     const text = facts.map((f) => f.text ?? f).join(' ');
     expect(text).toContain('faint yellow');
