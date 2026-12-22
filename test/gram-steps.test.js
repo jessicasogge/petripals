@@ -35,7 +35,10 @@ const shadesOn = (id) => {
   for (const el of document.querySelectorAll(`.pal-icon.${id} svg [style]`)) {
     for (const attribute of ['fill', 'stroke']) {
       const value = el.style.getPropertyValue(attribute);
-      if (value) on.add(value);
+      // A part painted "none" shows no color at all, so it is not a shade
+      // she's painted in: the stain switches Cutie's glow off this way.
+      // stain.test.js reads her the same way.
+      if (value && value !== 'none') on.add(value);
     }
   }
   return on;

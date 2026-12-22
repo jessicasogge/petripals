@@ -555,7 +555,7 @@ describe('Gram stains', () => {
 
   // Spot checks against the real bacteria, one pal at a time, so adding a pal
   // doesn't mean editing a list here (the test above checks every pal).
-  it.each(['ana', 'ceres', 'diffany', 'dina', 'goldie', 'ivy', 'lissie', 'marina', 'nova', 'penny', 'scarlett', 'terra', 'cora'])(
+  it.each(['ana', 'ceres', 'diffany', 'dina', 'goldie', 'ivy', 'lissie', 'marina', 'nova', 'penny', 'scarlett', 'terra', 'cora', 'cutie'])(
     '%s is Gram-positive, like her real species',
     (name) => expect(SPECIES[name].gram).toBe('positive'),
   );
@@ -563,6 +563,34 @@ describe('Gram stains', () => {
     '%s is Gram-negative, like her real species',
     (name) => expect(SPECIES[name].gram).toBe('negative'),
   );
+
+  it('puts the drugs Cutie is treated with on her plate, in the order they hold up', () => {
+    const { kind, gram, swims, antibiotics, facts, doubling } = SPECIES.cutie;
+    expect(kind).toBe('rod');
+    expect(gram).toBe('positive');
+    expect(swims).toBe('still');
+    expect(antibiotics.map((a) => a.code)).toEqual(['P', 'CRO', 'VA', 'DO', 'CC']);
+    // Nobody but Ana gets a drug that does nothing to her.
+    expect(antibiotics.every((a) => a.zone !== null)).toBe(true);
+    // Penicillin leads and clindamycin trails: that order is the lesson,
+    // since she has stayed susceptible to the first while resistance to the
+    // second has been climbing.
+    const of = (code) => antibiotics.find((a) => a.code === code).zone;
+    expect(of('P')).toBeGreaterThan(of('CC'));
+    expect(antibiotics.map((a) => a.zone)).toEqual([...antibiotics.map((a) => a.zone)].sort((a, b) => b - a));
+    // Slow, which is why labs hold her plates for a fortnight. Not the
+    // slowest in the game (the mycobacteria and Myra are slower), but well
+    // into the slow end: at least four hours, and far behind Cora, the
+    // other club-shaped pal, at one.
+    expect(doubling).toBeGreaterThanOrEqual(240);
+    expect(doubling).toBeGreaterThan(4 * SPECIES.cora.doubling);
+    const times = Object.values(SPECIES).map((s) => s.doubling).sort((a, b) => b - a);
+    expect(times.indexOf(doubling)).toBeLessThan(8); // among the slowest few
+    // Her acne is not stated as settled, and her glow is named.
+    const text = facts.map((f) => f.text ?? f).join(' ');
+    expect(text).toMatch(/still argued over/);
+    expect(text).toContain('glows coral red');
+  });
 
   it('marks only Elia, Marina and Myra as barely taking the stain', () => {
     expect(Object.keys(SPECIES).filter((name) => SPECIES[name].faintStain).sort()).toEqual(['elia', 'marina', 'myra']);

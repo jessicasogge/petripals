@@ -147,6 +147,8 @@ export const COLONIES = {
     caption: 'On blood agar: a clear inner ring and a hazier outer ring, her double zone.' },
   vera: { agar: 'esculin', look: 'round', size: [2, 3], fill: '#ebe6d9', edge: '#b0a893', ring: [['black', 4]],
     caption: 'On bile esculin agar, the agar turns black around her colonies.' },
+  cutie: { agar: 'blood', look: 'round', size: [0.8, 1.4], fill: '#ece6da', edge: '#b3a893', see: true,
+    caption: 'Small, pale colonies that can take a week or more to appear, in a jar with no oxygen.' },
 };
 
 // The three plates every pal can be tried on, besides her own, to compare:
@@ -343,6 +345,10 @@ export const COMPARE = {
     blood: 'Gray colonies, without clear rings.',
     macconkey: NO('Usually no growth: standard MacConkey agar stops most Gram-positive bacteria.'),
     chocolate: 'Grows well.',
+  },
+  cutie: {
+    macconkey: NO_GRAM_POSITIVE,
+    chocolate: { caption: 'Small, pale colonies, again only without oxygen.', ...GRAY },
   },
 };
 
