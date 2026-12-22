@@ -1693,6 +1693,52 @@ export const PALS = [
       </g>
     `,
   },
+  // Pale, the way her colonies really are: she makes no pigment you can see
+  // in ordinary light. Her color is the coral red she fluoresces under a
+  // Wood's lamp, which is drawn as the glow around her rather than on her.
+  {
+    id: 'cutie',
+    name: 'Cutie',
+    looks: 'a pale Cutibacterium acnes, a short club-shaped rod with a coral glow around her',
+    motion: 'bob',
+    // Wide enough to hold her glow turned along her axis: an SVG clips
+    // whatever leaves its frame, and a clipped halo shows its cut edge.
+    frames: { home: '19 14 172 172', picker: '29 24 152 152', dish: '29 24 152 152' },
+    // Her body only. The glow is not part of her, so Compare sizes ignores it.
+    bodyBox: [51, 60, 159, 140],
+    art: `
+      <defs>
+        <radialGradient id="cutie-glow">
+          <stop offset="0" stop-color="#ff5a3c" stop-opacity="0.5" />
+          <stop offset="0.6" stop-color="#ff5a3c" stop-opacity="0.22" />
+          <stop offset="1" stop-color="#ff5a3c" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <!-- Her fluorescence. An ellipse along her axis, not a circle: a circle
+           wide enough to clear her ends is a fog at her sides. Marked so
+           microscope mode can switch it off, since a Gram stain shows no
+           such thing. -->
+      <ellipse data-stain="glow" cx="105" cy="100" rx="78" ry="46"
+        transform="rotate(-26 105 100)" fill="url(#cutie-glow)" />
+      <!-- A club: one end swollen, the other narrow, the way diphtheroids
+           grow. Her body is marked, since cream is lighter than microscope
+           mode would take for a body, with its outline drawn on top. -->
+      <path data-stain="body" d="M 74.7 137.2 L 75.7 136.6 L 76.7 136.0 L 77.7 135.5 L 78.8 134.9 L 79.8 134.3 L 80.8 133.8 L 81.8 133.2 L 82.8 132.6 L 83.8 132.1 L 84.8 131.5 L 85.8 131.0 L 86.8 130.4 L 87.8 129.9 L 88.8 129.3 L 89.8 128.8 L 90.8 128.3 L 91.8 127.7 L 92.8 127.2 L 93.8 126.7 L 94.8 126.2 L 95.8 125.6 L 96.8 125.1 L 97.8 124.6 L 98.8 124.1 L 99.8 123.6 L 100.8 123.1 L 101.8 122.6 L 102.8 122.1 L 103.8 121.6 L 104.8 121.1 L 105.8 120.7 L 106.8 120.2 L 107.8 119.7 L 108.8 119.2 L 109.8 118.8 L 110.8 118.3 L 111.8 117.8 L 112.8 117.4 L 113.7 116.9 L 114.7 116.5 L 115.7 116.0 L 116.7 115.6 L 117.7 115.1 L 118.7 114.7 L 119.7 114.2 L 120.7 113.8 L 121.6 113.4 L 122.6 112.9 L 123.6 112.5 L 124.6 112.1 L 125.6 111.7 L 126.6 111.3 L 127.5 110.9 L 128.5 110.5 L 129.5 110.1 L 130.5 109.7 L 131.5 109.3 L 132.4 108.9 L 133.4 108.5 L 134.4 108.1 L 135.4 107.7 L 136.3 107.3 L 137.3 106.9 L 138.3 106.6 L 139.3 106.2 L 140.2 105.8 L 141.2 105.5 L 142.2 105.1 L 143.1 104.7 L 144.1 104.4 L 145.1 104.0 L 146.0 103.7 L 148.7 102.2 L 151.1 100.4 L 153.2 98.3 L 155.0 95.9 L 156.6 93.3 L 157.7 90.5 L 158.5 87.6 L 158.9 84.6 L 159.0 81.6 L 158.6 78.6 L 157.8 75.7 L 156.7 73.0 L 155.2 70.3 L 153.4 67.9 L 151.3 65.8 L 148.9 64.0 L 146.3 62.4 L 143.5 61.3 L 140.6 60.5 L 137.6 60.1 L 134.6 60.0 L 131.6 60.4 L 128.7 61.2 L 126.0 62.3 L 125.0 62.9 L 124.0 63.5 L 123.0 64.1 L 122.0 64.7 L 121.1 65.3 L 120.1 66.0 L 119.1 66.6 L 118.2 67.2 L 117.2 67.8 L 116.2 68.4 L 115.2 69.1 L 114.3 69.7 L 113.3 70.3 L 112.3 71.0 L 111.4 71.6 L 110.4 72.2 L 109.4 72.9 L 108.5 73.5 L 107.5 74.2 L 106.6 74.8 L 105.6 75.5 L 104.6 76.2 L 103.7 76.8 L 102.7 77.5 L 101.7 78.2 L 100.8 78.8 L 99.8 79.5 L 98.9 80.2 L 97.9 80.9 L 97.0 81.6 L 96.0 82.2 L 95.0 82.9 L 94.1 83.6 L 93.1 84.3 L 92.2 85.0 L 91.2 85.7 L 90.3 86.4 L 89.3 87.1 L 88.4 87.8 L 87.4 88.5 L 86.5 89.3 L 85.5 90.0 L 84.6 90.7 L 83.6 91.4 L 82.7 92.1 L 81.7 92.9 L 80.8 93.6 L 79.8 94.3 L 78.9 95.1 L 77.9 95.8 L 77.0 96.5 L 76.1 97.3 L 75.1 98.0 L 74.2 98.8 L 73.2 99.5 L 72.3 100.3 L 71.3 101.1 L 70.4 101.8 L 69.5 102.6 L 68.5 103.4 L 67.6 104.1 L 66.6 104.9 L 65.7 105.7 L 64.8 106.5 L 63.8 107.2 L 62.9 108.0 L 62.0 108.8 L 61.0 109.6 L 60.1 110.4 L 59.1 111.2 L 58.2 112.0 L 57.3 112.8 L 55.8 114.0 L 54.4 115.5 L 53.3 117.1 L 52.3 118.8 L 51.7 120.6 L 51.2 122.5 L 51.0 124.5 L 51.1 126.4 L 51.4 128.4 L 52.0 130.3 L 52.8 132.1 L 53.8 133.7 L 55.0 135.2 L 56.5 136.6 L 58.1 137.7 L 59.8 138.7 L 61.6 139.3 L 63.5 139.8 L 65.5 140.0 L 67.4 139.9 L 69.4 139.6 L 71.3 139.0 L 73.1 138.2 Z" fill="#f6e3d2" />
+      <path d="M 74.7 137.2 L 75.7 136.6 L 76.7 136.0 L 77.7 135.5 L 78.8 134.9 L 79.8 134.3 L 80.8 133.8 L 81.8 133.2 L 82.8 132.6 L 83.8 132.1 L 84.8 131.5 L 85.8 131.0 L 86.8 130.4 L 87.8 129.9 L 88.8 129.3 L 89.8 128.8 L 90.8 128.3 L 91.8 127.7 L 92.8 127.2 L 93.8 126.7 L 94.8 126.2 L 95.8 125.6 L 96.8 125.1 L 97.8 124.6 L 98.8 124.1 L 99.8 123.6 L 100.8 123.1 L 101.8 122.6 L 102.8 122.1 L 103.8 121.6 L 104.8 121.1 L 105.8 120.7 L 106.8 120.2 L 107.8 119.7 L 108.8 119.2 L 109.8 118.8 L 110.8 118.3 L 111.8 117.8 L 112.8 117.4 L 113.7 116.9 L 114.7 116.5 L 115.7 116.0 L 116.7 115.6 L 117.7 115.1 L 118.7 114.7 L 119.7 114.2 L 120.7 113.8 L 121.6 113.4 L 122.6 112.9 L 123.6 112.5 L 124.6 112.1 L 125.6 111.7 L 126.6 111.3 L 127.5 110.9 L 128.5 110.5 L 129.5 110.1 L 130.5 109.7 L 131.5 109.3 L 132.4 108.9 L 133.4 108.5 L 134.4 108.1 L 135.4 107.7 L 136.3 107.3 L 137.3 106.9 L 138.3 106.6 L 139.3 106.2 L 140.2 105.8 L 141.2 105.5 L 142.2 105.1 L 143.1 104.7 L 144.1 104.4 L 145.1 104.0 L 146.0 103.7 L 148.7 102.2 L 151.1 100.4 L 153.2 98.3 L 155.0 95.9 L 156.6 93.3 L 157.7 90.5 L 158.5 87.6 L 158.9 84.6 L 159.0 81.6 L 158.6 78.6 L 157.8 75.7 L 156.7 73.0 L 155.2 70.3 L 153.4 67.9 L 151.3 65.8 L 148.9 64.0 L 146.3 62.4 L 143.5 61.3 L 140.6 60.5 L 137.6 60.1 L 134.6 60.0 L 131.6 60.4 L 128.7 61.2 L 126.0 62.3 L 125.0 62.9 L 124.0 63.5 L 123.0 64.1 L 122.0 64.7 L 121.1 65.3 L 120.1 66.0 L 119.1 66.6 L 118.2 67.2 L 117.2 67.8 L 116.2 68.4 L 115.2 69.1 L 114.3 69.7 L 113.3 70.3 L 112.3 71.0 L 111.4 71.6 L 110.4 72.2 L 109.4 72.9 L 108.5 73.5 L 107.5 74.2 L 106.6 74.8 L 105.6 75.5 L 104.6 76.2 L 103.7 76.8 L 102.7 77.5 L 101.7 78.2 L 100.8 78.8 L 99.8 79.5 L 98.9 80.2 L 97.9 80.9 L 97.0 81.6 L 96.0 82.2 L 95.0 82.9 L 94.1 83.6 L 93.1 84.3 L 92.2 85.0 L 91.2 85.7 L 90.3 86.4 L 89.3 87.1 L 88.4 87.8 L 87.4 88.5 L 86.5 89.3 L 85.5 90.0 L 84.6 90.7 L 83.6 91.4 L 82.7 92.1 L 81.7 92.9 L 80.8 93.6 L 79.8 94.3 L 78.9 95.1 L 77.9 95.8 L 77.0 96.5 L 76.1 97.3 L 75.1 98.0 L 74.2 98.8 L 73.2 99.5 L 72.3 100.3 L 71.3 101.1 L 70.4 101.8 L 69.5 102.6 L 68.5 103.4 L 67.6 104.1 L 66.6 104.9 L 65.7 105.7 L 64.8 106.5 L 63.8 107.2 L 62.9 108.0 L 62.0 108.8 L 61.0 109.6 L 60.1 110.4 L 59.1 111.2 L 58.2 112.0 L 57.3 112.8 L 55.8 114.0 L 54.4 115.5 L 53.3 117.1 L 52.3 118.8 L 51.7 120.6 L 51.2 122.5 L 51.0 124.5 L 51.1 126.4 L 51.4 128.4 L 52.0 130.3 L 52.8 132.1 L 53.8 133.7 L 55.0 135.2 L 56.5 136.6 L 58.1 137.7 L 59.8 138.7 L 61.6 139.3 L 63.5 139.8 L 65.5 140.0 L 67.4 139.9 L 69.4 139.6 L 71.3 139.0 L 73.1 138.2 Z" fill="none" stroke="#b4452f" stroke-width="4.5" stroke-linejoin="round" />
+      <circle cx="84" cy="112" r="3.2" fill="#fffaf4" />
+      <!-- Her face lies along her, not across her: she is only 46 thick, so
+           square-on cheeks would run into her outline. -->
+      <g class="face" transform="rotate(-26 126 90)">
+        <circle cx="119.8" cy="90" r="3.9" fill="#6b2a18" />
+        <circle cx="132.2" cy="90" r="3.9" fill="#6b2a18" />
+        <circle cx="121" cy="88.7" r="1.4" fill="white" />
+        <circle cx="133.5" cy="88.7" r="1.4" fill="white" />
+        <ellipse cx="114.3" cy="96.2" rx="3.6" ry="2.3" fill="#f9a8d4" opacity="0.9" />
+        <ellipse cx="137.7" cy="96.2" rx="3.6" ry="2.3" fill="#f9a8d4" opacity="0.9" />
+        <path d="M122.1 97 Q126 100.9 129.9 97" stroke="#6b2a18" stroke-width="2.2" fill="none" stroke-linecap="round" />
+      </g>
+    `,
+  },
 ];
 
 // The pals in the home page's row, in PALS order. The row is full: pals

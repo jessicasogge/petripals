@@ -32,14 +32,19 @@ const isColor = (value) => /^#[\da-f]{3}([\da-f]{3})?$/i.test(value ?? '');
 // The stain shade for one part of her drawing, or null to leave it alone
 // (white shines, the pink of her cheeks, anything with no color).
 function shadeFor(element, attribute, stain) {
+  // A part can say what it is (data-stain="body"), for a body its lightness
+  // would read wrong: too dark to tell from an outline (Marina's persimmon,
+  // Bree's marigold, Nessa's peacock) or too light to tell from a shine
+  // (Cutie's cream).
+  const role = element.getAttribute('data-stain');
+  // A glow (Cutie's fluorescence) is not something a Gram stain shows, so
+  // microscope mode switches it off instead of recoloring it. Its fill is a
+  // gradient rather than a color, so this comes before the color check.
+  if (role === 'glow') return attribute === 'fill' ? 'none' : null;
   const color = element.getAttribute(attribute);
   if (!isColor(color)) return null;
   const light = lightness(color);
   if (light > 0.99) return null; // white
-  // A part can say what it is (data-stain="body"), for a body too dark to
-  // be told from an outline by its lightness (Marina's persimmon, Bree's marigold,
-  // Nessa's peacock).
-  const role = element.getAttribute('data-stain');
   if (role && stain[role]) return stain[role];
   if (element.closest('.face')) {
     // Her eyes, smile and glasses frames: dark parts only, so her cheeks stay pink.

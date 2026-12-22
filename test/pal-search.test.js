@@ -96,8 +96,9 @@ describe('what a pal is found by', () => {
 
   it('is the pals filed under A when you type a, not every pal with an a in her', () => {
     const found = palsMatching(bySpecies(PALS), 'a');
-    // Mona and Goldie on aeruginosa and aureus, the other three on their names.
-    expect(found.map((p) => p.name)).toEqual(['Sandy', 'Ari', 'Astrid', 'Ana', 'Mona', 'Goldie']);
+    // Cutie, Mona and Goldie on acnes, aeruginosa and aureus, the other
+    // three on their names.
+    expect(found.map((p) => p.name)).toEqual(['Sandy', 'Ari', 'Astrid', 'Ana', 'Cutie', 'Mona', 'Goldie']);
     // Scarlett has four of them, and none of her words begins with one.
     expect(found.map((p) => p.id)).not.toContain('scarlett');
   });

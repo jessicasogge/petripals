@@ -1775,6 +1775,49 @@ export const SPECIES = {
       { code: 'TE', name: 'tetracycline', zone: 17 },
     ],
   },
+
+  // Cutibacterium acnes
+  cutie: {
+    facts: [
+      "Cutie is a Gram-positive rod, club-shaped and wider at one end.",
+      "Cutie lives deep in the pores of nearly everyone's skin.",
+      "Cutie needs little or no oxygen, so labs grow her in a jar without it.",
+      quiz("Cutie was called Propionibacterium until she was renamed in 2016."),
+      quiz("Cutie's genus name comes from cutis, the Latin word for skin."),
+      "Cutie makes propionic acid, which is where her old genus name came from.",
+      "Cutie glows coral red under a Wood's lamp, from the porphyrins she makes.",
+      "Cutie can take up to two weeks to appear on a plate, so labs wait.",
+      "Cutie is one of the most common bacteria on healthy human skin.",
+      "Cutie sometimes infects a replacement shoulder joint, long after surgery.",
+      quiz("Cutie feeds on sebum, the oil that skin makes to keep itself soft."),
+      "Cutie's part in acne is still argued over, and differs between her strains.",
+    ],
+    scientific: 'Cutibacterium acnes',
+    micrometers: 1.5, // her length: she is about half a micrometer wide
+    doubling: 300, // slow, which is why her plates are held so long
+    swims: 'still',
+    color: '#9a3b22', // for her name above the dish
+    tile: 'rgba(246, 227, 210, 0.34)', // warm cream, so her pale body still reads
+    kind: 'rod',
+    gram: 'positive',
+    size: 8,
+    // Traced from the drawing, not guessed: seven circles down the spine of
+    // her club, each at that point's radius, so she collides as the shape
+    // she is drawn, swollen at one end and narrow at the other.
+    body: [[-0.2566,0.1645,0.0987],[-0.1798,0.1111,0.1075],[-0.1031,0.0607,0.1162],[-0.0263,0.0132,0.125],
+      [0.0504,-0.0314,0.1338],[0.1272,-0.0731,0.1425],[0.2039,-0.1118,0.1513]],
+    // Labs test anaerobes by MIC rather than disks, so these zones are
+    // estimates, for the drugs used against her. Penicillin leads because
+    // she has stayed strikingly susceptible to it; clindamycin trails
+    // because resistance to it has been climbing.
+    antibiotics: [
+      { code: 'P', name: 'penicillin', zone: 30 },
+      { code: 'CRO', name: 'ceftriaxone', zone: 27 },
+      { code: 'VA', name: 'vancomycin', zone: 23 },
+      { code: 'DO', name: 'doxycycline', zone: 19 },
+      { code: 'CC', name: 'clindamycin', zone: 16 },
+    ],
+  },
 };
 
 // Mixed culture: no disks; race 1–3 AI rivals (chosen or one random) to TARGET cells.

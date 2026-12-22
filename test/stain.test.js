@@ -66,6 +66,19 @@ describe('the stain shades', () => {
     expect([...svg.querySelectorAll('.face [fill="white"]')].every((el) => !el.style.fill)).toBe(true);
   });
 
+  it("switches Cutie's glow off, since a Gram stain shows no fluorescence", () => {
+    const svg = dishPal(palById('cutie'));
+    const glow = svg.querySelector('[data-stain="glow"]');
+    // It is a gradient, not a color, so the stain can't simply recolor it.
+    expect(glow.getAttribute('fill')).toMatch(/^url\(/);
+    stainPal(svg, SPECIES.cutie);
+    expect(glow.style.fill).toBe('none');
+    // Her cream body still reads as a body, not as a shine.
+    expect(shown(svg).has(rgb(STAINS.positive.body))).toBe(true);
+    unstainPal(svg);
+    expect(glow.style.fill).toBe('');
+  });
+
   it("leaves Terra's spore clear, the way spores don't take a Gram stain, while her rod turns purple", () => {
     const svg = dishPal(palById('terra'));
     stainPal(svg, SPECIES.terra);

@@ -1144,3 +1144,134 @@ describe("Elia's swimming wave", () => {
   });
 });
 
+
+describe('Cutie, a club-shaped rod', () => {
+  const art = () => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.innerHTML = palById('cutie').art;
+    return svg;
+  };
+  // Her outline, as the points it is drawn from. Her body is one closed
+  // path of straight segments, so the points are the shape.
+  const outline = () => art().querySelector('path[data-stain="body"]')
+    .getAttribute('d').match(/-?[\d.]+ -?[\d.]+/g).map((p) => p.split(' ').map(Number));
+
+  // How far a point sits inside her outline: positive within, negative out.
+  function depth(px, py) {
+    const pts = outline();
+    let best = Infinity;
+    let inside = false;
+    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+      const [ax, ay] = pts[i];
+      const [bx, by] = pts[j];
+      if ((ay > py) !== (by > py) && px < ax + ((py - ay) / (by - ay)) * (bx - ax)) inside = !inside;
+      const dx = bx - ax;
+      const dy = by - ay;
+      const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)));
+      best = Math.min(best, Math.hypot(px - (ax + t * dx), py - (ay + t * dy)));
+    }
+    return inside ? best : -best;
+  }
+
+  it('is a club, swollen at one end and narrow at the other', () => {
+    // Drawn as a plain rod she is just another rod, and drawn as a teardrop
+    // she reads as a tadpole and collides with Terra's drumstick. Measured
+    // along her own axis, since she lies at an angle.
+    const pts = outline();
+    const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length;
+    const cy = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+    // Her long axis, from the spread of her outline (principal direction).
+    let sxx = 0;
+    let syy = 0;
+    let sxy = 0;
+    for (const [x, y] of pts) {
+      sxx += (x - cx) ** 2;
+      syy += (y - cy) ** 2;
+      sxy += (x - cx) * (y - cy);
+    }
+    const angle = 0.5 * Math.atan2(2 * sxy, sxx - syy);
+    const along = ([x, y]) => (x - cx) * Math.cos(angle) + (y - cy) * Math.sin(angle);
+    const across = ([x, y]) => -(x - cx) * Math.sin(angle) + (y - cy) * Math.cos(angle);
+    const ls = pts.map(along);
+    const length = Math.max(...ls) - Math.min(...ls);
+    const width = Math.max(...pts.map(across)) - Math.min(...pts.map(across));
+    // A short club, not a long thin rod and not a stubby bean.
+    expect(length / width).toBeGreaterThan(2.2);
+    expect(length / width).toBeLessThan(3.2);
+    // Each end's width, from the points in its outer fifth.
+    const endWidth = (far) => {
+      const near = pts.filter((p) => (far ? along(p) > Math.max(...ls) - length / 5
+        : along(p) < Math.min(...ls) + length / 5)).map(across);
+      return Math.max(...near) - Math.min(...near);
+    };
+    // Clubbed, but not a drumstick: a real swell, not a bulb on a stalk.
+    const swell = endWidth(true) / endWidth(false);
+    expect(swell).toBeGreaterThan(1.25);
+    expect(swell).toBeLessThan(2);
+  });
+
+  it('keeps her face and her shine inside her outline', () => {
+    // Elizabeth's shine used to run into her own stroke. Cutie is only 46
+    // thick with her face turned along her, so every part has to clear it.
+    const stroke = Number(art().querySelector('path[fill="none"]').getAttribute('stroke-width'));
+    const svg = art();
+    const turn = (x, y) => {
+      // Her face is drawn rotated, so test it where it actually lands.
+      const a = (-26 * Math.PI) / 180;
+      const [ox, oy] = [126, 90];
+      return [ox + (x - ox) * Math.cos(a) - (y - oy) * Math.sin(a),
+        oy + (x - ox) * Math.sin(a) + (y - oy) * Math.cos(a)];
+    };
+    // Her glow is meant to reach past her, so it is not one of these.
+    const parts = [...svg.querySelectorAll('circle, ellipse')]
+      .filter((el) => !el.closest('defs') && el.getAttribute('data-stain') !== 'glow');
+    expect(parts.length).toBeGreaterThan(5);
+    for (const el of parts) {
+      const n = (a) => Number(el.getAttribute(a) ?? 0);
+      const reach = Math.max(n('r'), n('rx'), n('ry'));
+      const [x, y] = el.closest('.face') ? turn(n('cx'), n('cy')) : [n('cx'), n('cy')];
+      expect(depth(x, y) - reach, `${el.tagName} at ${n('cx')},${n('cy')}`)
+        .toBeGreaterThanOrEqual(stroke / 2);
+    }
+  });
+
+  it('collides as the club she is drawn, glow and all left out', () => {
+    // Her `body` circles are what the dish tests against a zone edge, so
+    // they have to follow the drawing. Her glow is not part of her: counting
+    // it would have her bumping things a halo away.
+    const pal = palById('cutie');
+    const [vx, vy, vw] = pal.frames.dish.split(' ').map(Number);
+    const [x0, y0, x1, y1] = pal.bodyBox;
+    const half = (lo, hi, origin) => [(lo - origin - vw / 2) / vw, (hi - origin - vw / 2) / vw];
+    const { body } = SPECIES.cutie;
+    const spread = (i) => [Math.min(...body.map((c) => c[i] - c[2])), Math.max(...body.map((c) => c[i] + c[2]))];
+    const [left, right] = half(x0, x1, vx);
+    const [top, bottom] = half(y0, y1, vy);
+    expect(spread(0)).toEqual([expect.closeTo(left, 3), expect.closeTo(right, 3)]);
+    expect(spread(1)).toEqual([expect.closeTo(top, 3), expect.closeTo(bottom, 3)]);
+    // Her bodyBox is her body alone: her glow reaches well past it.
+    const glow = art().querySelector('ellipse[data-stain="glow"]');
+    expect(Number(glow.getAttribute('rx'))).toBeGreaterThan((x1 - x0) / 2);
+    // Spaced closer than the narrowest circle, so her edge doesn't scallop.
+    const gaps = body.slice(1).map((c, i) => Math.hypot(c[0] - body[i][0], c[1] - body[i][1]));
+    expect(Math.max(...gaps)).toBeLessThan(Math.min(...body.map((c) => c[2])));
+  });
+
+  it('fits her glow inside every frame, so it is never cut off', () => {
+    // An SVG clips whatever leaves its viewBox, and a clipped halo shows a
+    // hard cut edge where it meets the frame.
+    const pal = palById('cutie');
+    const glow = art().querySelector('ellipse[data-stain="glow"]');
+    const [cx, cy, rx, ry] = ['cx', 'cy', 'rx', 'ry'].map((a) => Number(glow.getAttribute(a)));
+    const a = (-26 * Math.PI) / 180;
+    const w = Math.hypot(rx * Math.cos(a), ry * Math.sin(a));
+    const h = Math.hypot(rx * Math.sin(a), ry * Math.cos(a));
+    for (const [page, box] of Object.entries(pal.frames)) {
+      const [vx, vy, vw, vh] = box.split(' ').map(Number);
+      expect(cx - w, page).toBeGreaterThanOrEqual(vx);
+      expect(cx + w, page).toBeLessThanOrEqual(vx + vw);
+      expect(cy - h, page).toBeGreaterThanOrEqual(vy);
+      expect(cy + h, page).toBeLessThanOrEqual(vy + vh);
+    }
+  });
+});
